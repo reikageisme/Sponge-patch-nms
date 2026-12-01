@@ -1,0 +1,13 @@
+{
+ "source": "aa_linux_20261124/x/sponge-aa-20261124/full-01/aa_320/summary.json",
+ "stage_median_ms": {
+  "pre": 5.220774499999999,
+  "forward": 42.860155500000005,
+  "decode": 0.33950875,
+  "tau": 0.05035375,
+  "nms_tv_nms": 0.091175,
+  "nms_torch_pure": 0.96302025,
+  "total": 46.465866000000005
+ },
+ "selector": "profiles.P1_cpu2.stages.<stage>.median_of_image_medians_ms"
+}

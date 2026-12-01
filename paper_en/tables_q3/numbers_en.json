@@ -849,212 +849,308 @@
  ],
  "tab_nstar": [
   {
-   "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|torch_pure|disjoint|capNone"
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|torch_pure|disjoint|capNone"
   },
   {
-   "text": "100",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|torch_pure|disjoint|capNone.predicted"
+   "text": "30",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|torch_pure|disjoint|capNone.n_star_vs_n10"
   },
   {
-   "text": "300",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|torch_pure|disjoint|capNone"
+   "text": "30",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|torch_pure|disjoint|capNone.n_harm.5pct_frame30"
   },
   {
-   "text": "300",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|torch_pure|disjoint|capNone.predicted"
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|torch_pure|disjoint|capNone"
   },
   {
-   "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|torch_pure|mixed|capNone"
+   "text": "30",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|torch_pure|disjoint|capNone.n_star_vs_n10"
   },
   {
-   "text": "100",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|torch_pure|mixed|capNone.predicted"
+   "text": "30",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|torch_pure|disjoint|capNone.n_harm.5pct_frame30"
   },
   {
-   "text": "300",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|torch_pure|mixed|capNone"
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|torch_pure|mixed|capNone"
   },
   {
-   "text": "300",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|torch_pure|mixed|capNone.predicted"
+   "text": "30",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|torch_pure|mixed|capNone.n_star_vs_n10"
   },
   {
-   "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|torch_pure|dense_cluster|capNone"
+   "text": "50",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|torch_pure|mixed|capNone.n_harm.5pct_frame30"
   },
   {
-   "text": "100",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|torch_pure|dense_cluster|capNone.predicted"
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|torch_pure|mixed|capNone"
   },
   {
-   "text": "300",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|torch_pure|dense_cluster|capNone"
+   "text": "30",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|torch_pure|mixed|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "50",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|torch_pure|mixed|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|torch_pure|dense_cluster|capNone"
+  },
+  {
+   "text": "30",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|torch_pure|dense_cluster|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|torch_pure|dense_cluster|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|torch_pure|dense_cluster|capNone"
+  },
+  {
+   "text": "50",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|torch_pure|dense_cluster|capNone.n_star_vs_n10"
   },
   {
    "text": "$>$8400",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|torch_pure|dense_cluster|capNone.predicted"
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|torch_pure|dense_cluster|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "30",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|tv_nms|disjoint|capNone"
   },
   {
    "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|tv_nms|disjoint|capNone"
-  },
-  {
-   "text": "300",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|tv_nms|disjoint|capNone.predicted"
-  },
-  {
-   "text": "300",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|tv_nms|disjoint|capNone"
-  },
-  {
-   "text": "3000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|tv_nms|disjoint|capNone.predicted"
-  },
-  {
-   "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|tv_nms|mixed|capNone"
-  },
-  {
-   "text": "1000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|tv_nms|mixed|capNone.predicted"
-  },
-  {
-   "text": "300",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|tv_nms|mixed|capNone"
-  },
-  {
-   "text": "3000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|tv_nms|mixed|capNone.predicted"
-  },
-  {
-   "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|tv_nms|dense_cluster|capNone"
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|tv_nms|disjoint|capNone.n_star_vs_n10"
   },
   {
    "text": "2100",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|tv_nms|dense_cluster|capNone.predicted"
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|tv_nms|disjoint|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "30",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|tv_nms|disjoint|capNone"
+  },
+  {
+   "text": "300",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|tv_nms|disjoint|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "3000",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|tv_nms|disjoint|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|tv_nms|mixed|capNone"
+  },
+  {
+   "text": "300",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|tv_nms|mixed|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "2100",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|tv_nms|mixed|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "50",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|tv_nms|mixed|capNone"
+  },
+  {
+   "text": "300",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|tv_nms|mixed|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "3000",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|tv_nms|mixed|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|tv_nms|dense_cluster|capNone"
+  },
+  {
+   "text": "300",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|tv_nms|dense_cluster|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|tv_nms|dense_cluster|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|tv_nms|dense_cluster|capNone"
   },
   {
    "text": "1000",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|tv_nms|dense_cluster|capNone"
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|tv_nms|dense_cluster|capNone.n_star_vs_n10"
   },
   {
    "text": "$>$8400",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|tv_nms|dense_cluster|capNone.predicted"
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|tv_nms|dense_cluster|capNone.n_harm.5pct_frame30"
   },
   {
-   "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|tv_batched|disjoint|capNone"
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|tv_batched|disjoint|capNone"
+  },
+  {
+   "text": "300",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|tv_batched|disjoint|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "2100",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|tv_batched|disjoint|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|tv_batched|disjoint|capNone"
   },
   {
    "text": "1000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|tv_batched|disjoint|capNone.predicted"
-  },
-  {
-   "text": "300",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|tv_batched|disjoint|capNone"
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|tv_batched|disjoint|capNone.n_star_vs_n10"
   },
   {
    "text": "3000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|tv_batched|disjoint|capNone.predicted"
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|tv_batched|disjoint|capNone.n_harm.5pct_frame30"
   },
   {
-   "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|tv_batched|mixed|capNone"
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|tv_batched|mixed|capNone"
+  },
+  {
+   "text": "300",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|tv_batched|mixed|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "2100",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|tv_batched|mixed|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|tv_batched|mixed|capNone"
   },
   {
    "text": "1000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|tv_batched|mixed|capNone.predicted"
-  },
-  {
-   "text": "300",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|tv_batched|mixed|capNone"
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|tv_batched|mixed|capNone.n_star_vs_n10"
   },
   {
    "text": "3000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|tv_batched|mixed|capNone.predicted"
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|tv_batched|mixed|capNone.n_harm.5pct_frame30"
   },
   {
-   "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|tv_batched|dense_cluster|capNone"
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|tv_batched|dense_cluster|capNone"
+  },
+  {
+   "text": "300",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|tv_batched|dense_cluster|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "2100",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|tv_batched|dense_cluster|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|tv_batched|dense_cluster|capNone"
   },
   {
    "text": "1000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|tv_batched|dense_cluster|capNone.predicted"
-  },
-  {
-   "text": "300",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|tv_batched|dense_cluster|capNone"
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|tv_batched|dense_cluster|capNone.n_star_vs_n10"
   },
   {
    "text": "3000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|tv_batched|dense_cluster|capNone.predicted"
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|tv_batched|dense_cluster|capNone.n_harm.5pct_frame30"
   },
   {
-   "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|ultra_native|disjoint|capNone"
-  },
-  {
-   "text": "100",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|ultra_native|disjoint|capNone.predicted"
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|ultra_native|disjoint|capNone"
   },
   {
    "text": "300",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|ultra_native|disjoint|capNone"
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|ultra_native|disjoint|capNone.n_star_vs_n10"
   },
   {
-   "text": "3000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|ultra_native|disjoint|capNone.predicted"
+   "text": "1000",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|ultra_native|disjoint|capNone.n_harm.5pct_frame30"
   },
   {
-   "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|ultra_native|mixed|capNone"
-  },
-  {
-   "text": "100",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|ultra_native|mixed|capNone.predicted"
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|ultra_native|disjoint|capNone"
   },
   {
    "text": "300",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|ultra_native|mixed|capNone"
-  },
-  {
-   "text": "3000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|ultra_native|mixed|capNone.predicted"
-  },
-  {
-   "text": "100",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.320|ultra_native|dense_cluster|capNone"
-  },
-  {
-   "text": "100",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.320|ultra_native|dense_cluster|capNone.predicted"
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|ultra_native|disjoint|capNone.n_star_vs_n10"
   },
   {
    "text": "300",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:n_star.640|ultra_native|dense_cluster|capNone"
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|ultra_native|disjoint|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|ultra_native|mixed|capNone"
+  },
+  {
+   "text": "300",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|ultra_native|mixed|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "1000",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|ultra_native|mixed|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|ultra_native|mixed|capNone"
+  },
+  {
+   "text": "300",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|ultra_native|mixed|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "1000",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|ultra_native|mixed|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.320|ultra_native|dense_cluster|capNone"
+  },
+  {
+   "text": "100",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.320|ultra_native|dense_cluster|capNone.n_star_vs_n10"
+  },
+  {
+   "text": "2100",
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.320|ultra_native|dense_cluster|capNone.n_harm.5pct_frame30"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:n_star.640|ultra_native|dense_cluster|capNone"
+  },
+  {
+   "text": "1000",
+   "source": "review_20261127/revision_posthoc.json:e9r_nstar_vs10.cells.640|ultra_native|dense_cluster|capNone.n_star_vs_n10"
   },
   {
    "text": "3000",
-   "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|ultra_native|dense_cluster|capNone.predicted"
+   "source": "amd_revision_20261128/analysis/e9r_n_harm.json:B3_e9r_n_harm.640|ultra_native|dense_cluster|capNone.n_harm.5pct_frame30"
   },
   {
    "text": "0.046",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:mde_total_pct.320"
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:mde_total_pct.320"
   },
   {
    "text": "0.020",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:mde_total_pct.640"
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:mde_total_pct.640"
   },
   {
    "text": "0",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:drift.flagged"
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:drift.flagged"
   },
   {
    "text": "21",
-   "source": "amd_20261124/full-01/e9/run/summary_part_a.json:drift.points"
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:drift.points"
   }
  ],
  "tab_amdahl": [
@@ -1219,124 +1315,260 @@
    "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:n_star.640|ultra_native|disjoint|capNone.measured"
   },
   {
-   "text": "1.086",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|tv_nms.r_pred_mean"
+   "text": "1.087",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|tv_nms.r_pred_mean"
   },
   {
-   "text": "1.018",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|tv_nms.r_meas_mean"
+   "text": "1.004",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|tv_nms.r_meas_mean"
   },
   {
-   "text": "0.090",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|tv_nms.median_abs_log_err"
+   "text": "0.085",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|tv_nms.median_abs_log_err"
   },
   {
-   "text": "0.079",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|tv_nms.ci95[0]"
+   "text": "0.068",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|tv_nms.ci95[0]"
   },
   {
    "text": "0.103",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|tv_nms.ci95[1]"
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|tv_nms.ci95[1]"
   },
   {
    "text": "1.026",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|tv_batched.r_pred_mean"
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|tv_batched.r_pred_mean"
   },
   {
-   "text": "1.013",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|tv_batched.r_meas_mean"
+   "text": "0.998",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|tv_batched.r_meas_mean"
   },
   {
-   "text": "0.061",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|tv_batched.median_abs_log_err"
-  },
-  {
-   "text": "0.044",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|tv_batched.ci95[0]"
-  },
-  {
-   "text": "0.073",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|tv_batched.ci95[1]"
-  },
-  {
-   "text": "1.093",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|ultra_native.r_pred_mean"
-  },
-  {
-   "text": "1.020",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|ultra_native.r_meas_mean"
-  },
-  {
-   "text": "0.094",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|ultra_native.median_abs_log_err"
-  },
-  {
-   "text": "0.081",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|ultra_native.ci95[0]"
-  },
-  {
-   "text": "0.109",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.overload|ultra_native.ci95[1]"
-  },
-  {
-   "text": "1.059",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|tv_nms.r_pred_mean"
-  },
-  {
-   "text": "1.016",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|tv_nms.r_meas_mean"
-  },
-  {
-   "text": "0.070",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|tv_nms.median_abs_log_err"
-  },
-  {
-   "text": "0.055",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|tv_nms.ci95[0]"
-  },
-  {
-   "text": "0.089",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|tv_nms.ci95[1]"
-  },
-  {
-   "text": "1.023",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|tv_batched.r_pred_mean"
-  },
-  {
-   "text": "1.017",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|tv_batched.r_meas_mean"
-  },
-  {
-   "text": "0.052",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|tv_batched.median_abs_log_err"
+   "text": "0.050",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|tv_batched.median_abs_log_err"
   },
   {
    "text": "0.040",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|tv_batched.ci95[0]"
-  },
-  {
-   "text": "0.063",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|tv_batched.ci95[1]"
-  },
-  {
-   "text": "1.065",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|ultra_native.r_pred_mean"
-  },
-  {
-   "text": "1.020",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|ultra_native.r_meas_mean"
-  },
-  {
-   "text": "0.074",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|ultra_native.median_abs_log_err"
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|tv_batched.ci95[0]"
   },
   {
    "text": "0.056",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|ultra_native.ci95[0]"
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|tv_batched.ci95[1]"
   },
   {
-   "text": "0.089",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl.phantom_sponges|ultra_native.ci95[1]"
+   "text": "1.094",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|ultra_native.r_pred_mean"
+  },
+  {
+   "text": "1.006",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|ultra_native.r_meas_mean"
+  },
+  {
+   "text": "0.091",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|ultra_native.median_abs_log_err"
+  },
+  {
+   "text": "0.075",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|ultra_native.ci95[0]"
+  },
+  {
+   "text": "0.108",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.overload|ultra_native.ci95[1]"
+  },
+  {
+   "text": "1.059",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|tv_nms.r_pred_mean"
+  },
+  {
+   "text": "1.005",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|tv_nms.r_meas_mean"
+  },
+  {
+   "text": "0.066",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|tv_nms.median_abs_log_err"
+  },
+  {
+   "text": "0.052",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|tv_nms.ci95[0]"
+  },
+  {
+   "text": "0.079",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|tv_nms.ci95[1]"
+  },
+  {
+   "text": "1.023",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|tv_batched.r_pred_mean"
+  },
+  {
+   "text": "1.005",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|tv_batched.r_meas_mean"
+  },
+  {
+   "text": "0.042",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|tv_batched.median_abs_log_err"
+  },
+  {
+   "text": "0.032",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|tv_batched.ci95[0]"
+  },
+  {
+   "text": "0.052",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|tv_batched.ci95[1]"
+  },
+  {
+   "text": "1.066",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|ultra_native.r_pred_mean"
+  },
+  {
+   "text": "1.009",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|ultra_native.r_meas_mean"
+  },
+  {
+   "text": "0.069",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|ultra_native.median_abs_log_err"
+  },
+  {
+   "text": "0.055",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|ultra_native.ci95[0]"
+  },
+  {
+   "text": "0.081",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl.phantom_sponges|ultra_native.ci95[1]"
+  },
+  {
+   "text": "0",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl[*].passes_prereg_rule (count)"
+  },
+  {
+   "text": "6",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:amdahl(len)"
+  },
+  {
+   "text": "1.099",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|tv_nms.r_pred_mean"
+  },
+  {
+   "text": "1.037",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|tv_nms.r_meas_mean"
+  },
+  {
+   "text": "0.062",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|tv_nms.median_abs_log_err"
+  },
+  {
+   "text": "0.040",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|tv_nms.ci95[0]"
+  },
+  {
+   "text": "0.076",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|tv_nms.ci95[1]"
+  },
+  {
+   "text": "1.028",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|tv_batched.r_pred_mean"
+  },
+  {
+   "text": "1.030",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|tv_batched.r_meas_mean"
+  },
+  {
+   "text": "0.008",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|tv_batched.median_abs_log_err"
+  },
+  {
+   "text": "0.004",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|tv_batched.ci95[0]"
+  },
+  {
+   "text": "0.013",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|tv_batched.ci95[1]"
+  },
+  {
+   "text": "1.107",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|ultra_native.r_pred_mean"
+  },
+  {
+   "text": "1.038",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|ultra_native.r_meas_mean"
+  },
+  {
+   "text": "0.067",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|ultra_native.median_abs_log_err"
+  },
+  {
+   "text": "0.049",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|ultra_native.ci95[0]"
+  },
+  {
+   "text": "0.081",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.overload|ultra_native.ci95[1]"
+  },
+  {
+   "text": "1.066",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|tv_nms.r_pred_mean"
+  },
+  {
+   "text": "1.039",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|tv_nms.r_meas_mean"
+  },
+  {
+   "text": "0.028",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|tv_nms.median_abs_log_err"
+  },
+  {
+   "text": "0.011",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|tv_nms.ci95[0]"
+  },
+  {
+   "text": "0.037",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|tv_nms.ci95[1]"
+  },
+  {
+   "text": "1.026",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|tv_batched.r_pred_mean"
+  },
+  {
+   "text": "1.039",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|tv_batched.r_meas_mean"
+  },
+  {
+   "text": "0.012",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|tv_batched.median_abs_log_err"
+  },
+  {
+   "text": "0.005",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|tv_batched.ci95[0]"
+  },
+  {
+   "text": "0.021",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|tv_batched.ci95[1]"
+  },
+  {
+   "text": "1.074",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|ultra_native.r_pred_mean"
+  },
+  {
+   "text": "1.043",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|ultra_native.r_meas_mean"
+  },
+  {
+   "text": "0.033",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|ultra_native.median_abs_log_err"
+  },
+  {
+   "text": "0.015",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|ultra_native.ci95[0]"
+  },
+  {
+   "text": "0.040",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl.phantom_sponges|ultra_native.ci95[1]"
+  },
+  {
+   "text": "4",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl[*].passes_prereg_rule (count)"
+  },
+  {
+   "text": "6",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:amdahl(len)"
   },
   {
    "text": "0.003",
@@ -1353,204 +1585,352 @@
   {
    "text": "40/48",
    "source": "amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json:summary.n_star_exact_agreement"
-  },
-  {
-   "text": "0",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl[*].passes_prereg_rule (count)"
-  },
-  {
-   "text": "6",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:amdahl(len)"
   }
  ],
  "tab_attacks": [
   {
-   "text": "45.0",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:n_median.overload|tau0.25.clean"
+   "text": "50",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:n_images"
   },
   {
-   "text": "5578.5",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:n_median.overload|tau0.25.patched"
+   "text": "1.004",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.overload|tv_nms.mean"
   },
   {
-   "text": "389",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:n_ratio.overload|tau0.25.mean"
-  },
-  {
-   "text": "135",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:n_ratio.overload|tau0.25.ci95[0]"
-  },
-  {
-   "text": "753",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:n_ratio.overload|tau0.25.ci95[1]"
+   "text": "0.991",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.overload|tv_nms.ci95[0]"
   },
   {
    "text": "1.018",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.overload|tv_nms.mean"
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.overload|tv_nms.ci95[1]"
   },
   {
-   "text": "1.000",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.overload|tv_nms.ci95[0]"
+   "text": "2.74",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:in_session_mde_pct.tv_nms"
   },
   {
-   "text": "1.038",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.overload|tv_nms.ci95[1]"
+   "text": "0.912",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.mean"
   },
   {
-   "text": "2.82",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.tv_nms"
+   "text": "$-$2.9",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.ci95[0]"
   },
   {
-   "text": "7.7",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.tv_nms/100 * amd_20261124/full-01/analysis/stage_medians_posthoc.json:total_ms.clean|tv_nms.median"
-  },
-  {
-   "text": "8.6",
-   "source": "amd_20261124/full-01/analysis/stage_medians_posthoc.json:nms_ms.overload|tv_nms.median - nms_ms.clean|tv_nms.median"
-  },
-  {
-   "text": "1.013",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.overload|tv_batched.mean"
-  },
-  {
-   "text": "0.993",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.overload|tv_batched.ci95[0]"
-  },
-  {
-   "text": "1.033",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.overload|tv_batched.ci95[1]"
-  },
-  {
-   "text": "2.82",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.tv_batched"
-  },
-  {
-   "text": "7.7",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.tv_batched/100 * amd_20261124/full-01/analysis/stage_medians_posthoc.json:total_ms.clean|tv_batched.median"
-  },
-  {
-   "text": "5.9",
-   "source": "amd_20261124/full-01/analysis/stage_medians_posthoc.json:nms_ms.overload|tv_batched.median - nms_ms.clean|tv_batched.median"
-  },
-  {
-   "text": "1.020",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.overload|ultra_native.mean"
-  },
-  {
-   "text": "1.001",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.overload|ultra_native.ci95[0]"
-  },
-  {
-   "text": "1.040",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.overload|ultra_native.ci95[1]"
-  },
-  {
-   "text": "2.80",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.ultra_native"
-  },
-  {
-   "text": "7.7",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.ultra_native/100 * amd_20261124/full-01/analysis/stage_medians_posthoc.json:total_ms.clean|ultra_native.median"
-  },
-  {
-   "text": "8.4",
-   "source": "amd_20261124/full-01/analysis/stage_medians_posthoc.json:nms_ms.overload|ultra_native.median - nms_ms.clean|ultra_native.median"
-  },
-  {
-   "text": "45.0",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:n_median.phantom_sponges|tau0.25.clean"
-  },
-  {
-   "text": "4811.5",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:n_median.phantom_sponges|tau0.25.patched"
-  },
-  {
-   "text": "340",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:n_ratio.phantom_sponges|tau0.25.mean"
-  },
-  {
-   "text": "104",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:n_ratio.phantom_sponges|tau0.25.ci95[0]"
-  },
-  {
-   "text": "678",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:n_ratio.phantom_sponges|tau0.25.ci95[1]"
-  },
-  {
-   "text": "1.016",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.phantom_sponges|tv_nms.mean"
-  },
-  {
-   "text": "0.997",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.phantom_sponges|tv_nms.ci95[0]"
-  },
-  {
-   "text": "1.036",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.phantom_sponges|tv_nms.ci95[1]"
-  },
-  {
-   "text": "2.82",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.tv_nms"
-  },
-  {
-   "text": "7.7",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.tv_nms/100 * amd_20261124/full-01/analysis/stage_medians_posthoc.json:total_ms.clean|tv_nms.median"
-  },
-  {
-   "text": "9.6",
-   "source": "amd_20261124/full-01/analysis/stage_medians_posthoc.json:nms_ms.phantom_sponges|tv_nms.median - nms_ms.clean|tv_nms.median"
-  },
-  {
-   "text": "1.017",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.phantom_sponges|tv_batched.mean"
+   "text": "4.9",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.ci95[1]"
   },
   {
    "text": "0.998",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.phantom_sponges|tv_batched.ci95[0]"
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.overload|tv_batched.mean"
   },
   {
-   "text": "1.036",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.phantom_sponges|tv_batched.ci95[1]"
+   "text": "0.983",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.overload|tv_batched.ci95[0]"
   },
   {
-   "text": "2.82",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.tv_batched"
+   "text": "1.014",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.overload|tv_batched.ci95[1]"
   },
   {
-   "text": "7.7",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.tv_batched/100 * amd_20261124/full-01/analysis/stage_medians_posthoc.json:total_ms.clean|tv_batched.median"
+   "text": "2.75",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:in_session_mde_pct.tv_batched"
   },
   {
-   "text": "9.5",
-   "source": "amd_20261124/full-01/analysis/stage_medians_posthoc.json:nms_ms.phantom_sponges|tv_batched.median - nms_ms.clean|tv_batched.median"
+   "text": "$-$0.898",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.mean"
   },
   {
-   "text": "1.020",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.phantom_sponges|ultra_native.mean"
+   "text": "$-$5.0",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.ci95[0]"
   },
   {
-   "text": "1.001",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.phantom_sponges|ultra_native.ci95[0]"
+   "text": "3.6",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.ci95[1]"
   },
   {
-   "text": "1.040",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:total_ratio.phantom_sponges|ultra_native.ci95[1]"
+   "text": "1.006",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.overload|ultra_native.mean"
   },
   {
-   "text": "2.80",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.ultra_native"
+   "text": "0.991",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.overload|ultra_native.ci95[0]"
   },
   {
-   "text": "7.7",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:in_session_mde_pct.ultra_native/100 * amd_20261124/full-01/analysis/stage_medians_posthoc.json:total_ms.clean|ultra_native.median"
+   "text": "1.021",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.overload|ultra_native.ci95[1]"
+  },
+  {
+   "text": "2.74",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:in_session_mde_pct.ultra_native"
+  },
+  {
+   "text": "1.33",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.mean"
+  },
+  {
+   "text": "$-$2.7",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "5.6",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "1.005",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.phantom_sponges|tv_nms.mean"
+  },
+  {
+   "text": "0.990",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.phantom_sponges|tv_nms.ci95[0]"
+  },
+  {
+   "text": "1.022",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.phantom_sponges|tv_nms.ci95[1]"
+  },
+  {
+   "text": "2.74",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:in_session_mde_pct.tv_nms"
+  },
+  {
+   "text": "1.22",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.mean"
+  },
+  {
+   "text": "$-$3.0",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "5.7",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "1.005",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.phantom_sponges|tv_batched.mean"
+  },
+  {
+   "text": "0.990",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.phantom_sponges|tv_batched.ci95[0]"
+  },
+  {
+   "text": "1.021",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.phantom_sponges|tv_batched.ci95[1]"
+  },
+  {
+   "text": "2.75",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:in_session_mde_pct.tv_batched"
+  },
+  {
+   "text": "1.19",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.mean"
+  },
+  {
+   "text": "$-$3.0",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "5.6",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "1.009",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.phantom_sponges|ultra_native.mean"
+  },
+  {
+   "text": "0.993",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.phantom_sponges|ultra_native.ci95[0]"
+  },
+  {
+   "text": "1.025",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:total_ratio.phantom_sponges|ultra_native.ci95[1]"
+  },
+  {
+   "text": "2.74",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:in_session_mde_pct.ultra_native"
+  },
+  {
+   "text": "2.19",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.mean"
+  },
+  {
+   "text": "$-$2.1",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "6.7",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.ci95[1]"
   },
   {
    "text": "10",
-   "source": "amd_20261124/full-01/analysis/stage_medians_posthoc.json:nms_ms.phantom_sponges|ultra_native.median - nms_ms.clean|ultra_native.median"
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:n_images"
   },
   {
-   "text": "50",
-   "source": "amd_20261124/full-01/analysis/e10_summary.json:n_images"
+   "text": "1.037",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.overload|tv_nms.mean"
+  },
+  {
+   "text": "1.027",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.overload|tv_nms.ci95[0]"
+  },
+  {
+   "text": "1.046",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.overload|tv_nms.ci95[1]"
+  },
+  {
+   "text": "0.43",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:in_session_mde_pct.tv_nms"
+  },
+  {
+   "text": "9.95",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.mean"
+  },
+  {
+   "text": "7.2",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "13",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "1.030",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.overload|tv_batched.mean"
+  },
+  {
+   "text": "1.019",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.overload|tv_batched.ci95[0]"
+  },
+  {
+   "text": "1.041",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.overload|tv_batched.ci95[1]"
+  },
+  {
+   "text": "0.46",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:in_session_mde_pct.tv_batched"
+  },
+  {
+   "text": "7.99",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.mean"
+  },
+  {
+   "text": "5.2",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "11",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "1.038",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.overload|ultra_native.mean"
+  },
+  {
+   "text": "1.027",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.overload|ultra_native.ci95[0]"
+  },
+  {
+   "text": "1.050",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.overload|ultra_native.ci95[1]"
+  },
+  {
+   "text": "0.45",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:in_session_mde_pct.ultra_native"
+  },
+  {
+   "text": "10.4",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.mean"
+  },
+  {
+   "text": "7.4",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "13",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "1.039",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.phantom_sponges|tv_nms.mean"
+  },
+  {
+   "text": "1.027",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.phantom_sponges|tv_nms.ci95[0]"
+  },
+  {
+   "text": "1.050",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.phantom_sponges|tv_nms.ci95[1]"
+  },
+  {
+   "text": "0.43",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:in_session_mde_pct.tv_nms"
+  },
+  {
+   "text": "10.4",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.mean"
+  },
+  {
+   "text": "7.3",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "14",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "1.039",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.phantom_sponges|tv_batched.mean"
+  },
+  {
+   "text": "1.028",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.phantom_sponges|tv_batched.ci95[0]"
+  },
+  {
+   "text": "1.051",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.phantom_sponges|tv_batched.ci95[1]"
+  },
+  {
+   "text": "0.46",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:in_session_mde_pct.tv_batched"
+  },
+  {
+   "text": "10.5",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.mean"
+  },
+  {
+   "text": "7.5",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "14",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "1.043",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.phantom_sponges|ultra_native.mean"
+  },
+  {
+   "text": "1.030",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.phantom_sponges|ultra_native.ci95[0]"
+  },
+  {
+   "text": "1.056",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:total_ratio.phantom_sponges|ultra_native.ci95[1]"
+  },
+  {
+   "text": "0.45",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:in_session_mde_pct.ultra_native"
+  },
+  {
+   "text": "11.6",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.mean"
+  },
+  {
+   "text": "8.1",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "15",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.ci95[1]"
   }
  ],
  "tab_spec": [
@@ -2557,220 +2937,628 @@
  ],
  "tab_decomp": [
   {
-   "text": "4.70",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_nms.d_total_ms"
+   "text": "0.912",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.mean"
   },
   {
-   "text": "$-$0.46",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_nms.d_total_ci95[0]"
+   "text": "$-$2.9",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.ci95[0]"
   },
   {
-   "text": "10",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_nms.d_total_ci95[1]"
+   "text": "4.9",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.ci95[1]"
   },
   {
    "text": "8.35",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_nms.d_nms_ms"
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_nms_in_ms.mean"
   },
   {
    "text": "6.7",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_nms.d_nms_ci95[0]"
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_nms_in_ms.ci95[0]"
   },
   {
    "text": "10",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_nms.d_nms_ci95[1]"
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_nms_in_ms.ci95[1]"
   },
   {
-   "text": "$-$3.65",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_nms.d_rest_ms"
+   "text": "8.35",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_nms_micro_ms.mean"
   },
   {
-   "text": "$-$8.5",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_nms.d_rest_ci95[0]"
+   "text": "$-$7.75",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_fwd_ms.mean"
   },
   {
-   "text": "1.5",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_nms.d_rest_ci95[1]"
+   "text": "$-$11",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_fwd_ms.ci95[0]"
   },
   {
-   "text": "3.13",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_batched.d_total_ms"
+   "text": "$-$4.3",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_fwd_ms.ci95[1]"
   },
   {
-   "text": "$-$2.6",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_batched.d_total_ci95[0]"
+   "text": "$-$7.44",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.rest_in_ms.mean"
   },
   {
-   "text": "8.7",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_batched.d_total_ci95[1]"
+   "text": "$-$11",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.rest_in_ms.ci95[0]"
   },
   {
-   "text": "6.64",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_batched.d_nms_ms"
+   "text": "$-$4.0",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_nms.rest_in_ms.ci95[1]"
+  },
+  {
+   "text": "$-$0.898",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.mean"
+  },
+  {
+   "text": "$-$5.0",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "3.6",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "6.69",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_nms_in_ms.mean"
   },
   {
    "text": "4.3",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_batched.d_nms_ci95[0]"
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_nms_in_ms.ci95[0]"
   },
   {
-   "text": "9.1",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_batched.d_nms_ci95[1]"
+   "text": "9.2",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_nms_in_ms.ci95[1]"
   },
   {
-   "text": "$-$3.51",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_batched.d_rest_ms"
+   "text": "6.64",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_nms_micro_ms.mean"
   },
   {
-   "text": "$-$8.3",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_batched.d_rest_ci95[0]"
+   "text": "$-$7.89",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_fwd_ms.mean"
   },
   {
-   "text": "1.5",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|tv_batched.d_rest_ci95[1]"
+   "text": "$-$11",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_fwd_ms.ci95[0]"
   },
   {
-   "text": "5.23",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|ultra_native.d_total_ms"
+   "text": "$-$4.5",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_fwd_ms.ci95[1]"
   },
   {
-   "text": "$-$0.16",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|ultra_native.d_total_ci95[0]"
+   "text": "$-$7.58",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.rest_in_ms.mean"
+  },
+  {
+   "text": "$-$11",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.rest_in_ms.ci95[0]"
+  },
+  {
+   "text": "$-$4.1",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|tv_batched.rest_in_ms.ci95[1]"
+  },
+  {
+   "text": "1.33",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.mean"
+  },
+  {
+   "text": "$-$2.7",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "5.6",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "8.94",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_nms_in_ms.mean"
+  },
+  {
+   "text": "6.9",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_nms_in_ms.ci95[0]"
   },
   {
    "text": "11",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|ultra_native.d_total_ci95[1]"
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_nms_in_ms.ci95[1]"
   },
   {
-   "text": "8.47",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|ultra_native.d_nms_ms"
+   "text": "8.45",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_nms_micro_ms.mean"
   },
   {
-   "text": "6.5",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|ultra_native.d_nms_ci95[0]"
+   "text": "$-$7.92",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_fwd_ms.mean"
   },
   {
-   "text": "11",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|ultra_native.d_nms_ci95[1]"
+   "text": "$-$11",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_fwd_ms.ci95[0]"
   },
   {
-   "text": "$-$3.24",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|ultra_native.d_rest_ms"
+   "text": "$-$4.5",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_fwd_ms.ci95[1]"
   },
   {
-   "text": "$-$8.0",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|ultra_native.d_rest_ci95[0]"
+   "text": "$-$7.61",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.rest_in_ms.mean"
   },
   {
-   "text": "1.8",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.overload|ultra_native.d_rest_ci95[1]"
+   "text": "$-$11",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.rest_in_ms.ci95[0]"
   },
   {
-   "text": "4.00",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_nms.d_total_ms"
+   "text": "$-$4.2",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.overload|ultra_native.rest_in_ms.ci95[1]"
   },
   {
-   "text": "$-$1.4",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_nms.d_total_ci95[0]"
+   "text": "1.22",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.mean"
   },
   {
-   "text": "9.6",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_nms.d_total_ci95[1]"
+   "text": "$-$3.0",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.ci95[0]"
   },
   {
-   "text": "8.74",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_nms.d_nms_ms"
+   "text": "5.7",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "8.75",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_nms_in_ms.mean"
   },
   {
    "text": "7.0",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_nms.d_nms_ci95[0]"
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_nms_in_ms.ci95[0]"
   },
   {
-   "text": "11",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_nms.d_nms_ci95[1]"
+   "text": "10",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_nms_in_ms.ci95[1]"
   },
   {
-   "text": "$-$4.74",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_nms.d_rest_ms"
+   "text": "8.74",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_nms_micro_ms.mean"
   },
   {
-   "text": "$-$9.7",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_nms.d_rest_ci95[0]"
+   "text": "$-$7.80",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_fwd_ms.mean"
   },
   {
-   "text": "0.60",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_nms.d_rest_ci95[1]"
+   "text": "$-$11",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_fwd_ms.ci95[0]"
   },
   {
-   "text": "4.17",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_batched.d_total_ms"
+   "text": "$-$3.9",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_fwd_ms.ci95[1]"
   },
   {
-   "text": "$-$1.2",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_batched.d_total_ci95[0]"
+   "text": "$-$7.53",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.rest_in_ms.mean"
   },
   {
-   "text": "9.8",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_batched.d_total_ci95[1]"
+   "text": "$-$11",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.rest_in_ms.ci95[0]"
   },
   {
-   "text": "8.80",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_batched.d_nms_ms"
+   "text": "$-$3.6",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.rest_in_ms.ci95[1]"
+  },
+  {
+   "text": "1.19",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.mean"
+  },
+  {
+   "text": "$-$3.0",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "5.6",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "8.85",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_nms_in_ms.mean"
   },
   {
    "text": "7.1",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_batched.d_nms_ci95[0]"
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_nms_in_ms.ci95[0]"
   },
   {
    "text": "11",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_batched.d_nms_ci95[1]"
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_nms_in_ms.ci95[1]"
   },
   {
-   "text": "$-$4.63",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_batched.d_rest_ms"
+   "text": "8.80",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_nms_micro_ms.mean"
   },
   {
-   "text": "$-$9.6",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_batched.d_rest_ci95[0]"
+   "text": "$-$7.94",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_fwd_ms.mean"
   },
   {
-   "text": "0.68",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|tv_batched.d_rest_ci95[1]"
+   "text": "$-$12",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_fwd_ms.ci95[0]"
   },
   {
-   "text": "5.16",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|ultra_native.d_total_ms"
+   "text": "$-$4.1",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_fwd_ms.ci95[1]"
   },
   {
-   "text": "$-$0.29",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|ultra_native.d_total_ci95[0]"
+   "text": "$-$7.66",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.rest_in_ms.mean"
+  },
+  {
+   "text": "$-$11",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.rest_in_ms.ci95[0]"
+  },
+  {
+   "text": "$-$3.8",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.rest_in_ms.ci95[1]"
+  },
+  {
+   "text": "2.19",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.mean"
+  },
+  {
+   "text": "$-$2.1",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "6.7",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "9.85",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_nms_in_ms.mean"
+  },
+  {
+   "text": "7.9",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_nms_in_ms.ci95[0]"
+  },
+  {
+   "text": "12",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_nms_in_ms.ci95[1]"
+  },
+  {
+   "text": "9.48",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_nms_micro_ms.mean"
+  },
+  {
+   "text": "$-$7.95",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_fwd_ms.mean"
+  },
+  {
+   "text": "$-$12",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_fwd_ms.ci95[0]"
+  },
+  {
+   "text": "$-$4.1",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_fwd_ms.ci95[1]"
+  },
+  {
+   "text": "$-$7.66",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.rest_in_ms.mean"
+  },
+  {
+   "text": "$-$11",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.rest_in_ms.ci95[0]"
+  },
+  {
+   "text": "$-$3.8",
+   "source": "amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.rest_in_ms.ci95[1]"
+  },
+  {
+   "text": "9.95",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.mean"
+  },
+  {
+   "text": "7.2",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "13",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "9.13",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_nms_in_ms.mean"
+  },
+  {
+   "text": "6.5",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_nms_in_ms.ci95[0]"
+  },
+  {
+   "text": "12",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_nms_in_ms.ci95[1]"
+  },
+  {
+   "text": "9.12",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_nms_micro_ms.mean"
+  },
+  {
+   "text": "0.593",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_fwd_ms.mean"
+  },
+  {
+   "text": "0.036",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_fwd_ms.ci95[0]"
+  },
+  {
+   "text": "1.2",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.d_fwd_ms.ci95[1]"
+  },
+  {
+   "text": "0.822",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.rest_in_ms.mean"
+  },
+  {
+   "text": "0.25",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.rest_in_ms.ci95[0]"
+  },
+  {
+   "text": "1.4",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_nms.rest_in_ms.ci95[1]"
+  },
+  {
+   "text": "7.99",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.mean"
+  },
+  {
+   "text": "5.2",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.ci95[0]"
   },
   {
    "text": "11",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|ultra_native.d_total_ci95[1]"
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "7.28",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_nms_in_ms.mean"
+  },
+  {
+   "text": "4.4",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_nms_in_ms.ci95[0]"
+  },
+  {
+   "text": "10",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_nms_in_ms.ci95[1]"
+  },
+  {
+   "text": "7.22",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_nms_micro_ms.mean"
+  },
+  {
+   "text": "0.486",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_fwd_ms.mean"
+  },
+  {
+   "text": "$-$0.082",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_fwd_ms.ci95[0]"
+  },
+  {
+   "text": "1.1",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.d_fwd_ms.ci95[1]"
+  },
+  {
+   "text": "0.714",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.rest_in_ms.mean"
+  },
+  {
+   "text": "0.14",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.rest_in_ms.ci95[0]"
+  },
+  {
+   "text": "1.3",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|tv_batched.rest_in_ms.ci95[1]"
+  },
+  {
+   "text": "10.4",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.mean"
+  },
+  {
+   "text": "7.4",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "13",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "9.74",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_nms_in_ms.mean"
+  },
+  {
+   "text": "6.8",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_nms_in_ms.ci95[0]"
+  },
+  {
+   "text": "13",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_nms_in_ms.ci95[1]"
+  },
+  {
+   "text": "9.23",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_nms_micro_ms.mean"
+  },
+  {
+   "text": "0.422",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_fwd_ms.mean"
+  },
+  {
+   "text": "$-$0.14",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_fwd_ms.ci95[0]"
+  },
+  {
+   "text": "1.00",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.d_fwd_ms.ci95[1]"
+  },
+  {
+   "text": "0.650",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.rest_in_ms.mean"
+  },
+  {
+   "text": "0.078",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.rest_in_ms.ci95[0]"
+  },
+  {
+   "text": "1.2",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.overload|ultra_native.rest_in_ms.ci95[1]"
+  },
+  {
+   "text": "10.4",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.mean"
+  },
+  {
+   "text": "7.3",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "14",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "9.44",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_nms_in_ms.mean"
+  },
+  {
+   "text": "6.3",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_nms_in_ms.ci95[0]"
+  },
+  {
+   "text": "12",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_nms_in_ms.ci95[1]"
+  },
+  {
+   "text": "9.44",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_nms_micro_ms.mean"
+  },
+  {
+   "text": "0.843",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_fwd_ms.mean"
+  },
+  {
+   "text": "0.37",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_fwd_ms.ci95[0]"
+  },
+  {
+   "text": "1.2",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.d_fwd_ms.ci95[1]"
+  },
+  {
+   "text": "0.998",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.rest_in_ms.mean"
+  },
+  {
+   "text": "0.51",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.rest_in_ms.ci95[0]"
+  },
+  {
+   "text": "1.4",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_nms.rest_in_ms.ci95[1]"
+  },
+  {
+   "text": "10.5",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.mean"
+  },
+  {
+   "text": "7.5",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "14",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "9.56",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_nms_in_ms.mean"
+  },
+  {
+   "text": "6.5",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_nms_in_ms.ci95[0]"
+  },
+  {
+   "text": "13",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_nms_in_ms.ci95[1]"
   },
   {
    "text": "9.51",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|ultra_native.d_nms_ms"
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_nms_micro_ms.mean"
   },
   {
-   "text": "7.7",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|ultra_native.d_nms_ci95[0]"
+   "text": "0.827",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_fwd_ms.mean"
   },
   {
-   "text": "11",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|ultra_native.d_nms_ci95[1]"
+   "text": "0.29",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_fwd_ms.ci95[0]"
   },
   {
-   "text": "$-$4.35",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|ultra_native.d_rest_ms"
+   "text": "1.3",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.d_fwd_ms.ci95[1]"
   },
   {
-   "text": "$-$9.3",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|ultra_native.d_rest_ci95[0]"
+   "text": "0.981",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.rest_in_ms.mean"
   },
   {
-   "text": "0.98",
-   "source": "amd_20261124/full-01/analysis/stage_decomp_posthoc.json:cells.phantom_sponges|ultra_native.d_rest_ci95[1]"
+   "text": "0.44",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.rest_in_ms.ci95[0]"
+  },
+  {
+   "text": "1.5",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|tv_batched.rest_in_ms.ci95[1]"
+  },
+  {
+   "text": "11.6",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.mean"
+  },
+  {
+   "text": "8.1",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.ci95[0]"
+  },
+  {
+   "text": "15",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_total_ms.ci95[1]"
+  },
+  {
+   "text": "10.6",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_nms_in_ms.mean"
+  },
+  {
+   "text": "7.2",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_nms_in_ms.ci95[0]"
+  },
+  {
+   "text": "14",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_nms_in_ms.ci95[1]"
+  },
+  {
+   "text": "10.3",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_nms_micro_ms.mean"
+  },
+  {
+   "text": "0.758",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_fwd_ms.mean"
+  },
+  {
+   "text": "0.23",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_fwd_ms.ci95[0]"
+  },
+  {
+   "text": "1.2",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.d_fwd_ms.ci95[1]"
+  },
+  {
+   "text": "0.915",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.rest_in_ms.mean"
+  },
+  {
+   "text": "0.38",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.rest_in_ms.ci95[0]"
+  },
+  {
+   "text": "1.4",
+   "source": "amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells.phantom_sponges|ultra_native.rest_in_ms.ci95[1]"
   }
  ],
  "text": [
@@ -3825,6 +4613,448 @@
   {
    "text": "0.88",
    "source": "max(amd_20261124/full-01/analysis/posthoc_amd.json:rho.dN_dt|*)"
+  }
+ ],
+ "text_rev": [
+  {
+   "text": "1.00",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:pin.effective_cores"
+  },
+  {
+   "text": "1.00",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:pin_end.effective_cores"
+  },
+  {
+   "text": "0",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:drift.flagged"
+  },
+  {
+   "text": "21",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:drift.points"
+  },
+  {
+   "text": "0.33",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:drift.max_abs*100"
+  },
+  {
+   "text": "6.53",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.320|torch_pure|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "1.61",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.320|torch_pure|disjoint|cap300.2100.ratio"
+  },
+  {
+   "text": "1.18",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.320|tv_nms|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "1.01",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.320|tv_nms|disjoint|cap300.2100.ratio"
+  },
+  {
+   "text": "1.16",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.320|tv_batched|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "1.01",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.320|tv_batched|disjoint|cap300.2100.ratio"
+  },
+  {
+   "text": "1.17",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.320|ultra_native|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "1.02",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.320|ultra_native|disjoint|cap300.2100.ratio"
+  },
+  {
+   "text": "11.8",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.640|torch_pure|disjoint|capNone.8400.ratio"
+  },
+  {
+   "text": "1.17",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.640|torch_pure|disjoint|cap300.8400.ratio"
+  },
+  {
+   "text": "1.84",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.640|tv_nms|disjoint|capNone.8400.ratio"
+  },
+  {
+   "text": "1.00",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.640|tv_nms|disjoint|cap300.8400.ratio"
+  },
+  {
+   "text": "1.07",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.640|tv_batched|disjoint|capNone.8400.ratio"
+  },
+  {
+   "text": "1.01",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.640|tv_batched|disjoint|cap300.8400.ratio"
+  },
+  {
+   "text": "1.80",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.640|ultra_native|disjoint|capNone.8400.ratio"
+  },
+  {
+   "text": "1.02",
+   "source": "amd_revision_20261128/analysis/e9r_summary_part_a.json:ratios.640|ultra_native|disjoint|cap300.8400.ratio"
+  },
+  {
+   "text": "1.0207",
+   "source": "review_20261127/revision_posthoc.json:e9r_step10.320|torch_pure.ratio_n10_over_n0"
+  },
+  {
+   "text": "1.0017",
+   "source": "review_20261127/revision_posthoc.json:e9r_step10.320|tv_nms.ratio_n10_over_n0"
+  },
+  {
+   "text": "1.0046",
+   "source": "review_20261127/revision_posthoc.json:e9r_step10.320|tv_batched.ratio_n10_over_n0"
+  },
+  {
+   "text": "1.0120",
+   "source": "review_20261127/revision_posthoc.json:e9r_step10.320|ultra_native.ratio_n10_over_n0"
+  },
+  {
+   "text": "0.018",
+   "source": "paper_en/figures/fig4_pipeline_nstar_data.json:detect_threshold_ms.320 (A/A MDE x clean t_total of E9-R)"
+  },
+  {
+   "text": "0.028",
+   "source": "paper_en/figures/fig4_pipeline_nstar_data.json:detect_threshold_ms.640 (A/A MDE x clean t_total of E9-R)"
+  },
+  {
+   "text": "1.00",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:pin.effective_cores"
+  },
+  {
+   "text": "1.00",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:pin_end.effective_cores"
+  },
+  {
+   "text": "0",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:drift.flagged"
+  },
+  {
+   "text": "11",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:drift.points"
+  },
+  {
+   "text": "0.31",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:drift.max_abs*100"
+  },
+  {
+   "text": "2.74",
+   "source": "min(amd_revision_20261128/analysis/e10r_summary.json:in_session_mde_pct[*])"
+  },
+  {
+   "text": "2.75",
+   "source": "max(amd_revision_20261128/analysis/e10r_summary.json:in_session_mde_pct[*])"
+  },
+  {
+   "text": "0.998",
+   "source": "min(amd_revision_20261128/analysis/e10r_summary.json:total_ratio[*].mean)"
+  },
+  {
+   "text": "1.009",
+   "source": "max(amd_revision_20261128/analysis/e10r_summary.json:total_ratio[*].mean)"
+  },
+  {
+   "text": "$-$0.2",
+   "source": "min(amd_revision_20261128/analysis/e10r_summary.json:100*(total_ratio[*].mean-1))"
+  },
+  {
+   "text": "0.9",
+   "source": "max(amd_revision_20261128/analysis/e10r_summary.json:100*(total_ratio[*].mean-1))"
+  },
+  {
+   "text": "0",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:count(total_ratio[*].exceeds_in_session_mde)"
+  },
+  {
+   "text": "0",
+   "source": "amd_revision_20261128/analysis/e10r_summary.json:count(amdahl[*].passes_prereg_rule)"
+  },
+  {
+   "text": "1.023",
+   "source": "min(amd_revision_20261128/analysis/e10r_summary.json:amdahl[*].r_pred_mean)"
+  },
+  {
+   "text": "1.094",
+   "source": "max(amd_revision_20261128/analysis/e10r_summary.json:amdahl[*].r_pred_mean)"
+  },
+  {
+   "text": "$-$0.898",
+   "source": "min(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "2.19",
+   "source": "max(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "6.69",
+   "source": "min(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells[*].d_nms_in_ms.mean)"
+  },
+  {
+   "text": "9.85",
+   "source": "max(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells[*].d_nms_in_ms.mean)"
+  },
+  {
+   "text": "$-$7.95",
+   "source": "min(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells[*].d_fwd_ms.mean)"
+  },
+  {
+   "text": "$-$7.75",
+   "source": "max(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells[*].d_fwd_ms.mean)"
+  },
+  {
+   "text": "$-$7.66",
+   "source": "min(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells[*].rest_in_ms.mean)"
+  },
+  {
+   "text": "$-$7.44",
+   "source": "max(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:cells[*].rest_in_ms.mean)"
+  },
+  {
+   "text": "$-$3",
+   "source": "min(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:100*cells[*].d_total_ms.mean/33.33)"
+  },
+  {
+   "text": "7",
+   "source": "max(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:100*cells[*].d_total_ms.mean/33.33)"
+  },
+  {
+   "text": "0.002",
+   "source": "min(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:|cells[tv*].micro_minus_in_ms.mean|)"
+  },
+  {
+   "text": "0.049",
+   "source": "max(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:|cells[tv*].micro_minus_in_ms.mean|)"
+  },
+  {
+   "text": "0.37",
+   "source": "min(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:-cells[*|ultra_native].micro_minus_in_ms.mean)"
+  },
+  {
+   "text": "0.48",
+   "source": "max(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:-cells[*|ultra_native].micro_minus_in_ms.mean)"
+  },
+  {
+   "text": "0.84",
+   "source": "min(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:clean[*].spearman_minflt_total)"
+  },
+  {
+   "text": "0.85",
+   "source": "max(amd_revision_20261128/full-01/e10r/run/e10r_new_endpoints.json:clean[*].spearman_minflt_total)"
+  },
+  {
+   "text": "1.00",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:pin.effective_cores"
+  },
+  {
+   "text": "1.00",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:pin_end.effective_cores"
+  },
+  {
+   "text": "0",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:drift.flagged"
+  },
+  {
+   "text": "3",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:drift.points"
+  },
+  {
+   "text": "0.25",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:drift.max_abs*100"
+  },
+  {
+   "text": "0.43",
+   "source": "min(amd_revision_20261128/analysis/e10rm_summary.json:in_session_mde_pct[*])"
+  },
+  {
+   "text": "0.46",
+   "source": "max(amd_revision_20261128/analysis/e10rm_summary.json:in_session_mde_pct[*])"
+  },
+  {
+   "text": "1.030",
+   "source": "min(amd_revision_20261128/analysis/e10rm_summary.json:total_ratio[*].mean)"
+  },
+  {
+   "text": "1.043",
+   "source": "max(amd_revision_20261128/analysis/e10rm_summary.json:total_ratio[*].mean)"
+  },
+  {
+   "text": "3.0",
+   "source": "min(amd_revision_20261128/analysis/e10rm_summary.json:100*(total_ratio[*].mean-1))"
+  },
+  {
+   "text": "4.3",
+   "source": "max(amd_revision_20261128/analysis/e10rm_summary.json:100*(total_ratio[*].mean-1))"
+  },
+  {
+   "text": "6",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:count(total_ratio[*].exceeds_in_session_mde)"
+  },
+  {
+   "text": "4",
+   "source": "amd_revision_20261128/analysis/e10rm_summary.json:count(amdahl[*].passes_prereg_rule)"
+  },
+  {
+   "text": "1.026",
+   "source": "min(amd_revision_20261128/analysis/e10rm_summary.json:amdahl[*].r_pred_mean)"
+  },
+  {
+   "text": "1.107",
+   "source": "max(amd_revision_20261128/analysis/e10rm_summary.json:amdahl[*].r_pred_mean)"
+  },
+  {
+   "text": "7.99",
+   "source": "min(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "11.6",
+   "source": "max(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "7.28",
+   "source": "min(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells[*].d_nms_in_ms.mean)"
+  },
+  {
+   "text": "10.6",
+   "source": "max(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells[*].d_nms_in_ms.mean)"
+  },
+  {
+   "text": "0.422",
+   "source": "min(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells[*].d_fwd_ms.mean)"
+  },
+  {
+   "text": "0.843",
+   "source": "max(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells[*].d_fwd_ms.mean)"
+  },
+  {
+   "text": "0.650",
+   "source": "min(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells[*].rest_in_ms.mean)"
+  },
+  {
+   "text": "0.998",
+   "source": "max(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:cells[*].rest_in_ms.mean)"
+  },
+  {
+   "text": "24",
+   "source": "min(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:100*cells[*].d_total_ms.mean/33.33)"
+  },
+  {
+   "text": "35",
+   "source": "max(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:100*cells[*].d_total_ms.mean/33.33)"
+  },
+  {
+   "text": "0.003",
+   "source": "min(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:|cells[tv*].micro_minus_in_ms.mean|)"
+  },
+  {
+   "text": "0.056",
+   "source": "max(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:|cells[tv*].micro_minus_in_ms.mean|)"
+  },
+  {
+   "text": "0.39",
+   "source": "min(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:-cells[*|ultra_native].micro_minus_in_ms.mean)"
+  },
+  {
+   "text": "0.51",
+   "source": "max(amd_revision_20261128/full-02/e10rm/run/e10r_new_endpoints.json:-cells[*|ultra_native].micro_minus_in_ms.mean)"
+  },
+  {
+   "text": "12736",
+   "source": "review_20261127/revision_posthoc.json:e10_allocator.E10R.clean.minflt_median"
+  },
+  {
+   "text": "52",
+   "source": "review_20261127/revision_posthoc.json:100*e10_allocator.E10R.clean.share_slow"
+  },
+  {
+   "text": "288.2",
+   "source": "review_20261127/revision_posthoc.json:e10_allocator.E10R.clean.fwd_median_ms"
+  },
+  {
+   "text": "0",
+   "source": "review_20261127/revision_posthoc.json:e10_allocator.E10R.attack.minflt_median"
+  },
+  {
+   "text": "19",
+   "source": "review_20261127/revision_posthoc.json:100*e10_allocator.E10R.attack.share_slow"
+  },
+  {
+   "text": "265.6",
+   "source": "review_20261127/revision_posthoc.json:e10_allocator.E10R.attack.fwd_median_ms"
+  },
+  {
+   "text": "270.1",
+   "source": "min(review_20261127/revision_posthoc.json:e10_clean_total_ms.E10RM[*])"
+  },
+  {
+   "text": "270.5",
+   "source": "max(review_20261127/revision_posthoc.json:e10_clean_total_ms.E10RM[*])"
+  },
+  {
+   "text": "2",
+   "source": "review_20261127/revision_posthoc.json:levels.e10rm_calls_with_faults"
+  },
+  {
+   "text": "7200",
+   "source": "review_20261127/revision_posthoc.json:levels.e10rm_pipeline_calls"
+  },
+  {
+   "text": "7",
+   "source": "review_20261127/revision_posthoc.json:levels.e10rm_max_faults"
+  },
+  {
+   "text": "7",
+   "source": "review_20261127/revision_posthoc.json:levels.e9r_n0_320.split.gap_pct"
+  },
+  {
+   "text": "19",
+   "source": "review_20261127/revision_posthoc.json:levels.e9r_n0_320.n_images - images_with_both_levels"
+  },
+  {
+   "text": "8",
+   "source": "review_20261127/revision_posthoc.json:levels.e12_640_clean.split.gap_pct"
+  },
+  {
+   "text": "22",
+   "source": "review_20261127/revision_posthoc.json:100*levels.e12_640_clean.split.share_high"
+  },
+  {
+   "text": "17",
+   "source": "min(review_20261127/revision_posthoc.json:100*levels.e12_640_share_slow|*.clean640_*)"
+  },
+  {
+   "text": "27",
+   "source": "max(review_20261127/revision_posthoc.json:100*levels.e12_640_share_slow|*.clean640_*)"
+  },
+  {
+   "text": "12",
+   "source": "min(review_20261127/revision_posthoc.json:100*levels.e12_640_share_slow|*.C*)"
+  },
+  {
+   "text": "22",
+   "source": "max(review_20261127/revision_posthoc.json:100*levels.e12_640_share_slow|*.C*)"
+  },
+  {
+   "text": "0.82",
+   "source": "review_20261127/diag_posthoc.json:B3_e12_delta_total.320|B4|torch_pure.delta_total_ms"
+  },
+  {
+   "text": "0.71",
+   "source": "review_20261127/diag_posthoc.json:B3_e12_delta_total.320|B4|torch_pure.ci95[0]"
+  },
+  {
+   "text": "0.93",
+   "source": "review_20261127/diag_posthoc.json:B3_e12_delta_total.320|B4|torch_pure.ci95[1]"
+  },
+  {
+   "text": "2.5",
+   "source": "review_20261127/diag_posthoc.json:B3_e12_delta_total.320|B4|torch_pure.share_of_frame30_pct"
   }
  ]
 }

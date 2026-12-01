@@ -44,6 +44,8 @@ PREREG (đã chốt ngưỡng 27/11, chờ tag): `sponge-sim/prereg/PREREG_AMD_R
 - [ ] Quyết định đưa số E9-R/E10-R vào bài (thay số cũ hay đặt cạnh). Lưu ý: E10-R (chính) không vượt ngưỡng gây hại,
       E10-RM (thăm dò, 10 ảnh, cố định malloc) vượt cả hai ngưỡng; xem `amd_revision_20261128/analysis`.
 
+- [x] 01/12 (Windows): kiểm 73/73 SHA-256, cổng xung, tag; phân tích post hoc (`revision_posthoc.py`); viết lại bài và vẽ lại Hình 1, 4, 9 theo E9-R/E10-R/E10-RM. Báo cáo: `docs/reports/AMD_REVISION_RESULTS_20261201.md`. Việc tiếp: phiên xác nhận E10 với ngưỡng glibc cố định trên 50 ảnh (PREREG mới), biên dịch Overleaf.
+
 ## 4. Sáng 28/11 tại nhà, NGƯỜI DÙNG tự làm trên máy đo (trước khi đi học)
 Trên Windows trước khi khởi động lại: tắt hẳn bằng Shift + Shut down (để ổ D: không ở trạng thái ngủ đông, mount được).
 Khởi động từ USB Xubuntu, chọn "Try Xubuntu". Mở Terminal:

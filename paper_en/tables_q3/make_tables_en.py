@@ -44,6 +44,17 @@ X12 = F + 'analysis/e12_extra.json'
 NK = F + 'analysis/e9_part_b_e12.json'
 PH = F + 'analysis/posthoc_amd.json'
 DEVICE = 'one logical CPU of an AMD Ryzen~5 5500 locked at 3.6~GHz'
+# ---- re-measurement after the supervisor review of 27/11 (PREREG_AMD_REVISION_20261128, tag prereg-amd-revision-20261128)
+REV = 'amd_revision_20261128/'
+E9R = REV + 'analysis/e9r_summary_part_a.json'
+E9RH = REV + 'analysis/e9r_n_harm.json'
+E10R = REV + 'analysis/e10r_summary.json'
+E10RM = REV + 'analysis/e10rm_summary.json'
+E10RN = REV + 'full-01/e10r/run/e10r_new_endpoints.json'
+E10RMN = REV + 'full-02/e10rm/run/e10r_new_endpoints.json'
+RP = 'review_20261127/revision_posthoc.json'
+HARM = (0.05 * 1000 / 30, 0.10 * 1000 / 30)
+RUNS10 = (('E10R', 'E10-R, default allocator', E10R, E10RN), ('E10RM', 'E10-RM, fixed glibc thresholds$^{\\ddagger}$', E10RM, E10RMN))
 
 
 class Tab(mt.Tab):
@@ -208,28 +219,30 @@ Geometry & Implementation & No cap (ms) & Cap 300 (ms) & Reduction & 95\% CI \\
 
 
 def t_nstar():
+    """E9-R (re-measurement 28/11): N* against N = 0 (preregistered), N* against N = 10 (post hoc), N_harm (preregistered secondary)."""
     t = Tab('tab_nstar')
-    a, m = j(E9A), j(AMD)
+    a, h, rp = j(E9R), j(E9RH)['B3_e9r_n_harm'], j(RP)['e9r_nstar_vs10']['cells']
     lines = []
     for be in BE:
-        for i, g in enumerate(GEOM):
-            k3, k6 = f'320|{be}|{g}|capNone', f'640|{be}|{g}|capNone'
-            row = [BE_EN[be], GEOM_EN[g],  # label repeated on every row (review 27/11)
-                   t.n(a['n_star'][k3], f'{E9A}:n_star.{k3}'), t.n(m['n_star'][k3]['predicted'], f'{AMD}:n_star.{k3}.predicted'),
-                   t.n(a['n_star'][k6], f'{E9A}:n_star.{k6}'), t.n(m['n_star'][k6]['predicted'], f'{AMD}:n_star.{k6}.predicted')]
+        for g in GEOM:
+            row = [BE_EN[be], GEOM_EN[g]]
+            for cv in (320, 640):
+                k = f'{cv}|{be}|{g}|capNone'
+                row += [t.n(a['n_star'][k], f'{E9R}:n_star.{k}'), t.n(rp[k]['n_star_vs_n10'], f'{RP}:e9r_nstar_vs10.cells.{k}.n_star_vs_n10'),
+                        t.n(h[k]['n_harm']['5pct_frame30'], f'{E9RH}:B3_e9r_n_harm.{k}.n_harm.5pct_frame30')]
             lines.append(' & '.join(row) + ' \\\\')
-    m3 = t.n(a['mde_total_pct']['320'], f'{E9A}:mde_total_pct.320', d=3)
-    m6 = t.n(a['mde_total_pct']['640'], f'{E9A}:mde_total_pct.640', d=3)
-    fb = t.n(a['drift']['flagged'], f'{E9A}:drift.flagged') + '/' + t.n(a['drift']['points'], f'{E9A}:drift.points')
+    m3 = t.n(a['mde_total_pct']['320'], f'{E9R}:mde_total_pct.320', d=3)
+    m6 = t.n(a['mde_total_pct']['640'], f'{E9R}:mde_total_pct.640', d=3)
+    fb = t.n(a['drift']['flagged'], f'{E9R}:drift.flagged') + '/' + t.n(a['drift']['points'], f'{E9R}:drift.points')
     body = rf"""\begin{{table*}}[t]
 \centering\small
-\caption{{Threshold $N^{{*}}$: the smallest grid level whose end-to-end ratio has a lower 95\% bound above $1+\mathrm{{MDE}}$ (full-pipeline injection, 20 images, no cap); ``$>$'': not reached. ``Measured'' uses the A/A MDE ({m3}\% at 320 px, {m6}\% at 640 px); {fb} reference points were flagged, so the preregistered analysis without flagged blocks is identical. $^{{\dagger}}$Post hoc budget estimate.}}
+\caption{{Thresholds of the re-measured full-pipeline injection (E9-R; 20 images, no cap; grid 0, 10, 30, 50, 100, 300, 1000 and 2100 at 320 px, up to 8400 at 640 px). $N^{{*}}_{{0}}$: smallest level whose end-to-end ratio to $\Ntau=0$ has a lower 95\% bound above $1+\mathrm{{MDE}}$ (A/A MDE {m3}\% and {m6}\%; {fb} reference points flagged). $N^{{*}}_{{10}}$: the same rule against $\Ntau=10$ (\textbf{{post hoc}}). $N_{{\mathrm{{harm}}}}$: smallest level whose lower 95\% bound of the added time exceeds 1.67~ms, 5\% of a 33.3~ms frame. ``$>$'': not reached.}}
 \label{{tab:nstar}}
-\begin{{tabular}}{{@{{}}llcccc@{{}}}}
+\begin{{tabular}}{{@{{}}llcccccc@{{}}}}
 \toprule
- & & \multicolumn{{2}}{{c}}{{320 px (grid 100, 300, 1000, 2100)}} & \multicolumn{{2}}{{c}}{{640 px (grid 300, 1000, 3000, 8400)}} \\
-\cmidrule(lr){{3-4}}\cmidrule(lr){{5-6}}
-Implementation & Geometry & Measured & Predicted$^{{\dagger}}$ & Measured & Predicted$^{{\dagger}}$ \\
+ & & \multicolumn{{3}}{{c}}{{320 px}} & \multicolumn{{3}}{{c}}{{640 px}} \\
+\cmidrule(lr){{3-5}}\cmidrule(lr){{6-8}}
+Implementation & Geometry & $N^{{*}}_{{0}}$ & $N^{{*}}_{{10}}$ & $N_{{\mathrm{{harm}}}}$ & $N^{{*}}_{{0}}$ & $N^{{*}}_{{10}}$ & $N_{{\mathrm{{harm}}}}$ \\
 \midrule
 """ + '\n'.join(lines) + END + '\\end{table*}\n'
     return write(t, body)
@@ -237,7 +250,7 @@ Implementation & Geometry & Measured & Predicted$^{{\dagger}}$ & Measured & Pred
 
 def t_amdahl():
     t = Tab('tab_amdahl')
-    m, e = j(AMD), j(E10)
+    m = j(AMD)
     lines = []
     for cv, nmax in ((320, 2100), (640, 8400)):
         lines.append(f'\\multicolumn{{6}}{{@{{}}l}}{{\\textit{{A. Full-pipeline injection, \\textbf{{post hoc}}; {cv} px, disjoint boxes, no cap, $\\Ntau={nmax}$}}}} \\\\')
@@ -250,25 +263,28 @@ def t_amdahl():
                          + t.n(r['abs_log_err'], sel + '.abs_log_err', d=3) + ' & ' + t.n(m['n_star'][k]['predicted'], f'{AMD}:n_star.{k}.predicted') + ' / '
                          + t.n(m['n_star'][k]['measured'], f'{AMD}:n_star.{k}.measured') + ' & -- \\\\')
     lines.append('\\midrule')
-    lines.append('\\multicolumn{6}{@{}l}{\\textit{B. Whole-image attack variants (YOLOv5s, 640 px), preregistered model and rule}} \\\\')
-    for mth, mv in (('overload', 'Overload'), ('phantom_sponges', 'Phantom Sponges')):
-        for be in ('tv_nms', 'tv_batched', 'ultra_native'):
-            k = f'{mth}|{be}'
-            am = e['amdahl'][k]
-            sel = f'{E10}:amdahl.{k}'
-            lines.append(f'{mv}, {BE_EN[be]} & ' + t.n(am['r_pred_mean'], sel + '.r_pred_mean', d=3) + ' & ' + t.n(am['r_meas_mean'], sel + '.r_meas_mean', d=3) + ' & '
-                         + t.n(am['median_abs_log_err'], sel + '.median_abs_log_err', d=3) + ' (' + ci(t, am['ci95'], sel + '.ci95', d=3) + ') & -- & '
-                         + ('pass' if am['passes_prereg_rule'] else '\\textbf{fail}') + ' \\\\')
+    npass = {}
+    for tag, lab, src, _new in RUNS10:
+        e = j(src)
+        lines.append('\\multicolumn{6}{@{}l}{\\textit{B. Whole-image attack variants, re-measured, preregistered model and rule: ' + lab + '}} \\\\')
+        for mth, mv in (('overload', 'Overload'), ('phantom_sponges', 'Phantom Sponges')):
+            for be in ('tv_nms', 'tv_batched', 'ultra_native'):
+                k = f'{mth}|{be}'
+                am = e['amdahl'][k]
+                sel = f'{src}:amdahl.{k}'
+                lines.append(f'{mv}, {BE_EN[be]} & ' + t.n(am['r_pred_mean'], sel + '.r_pred_mean', d=3) + ' & ' + t.n(am['r_meas_mean'], sel + '.r_meas_mean', d=3) + ' & '
+                             + t.n(am['median_abs_log_err'], sel + '.median_abs_log_err', d=3) + ' (' + ci(t, am['ci95'], sel + '.ci95', d=3) + ') & -- & '
+                             + ('pass' if am['passes_prereg_rule'] else '\\textbf{fail}') + ' \\\\')
+        npass[tag] = t.n(sum(v['passes_prereg_rule'] for v in e['amdahl'].values()), f'{src}:amdahl[*].passes_prereg_rule (count)') + '/' + t.n(len(e['amdahl']), f'{src}:amdahl(len)')
     sm = m['summary']
     e1 = t.n(sm['median_abs_log_err'], f'{AMD}:summary.median_abs_log_err', d=3)
     e9 = t.n(sm['p90_abs_log_err'], f'{AMD}:summary.p90_abs_log_err', d=3)
     nc = t.n(sm['n_cells'], f'{AMD}:summary.n_cells')
     ag = t.n(sm['n_star_exact_agreement'], f'{AMD}:summary.n_star_exact_agreement')
-    npass = sum(v['passes_prereg_rule'] for v in e['amdahl'].values())
-    np_ = t.n(npass, f'{E10}:amdahl[*].passes_prereg_rule (count)') + '/' + t.n(len(e['amdahl']), f'{E10}:amdahl(len)')
+    np_ = npass['E10R'] + ' (E10-R) and ' + npass['E10RM'] + ' (E10-RM)'
     body = rf"""\begin{{table*}}[t]
 \centering\small
-\caption{{Budget estimate $R_{{\mathrm{{pred}}}} = 1+\Delta t_{{\mathrm{{NMS}}}}/t_{{\mathrm{{total}}}}$ against the measured ratio $R_{{\mathrm{{meas}}}}$; error is $|\ln(R_{{\mathrm{{meas}}}}/R_{{\mathrm{{pred}}}})|$. Part A (post hoc): full-pipeline injection, {nc} cells, median error {e1}, 90th percentile {e9}; predicted and measured $N^{{*}}$ agree in {ag} cells. Part B: whole-image attack variants on YOLOv5s, preregistered rule (upper 95\% bound of the median error $<0.05$); {np_} cells pass.}}
+\caption{{Budget estimate $R_{{\mathrm{{pred}}}} = 1+\Delta t_{{\mathrm{{NMS}}}}/t_{{\mathrm{{total}}}}$ against the measured ratio $R_{{\mathrm{{meas}}}}$; error is $|\ln(R_{{\mathrm{{meas}}}}/R_{{\mathrm{{pred}}}})|$. Part A (post hoc): full-pipeline injection, {nc} cells, median error {e1}, 90th percentile {e9}; predicted and measured $N^{{*}}$ agree in {ag} cells. Part B: whole-image attack variants on YOLOv5s re-measured on 28/11, preregistered rule (upper 95\% bound of the median error $<0.05$); {np_} cells pass. $^{{\ddagger}}$Exploratory session, 10 images.}}
 \label{{tab:amdahl}}
 \begin{{tabular}}{{@{{}}lccccc@{{}}}}
 \toprule
@@ -279,31 +295,31 @@ def t_amdahl():
 
 
 def t_attacks():
+    """E10-R (preregistered re-measurement, default allocator) and E10-RM (exploratory, fixed glibc thresholds)."""
     t = Tab('tab_attacks')
-    s, sd = j(E10), j(SM)
     lines = []
-    for m, mv in (('overload', 'Overload'), ('phantom_sponges', 'Phantom Sponges')):
-        nr, nm = s['n_ratio'][f'{m}|tau0.25'], s['n_median'][f'{m}|tau0.25']
-        for i, be in enumerate(('tv_nms', 'tv_batched', 'ultra_native')):
-            k = f'{m}|{be}'
-            tr = s['total_ratio'][k]
-            head = (f'{mv} & ' + t.n(nm['clean'], f'{E10}:n_median.{m}|tau0.25.clean', d=1) + ' $\\to$ ' + t.n(nm['patched'], f'{E10}:n_median.{m}|tau0.25.patched', d=1)
-                    + ' & ' + t.n(nr['mean'], f'{E10}:n_ratio.{m}|tau0.25.mean', sig=3) + ' (' + ci(t, nr['ci95'], f'{E10}:n_ratio.{m}|tau0.25.ci95', sig=3) + ')') if i == 0 else ' & & '
-            tc = sd['total_ms'][f'clean|{be}']['median']
-            dstar = s['in_session_mde_pct'][be] / 100 * tc
-            dn = sd['nms_ms'][f'{m}|{be}']['median'] - sd['nms_ms'][f'clean|{be}']['median']
-            lines.append(head + f' & {BE_EN[be]} & ' + t.n(tr['mean'], f'{E10}:total_ratio.{k}.mean', d=3) + ' (' + ci(t, tr['ci95'], f'{E10}:total_ratio.{k}.ci95', d=3) + ') & '
-                         + t.n(s['in_session_mde_pct'][be], f'{E10}:in_session_mde_pct.{be}', d=2) + ' & ' + ('yes' if tr['exceeds_in_session_mde'] else 'no') + ' & '
-                         + t.n(dstar, f'{E10}:in_session_mde_pct.{be}/100 * {SM}:total_ms.clean|{be}.median', sig=2) + ' & '
-                         + t.n(dn, f'{SM}:nms_ms.{m}|{be}.median - nms_ms.clean|{be}.median', sig=2) + ' \\\\')
-    ni = t.n(s['n_images'], f'{E10}:n_images')
+    for ri, (tag, lab, src, new) in enumerate(RUNS10):
+        s_, n_ = j(src), j(new)
+        if ri:
+            lines.append('\\midrule')
+        ni = t.n(s_['n_images'], f'{src}:n_images')
+        lines.append('\\multicolumn{8}{@{}l}{\\textit{' + lab + ', ' + ni + ' images $\\times$ 5 seeds}} \\\\')
+        for m, mv in (('overload', 'Overload'), ('phantom_sponges', 'Phantom Sponges')):
+            for be in ('tv_nms', 'tv_batched', 'ultra_native'):
+                k = f'{m}|{be}'
+                tr, c = s_['total_ratio'][k], n_['cells'][k]
+                sel = f'{new}:cells.{k}'
+                lines.append(f'{mv} & {BE_EN[be]} & ' + t.n(tr['mean'], f'{src}:total_ratio.{k}.mean', d=3) + ' (' + ci(t, tr['ci95'], f'{src}:total_ratio.{k}.ci95', d=3, sep=' to ') + ') & '
+                             + t.n(s_['in_session_mde_pct'][be], f'{src}:in_session_mde_pct.{be}', d=2) + ' & ' + ('yes' if tr['exceeds_in_session_mde'] else 'no') + ' & '
+                             + t.n(c['d_total_ms']['mean'], sel + '.d_total_ms.mean', sig=3) + ' (' + ci(t, c['d_total_ms']['ci95'], sel + '.d_total_ms.ci95', sig=2, sep=' to ') + ') & '
+                             + ('yes' if c['above_harm'][str(HARM[0])] else 'no') + ' & ' + ('yes' if c['above_harm'][str(HARM[1])] else 'no') + ' \\\\')
     body = rf"""\begin{{table*}}[t]
 \centering\small
-\caption{{Adaptive variants of two whole-image attacks (YOLOv5s, 640 px, {ni} images $\times$ 5 seeds, frequency-locked core). Median $\Ntau$ clean $\to$ perturbed and mean of the per-image $\Ntau$ ratios ($\tau=0.25$); end-to-end ratio (95\% CI, two-level bootstrap); ``above MDE'': lower bound $>1+\mathrm{{MDE}}$ of the session. $^{{\dagger}}$Post hoc: threshold $\Delta t^{{*}}$ and median NMS increase.}}
+\caption{{Re-measured whole-image attack variants (YOLOv5s, 640 px, frequency-locked core, 3 warm-up and 20 timed repetitions). End-to-end ratio and added time per image $\times$ seed pair against the two clean copies (95\% CI, two-level bootstrap). ``Above MDE'': lower bound $>1+$ the in-session MDE. ``Harm'': lower bound of $\Delta t_{{\mathrm{{total}}}}$ above 1.67~ms (5\% of a 33.3~ms frame) or 3.33~ms (10\%). $^{{\ddagger}}$Exploratory session, not a preregistered endpoint.}}
 \label{{tab:attacks}}
-\begin{{tabular}}{{@{{}}lcclccccc@{{}}}}
+\begin{{tabular}}{{@{{}}llcccccc@{{}}}}
 \toprule
-Variant & $\Ntau$ clean $\to$ attack & $\Ntau$ ratio (95\% CI) & Implementation & End-to-end ratio (95\% CI) & MDE (\%) & Above MDE & $\Delta t^{{*}}$ (ms)$^{{\dagger}}$ & $\Delta t_{{\mathrm{{NMS}}}}$ (ms)$^{{\dagger}}$ \\
+Variant & Implementation & End-to-end ratio (95\% CI) & MDE (\%) & Above MDE & $\Delta t_{{\mathrm{{total}}}}$ (ms, 95\% CI) & Harm 5\% & Harm 10\% \\
 \midrule
 """ + '\n'.join(lines) + END + '\\end{table*}\n'
     return write(t, body)
@@ -451,23 +467,31 @@ Detector & Images & Clean $\Ntau$ (median) & Patched $\Ntau$ (median) & $\Ntau$ 
 
 
 def t_decomp():
+    """E10-R / E10-RM: decomposition with NMS timed inside the end-to-end call (preregistered new endpoint (a))."""
     t = Tab('tab_decomp')
-    s = j(DC)['cells']
     lines = []
-    for m, mv in (('overload', 'Overload'), ('phantom_sponges', 'Phantom Sponges')):
-        for be in ('tv_nms', 'tv_batched', 'ultra_native'):
-            v = s[f'{m}|{be}']
-            sel = f'{DC}:cells.{m}|{be}'
-            lines.append(f'{mv} & {BE_EN[be]} & ' + t.n(v['d_total_ms'], sel + '.d_total_ms', sig=3) + ' (' + ci(t, v['d_total_ci95'], sel + '.d_total_ci95', sig=2) + ') & '
-                         + t.n(v['d_nms_ms'], sel + '.d_nms_ms', sig=3) + ' (' + ci(t, v['d_nms_ci95'], sel + '.d_nms_ci95', sig=2) + ') & '
-                         + t.n(v['d_rest_ms'], sel + '.d_rest_ms', sig=3) + ' (' + ci(t, v['d_rest_ci95'], sel + '.d_rest_ci95', sig=2) + ') \\\\')
+    for ri, (tag, lab, src, new) in enumerate(RUNS10):
+        cells = j(new)['cells']
+        if ri:
+            lines.append('\\midrule')
+        lines.append('\\multicolumn{7}{@{}l}{\\textit{' + lab + '}} \\\\')
+        for m, mv in (('overload', 'Overload'), ('phantom_sponges', 'Phantom Sponges')):
+            for be in ('tv_nms', 'tv_batched', 'ultra_native'):
+                c = cells[f'{m}|{be}']
+                sel = f'{new}:cells.{m}|{be}'
+
+                def f(key, with_ci=True):
+                    out = t.n(c[key]['mean'], f'{sel}.{key}.mean', sig=3)
+                    return out + (' (' + ci(t, c[key]['ci95'], f'{sel}.{key}.ci95', sig=2, sep=' to ') + ')' if with_ci else '')
+                lines.append(f'{mv} & {BE_EN[be]} & ' + f('d_total_ms') + ' & ' + f('d_nms_in_ms') + ' & ' + f('d_nms_micro_ms', False) + ' & '
+                             + f('d_fwd_ms') + ' & ' + f('rest_in_ms') + ' \\\\')
     body = r"""\begin{table*}[t]
 \centering\small
-\caption{\textbf{Post hoc}, YOLOv5s (640 px): decomposition of the latency increase of the whole-image attack variants per image $\times$ seed pair (ms; 95\% CI, two-level bootstrap). The remainder is $\Delta t_{\mathrm{total}}-\Delta t_{\mathrm{NMS}}$; the raw records do not separate its stages.}
+\caption{Decomposition of the added time of the re-measured whole-image attack variants per image $\times$ seed pair (ms; 95\% CI, two-level bootstrap). $\Delta t_{\mathrm{NMS,in}}$ is timed inside the end-to-end call, $\Delta t_{\mathrm{NMS,micro}}$ in the separate micro-benchmark, $\Delta t_{\mathrm{fwd}}$ is the forward pass inside the call, and the remainder is $\Delta t_{\mathrm{total}}-\Delta t_{\mathrm{NMS,in}}$. $^{\ddagger}$Exploratory session, 10 images.}
 \label{tab:decomp}
-\begin{tabular}{@{}llccc@{}}
+\begin{tabular}{@{}llccccc@{}}
 \toprule
-Variant & Implementation & $\Delta t_{\mathrm{total}}$ & $\Delta t_{\mathrm{NMS}}$ & Remainder \\
+Variant & Implementation & $\Delta t_{\mathrm{total}}$ & $\Delta t_{\mathrm{NMS,in}}$ & $\Delta t_{\mathrm{NMS,micro}}$ & $\Delta t_{\mathrm{fwd}}$ & Remainder \\
 \midrule
 """ + '\n'.join(lines) + END + '\\end{table*}\n'
     return write(t, body)
@@ -675,7 +699,86 @@ def t_text():
     return write(t, None)
 
 
-BUILDERS = [t_aa, t_dose, t_nc1, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_nk, t_patches, t_threshold, t_x2, t_decomp, t_text]
+def t_text_rev():
+    """Numbers of the running text that come from the 28/11 re-measurement and its post hoc analyses (registry only)."""
+    t = Tab('text_rev')
+
+    def x(label, v, src, **k):
+        TXT[label] = t.n(v, src, **k)
+
+    def xr(label, vals, src, **k):
+        x(label + '_min', min(vals), f'min({src})', **k)
+        x(label + '_max', max(vals), f'max({src})', **k)
+
+    a = j(E9R)
+    x('e9r_eff0', a['pin']['effective_cores'], f'{E9R}:pin.effective_cores', d=2)
+    x('e9r_eff1', a['pin_end']['effective_cores'], f'{E9R}:pin_end.effective_cores', d=2)
+    x('e9r_flag', a['drift']['flagged'], f'{E9R}:drift.flagged'); x('e9r_points', a['drift']['points'], f'{E9R}:drift.points')
+    x('e9r_drift_pct', a['drift']['max_abs'] * 100, f'{E9R}:drift.max_abs*100', d=2)
+    for cv, n in (('320', '2100'), ('640', '8400')):
+        for be in BE:
+            k = f'{cv}|{be}|disjoint|capNone'
+            x(f'e9r_r_{cv}_{be}', a['ratios'][k][n]['ratio'], f'{E9R}:ratios.{k}.{n}.ratio', sig=3)
+            k3 = f'{cv}|{be}|disjoint|cap300'
+            x(f'e9r_rcap_{cv}_{be}', a['ratios'][k3][n]['ratio'], f'{E9R}:ratios.{k3}.{n}.ratio', sig=3)
+    rp = j(RP)
+    for be in BE:
+        x(f'e9r_step10_320_{be}', rp['e9r_step10'][f'320|{be}']['ratio_n10_over_n0'], f'{RP}:e9r_step10.320|{be}.ratio_n10_over_n0', d=4)
+    fig = 'paper_en/figures/fig4_pipeline_nstar_data.json'
+    fd = json.loads((ROOT / fig).read_text(encoding='utf-8'))
+    for cv in ('320', '640'):
+        x(f'e9r_detect_ms_{cv}', fd['detect_threshold_ms'][cv], f'{fig}:detect_threshold_ms.{cv} (A/A MDE x clean t_total of E9-R)', d=3)
+    for tag, src, new in (('e10r', E10R, E10RN), ('e10rm', E10RM, E10RMN)):
+        e, n = j(src), j(new)
+        x(f'{tag}_eff0', e['pin']['effective_cores'], f'{src}:pin.effective_cores', d=2)
+        x(f'{tag}_eff1', e['pin_end']['effective_cores'], f'{src}:pin_end.effective_cores', d=2)
+        x(f'{tag}_flag', e['drift']['flagged'], f'{src}:drift.flagged'); x(f'{tag}_points', e['drift']['points'], f'{src}:drift.points')
+        x(f'{tag}_drift_pct', e['drift']['max_abs'] * 100, f'{src}:drift.max_abs*100', d=2)
+        xr(f'{tag}_mde', list(e['in_session_mde_pct'].values()), f'{src}:in_session_mde_pct[*]', d=2)
+        xr(f'{tag}_tr', [v['mean'] for v in e['total_ratio'].values()], f'{src}:total_ratio[*].mean', d=3)
+        xr(f'{tag}_tr_pct', [100 * (v['mean'] - 1) for v in e['total_ratio'].values()], f'{src}:100*(total_ratio[*].mean-1)', d=1)
+        x(f'{tag}_exceeds', sum(v['exceeds_in_session_mde'] for v in e['total_ratio'].values()), f'{src}:count(total_ratio[*].exceeds_in_session_mde)')
+        x(f'{tag}_amdahl_pass', sum(v['passes_prereg_rule'] for v in e['amdahl'].values()), f'{src}:count(amdahl[*].passes_prereg_rule)')
+        xr(f'{tag}_amdahl_pred', [v['r_pred_mean'] for v in e['amdahl'].values()], f'{src}:amdahl[*].r_pred_mean', d=3)
+        c = n['cells']
+        for key, dd in (('d_total_ms', 3), ('d_nms_in_ms', 3), ('d_fwd_ms', 3), ('rest_in_ms', 3)):
+            xr(f'{tag}_{key}', [v[key]['mean'] for v in c.values()], f'{new}:cells[*].{key}.mean', sig=dd)
+        xr(f'{tag}_frame_pct', [100 * v['d_total_ms']['mean'] / (1000 / 30) for v in c.values()], f'{new}:100*cells[*].d_total_ms.mean/33.33', d=0)
+        xr(f'{tag}_gap_tv', [abs(c[f'{m}|{b}']['micro_minus_in_ms']['mean']) for m in ('overload', 'phantom_sponges') for b in ('tv_nms', 'tv_batched')],
+           f'{new}:|cells[tv*].micro_minus_in_ms.mean|', d=3)
+        xr(f'{tag}_gap_ultra', [-c[f'{m}|ultra_native']['micro_minus_in_ms']['mean'] for m in ('overload', 'phantom_sponges')],
+           f'{new}:-cells[*|ultra_native].micro_minus_in_ms.mean', d=2)
+        rho = [v['spearman_minflt_total'] for v in n['clean'].values() if v['spearman_minflt_total'] is not None]
+        if rho:  # undefined (null) when the page-fault count is constant, as in E10-RM
+            xr(f'{tag}_rho_flt', rho, f'{new}:clean[*].spearman_minflt_total', d=2)
+    al = rp['e10_allocator']
+    for grp in ('clean', 'attack'):
+        x(f'e10r_minflt_{grp}', al['E10R'][grp]['minflt_median'], f'{RP}:e10_allocator.E10R.{grp}.minflt_median', d=0)
+        x(f'e10r_slow_{grp}', 100 * al['E10R'][grp]['share_slow'], f'{RP}:100*e10_allocator.E10R.{grp}.share_slow', d=0)
+        x(f'e10r_fwd_{grp}', al['E10R'][grp]['fwd_median_ms'], f'{RP}:e10_allocator.E10R.{grp}.fwd_median_ms', d=1)
+    xr('e10rm_clean_total', list(rp['e10_clean_total_ms']['E10RM'].values()), f'{RP}:e10_clean_total_ms.E10RM[*]', d=1)
+    lv = rp['levels']
+    x('e10rm_calls_faults', lv['e10rm_calls_with_faults'], f'{RP}:levels.e10rm_calls_with_faults')
+    x('e10rm_calls', lv['e10rm_pipeline_calls'], f'{RP}:levels.e10rm_pipeline_calls')
+    x('e10rm_max_faults', lv['e10rm_max_faults'], f'{RP}:levels.e10rm_max_faults')
+    x('e9r320_level_gap', lv['e9r_n0_320']['split']['gap_pct'], f'{RP}:levels.e9r_n0_320.split.gap_pct', d=0)
+    x('e9r320_onelevel_images', lv['e9r_n0_320']['n_images'] - lv['e9r_n0_320']['images_with_both_levels'],
+      f'{RP}:levels.e9r_n0_320.n_images - images_with_both_levels')
+    x('e12_640_gap', lv['e12_640_clean']['split']['gap_pct'], f'{RP}:levels.e12_640_clean.split.gap_pct', d=0)
+    x('e12_640_share_hi', 100 * lv['e12_640_clean']['split']['share_high'], f'{RP}:100*levels.e12_640_clean.split.share_high', d=0)
+    sh = {be: lv[f'e12_640_share_slow|{be}'] for be in ('torch_pure', 'tv_nms')}
+    xr('e12_640_slow_clean', [100 * v[a] for v in sh.values() for a in v if a.startswith('clean')], f'{RP}:100*levels.e12_640_share_slow|*.clean640_*', d=0)
+    xr('e12_640_slow_patch', [100 * v[a] for v in sh.values() for a in v if not a.startswith('clean')], f'{RP}:100*levels.e12_640_share_slow|*.C*', d=0)
+    dg = 'review_20261127/diag_posthoc.json'
+    b4 = j(dg)['B3_e12_delta_total']['320|B4|torch_pure']
+    x('e12_B4_tp_dt', b4['delta_total_ms'], f'{dg}:B3_e12_delta_total.320|B4|torch_pure.delta_total_ms', d=2)
+    x('e12_B4_tp_dt_lo', b4['ci95'][0], f'{dg}:B3_e12_delta_total.320|B4|torch_pure.ci95[0]', d=2)
+    x('e12_B4_tp_dt_hi', b4['ci95'][1], f'{dg}:B3_e12_delta_total.320|B4|torch_pure.ci95[1]', d=2)
+    x('e12_B4_tp_frame', b4['share_of_frame30_pct'], f'{dg}:B3_e12_delta_total.320|B4|torch_pure.share_of_frame30_pct', d=1)
+    return write(t, None)
+
+
+BUILDERS = [t_aa, t_dose, t_nc1, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_nk, t_patches, t_threshold, t_x2, t_decomp, t_text, t_text_rev]
 
 
 def main():
@@ -692,13 +795,13 @@ def main():
             if not p.exists() or p.read_text(encoding='utf-8') != new:
                 bad.append(name)
         else:
-            p.write_text(new, encoding='utf-8')
+            p.write_text(new, encoding='utf-8', newline='\n')
     if '--text' in sys.argv:
         print(json.dumps(TXT, indent=0, ensure_ascii=False))
     if check:
         print('tables differing from a fresh build:', bad or 'none')
         sys.exit(1 if bad else 0)
-    (OUT / 'numbers_en.json').write_text(json.dumps(REG, indent=1, ensure_ascii=False), encoding='utf-8')
+    (OUT / 'numbers_en.json').write_text(json.dumps(REG, indent=1, ensure_ascii=False), encoding='utf-8', newline='\n')
     print('wrote', sum(1 for v in tabs.values() if v), 'tables,', sum(len(v) for v in REG.values()), 'numbers')
 
 
