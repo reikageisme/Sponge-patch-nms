@@ -260,7 +260,7 @@ def fig_e10(out):
     x0, x1, lo, hi = 11, 53, 255, 325
     s.rect(x0, top, x1 - x0, bot - top, sw=.3)
     bins = list(range(lo, hi + 1))
-    style = {'E10R': (ORANGE, 'E10-R, default allocator'), 'E10RM': (BLUE, 'E10-RM, fixed glibc thresholds')}
+    style = {'E10R': (ORANGE, 'E10-R, default allocator'), 'E10RM': (BLUE, 'E10-RM, fixed thresholds')}
     dens = {}
     for k, v in fwd.items():
         cnt = [0] * (len(bins) - 1)
@@ -290,11 +290,11 @@ def fig_e10(out):
     s.text(x0 + 1.2, top + 3.6, '(a)', size=3.2, weight='bold')
     for i, k in enumerate(('E10R', 'E10RM')):
         c, lab = style[k]
-        y = top + 8 + i * 7.2
+        y = top + 8 + i * 8
         s.rect(x0 + 13, y - 2.2, 3.2, 2.2, fill=c, op=.3 if k == 'E10RM' else 0, stroke=c, sw=.4)
-        s.text(x0 + 17, y - .4, lab, size=2.4)
+        s.text(x0 + 17, y - .4, lab, size=2.6)
         a = post[k]
-        s.text(x0 + 17, y + 2.5, f'page faults/call: clean {a["clean"]["minflt_median"]:.0f}, attack {a["attack"]["minflt_median"]:.0f}', size=2.2, fill='#555')
+        s.text(x0 + 17, y + 2.5, f'faults/call: clean {a["clean"]["minflt_median"]:.0f}, attack {a["attack"]["minflt_median"]:.0f}', size=2.45, fill='#555')
     # (b), (c): Δt per cell
     cells = [('overload', 'tv_nms'), ('overload', 'tv_batched'), ('overload', 'ultra_native'),
              ('phantom_sponges', 'tv_nms'), ('phantom_sponges', 'tv_batched'), ('phantom_sponges', 'ultra_native')]
