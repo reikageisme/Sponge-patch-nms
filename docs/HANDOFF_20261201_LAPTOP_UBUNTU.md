@@ -1,0 +1,137 @@
+# Sổ tay 01/12/2026: làm tiếp trên laptop Ubuntu cho tới khi hoàn thiện bài
+
+Đọc file này ĐẦU TIÊN khi mở phiên Claude Code mới trên laptop. Câu mở phiên gợi ý (copy-dán):
+
+> Đọc docs/HANDOFF_20261201_LAPTOP_UBUNTU.md trên nhánh amd-replication-20261124, làm từ việc đầu tiên còn chưa đánh dấu ở mục 3, tuân thủ mục 2. Báo cáo theo khuôn 4 mục.
+
+## 1. Hiện trạng (01/12/2026, máy Windows = máy đo AMD)
+- Nhánh `amd-replication-20261124`. Trên GitHub tới `0de5370` (dữ liệu đo 28/11). Ở máy Windows có thêm các commit 01/12:
+  `8aa4b4e` (viết lại bài theo đợt đo 28/11, Bảng 6/9/10/12, Hình 1/4/9), `88d7c02`, `78f1a8b` (sửa chú giải hình), và commit chứa file này.
+  Muốn laptop có các commit đó: hoặc đẩy lên GitHub (cần người dùng đồng ý), hoặc dùng gói `transfer/amd-replication-20261201.bundle` (mục 4, việc T1).
+- Kết quả đo 28/11 và cách đọc: `docs/reports/AMD_REVISION_RESULTS_20261201.md`. Tình trạng 6 góp ý của thầy: bảng ở mục 5.
+- Máy Windows có các gói chép sang máy khác (thư mục `D:\Sponge-patch-study\transfer\`, KHÔNG có trên GitHub):
+
+| File | Dùng cho | sha256 |
+|---|---|---|
+| `inputs_confirm_20261201.tar` (315 MB) | đầu vào phiên xác nhận E10-C + E12-M trên máy đo | `5c71b82a193f67ad2e797171aad0c0c1308ef7197f6b65f82c2ad3056e6a433a` |
+| `e7_runs_20261201.tar` (146 MB) | sinh lại bảng của bài (bảng tab_spec đọc checkpoint E7) | `db20de0ad6e161472014bc8314e47bfb2ae6fd29e7a396ba0ab4682ddcb87476` |
+| `amd-replication-20261201.bundle` | đưa các commit chưa push sang laptop | xem `transfer/amd-replication-20261201.bundle.sha256` |
+| `inputs_revision_20261128.tar` | đầu vào đợt 28/11 (đã dùng) | `af37f48d36ad24a65536c089f09f2aa13f2da89295aaa39d34bdf842f5b20d6d` |
+
+## 2. Quy tắc bắt buộc (tóm tắt CLAUDE.md của repo gốc, không có trên nhánh này)
+1. Không xóa, di chuyển, ghi đè dữ liệu thô hay kết quả đã chạy (`outputs/**`, `sponge-sim/results/**`).
+2. Không sửa code cũ (`core/`, `attack/`, `experiments/`, runner cũ trong `sponge-sim/studies/`); cần thì chép sang file mới, ghi nguồn + SHA256.
+3. Mọi con số trong bài phải truy được tới raw. Bảng và số trong chữ sinh bằng `paper_en/tables_q3/make_tables_en.py`, kiểm bằng
+   `check_numbers_en.py`. Không làm tròn cho đẹp, không điền số khi chưa có nguồn. Kết quả âm giữ nguyên.
+4. PREREG + `git tag` TRƯỚC khi đo; Claude DỪNG hỏi người dùng trước mỗi tag PREREG. Sai lệch ghi DEVIATIONS.
+5. Claude không cài gói hệ thống, không đổi cấu hình máy: in lệnh cho người dùng tự gõ (apt, mount, timer, khóa xung trên máy đo).
+6. Trong lúc đo, chỉ tiến trình đo được chạy trên máy đo; không SSH vào đọc log, không poll; kiểm `ALL_DONE` bằng MỘT lệnh sau thời gian ước tính.
+7. Chỉ `git add` đúng file của việc đang làm; không reset/clean/force-push. Đẩy lên GitHub và tạo tag chỉ khi người dùng đồng ý.
+8. Mọi phép đo thời gian của bài chỉ trên máy AMD khóa xung (Xubuntu live). Laptop KHÔNG dùng để đo số đưa vào bài.
+
+## 3. Danh sách việc (đánh dấu [x] khi xong, ghi commit)
+- [ ] **T1. Đưa bản mới nhất sang laptop** (mục 4).
+- [ ] **T2. Biên dịch bài trên laptop và kiểm bằng mắt** (mục 6): Hình 1, 4, 9 nằm đúng chỗ, Bảng 1/4/5/6 không lệch cột trong bản trích văn bản,
+      không còn tham chiếu `??`, caption không quá 60 từ.
+- [ ] **T3. Tài liệu tham khảo còn thiếu** (mục 7): Gontara 2026, survey 09/2026, Daedalus, Beyond PhantomSponges, Chen ACCV 2024, TrackFlood, YOLO26;
+      viết đoạn tách điểm mới và thêm hàng vào Bảng 1.
+- [ ] **T4. Chốt PREREG phiên xác nhận** `sponge-sim/prereg/DRAFT_PREREG_AMD_CONFIRM_20261201.md` (mục "CHỜ CHỐT"), đổi tên, commit, tag (người dùng duyệt).
+- [ ] **T5. Chạy phiên xác nhận E10-C + E12-M trên máy đo** (mục 8), mang kết quả về, kiểm SHA hai phía.
+- [ ] **T6. Phân tích phiên xác nhận và cập nhật bài** (mục 9): thay E10-RM bằng E10-C nếu xác nhận; nếu không, bỏ con số 8–11,6 ms khỏi tóm tắt/kết luận.
+- [ ] **T7. Quyết định phụ lục Raspberry Pi** (giữ rút gọn hay bỏ) và sửa theo quyết định.
+- [ ] **T8. CPU đa luồng** (mục 10): viết PREREG riêng, sửa công cụ khóa nhiều lõi, đo trên máy AMD.
+- [ ] **T9. GPU** (mục 10): chọn máy, PREREG riêng.
+- [ ] **T10. Hoàn thiện**: chạy `make_tables_en.py`, `check_numbers_en.py`, `check_manuscript.py`, `make_bundle.py`, biên dịch, gửi thầy kèm danh sách "đã sửa theo từng góp ý".
+
+## 4. T1: đưa bản mới nhất sang laptop
+Cách A (khi người dùng đã đồng ý push từ máy Windows): trên laptop
+```bash
+git clone -b amd-replication-20261124 https://github.com/reikageisme/Sponge-patch-nms.git sponge && cd sponge
+```
+Cách B (không push): chép `transfer/amd-replication-20261201.bundle` sang laptop (USB), rồi
+```bash
+git clone -b amd-replication-20261124 https://github.com/reikageisme/Sponge-patch-nms.git sponge && cd sponge
+sha256sum ../amd-replication-20261201.bundle      # so với file .sha256 đi kèm
+git fetch ../amd-replication-20261201.bundle amd-replication-20261124:refs/remotes/bundle/amd
+git merge --ff-only bundle/amd                    # phải là fast-forward; nếu không, dừng và hỏi
+```
+Để sinh lại bảng trên laptop cần thêm hai thứ không có trên GitHub: chép `e7_runs_20261201.tar` rồi `tar -xf e7_runs_20261201.tar` ở gốc repo,
+và kiểm có `paper/vi/tables/make_tables.py` (đã commit vào nhánh từ 01/12; nếu thiếu, chép từ repo gốc trên ổ D:).
+
+## 5. Tình trạng 6 góp ý của thầy (01/12)
+| # | Góp ý | Tình trạng | Còn thiếu |
+|---|---|---|---|
+| 1 | YOLOv5s nhiễu 2,8%; Bảng 10 lệch | Đã đo lại (E10-R): nguyên nhân là page fault ở nhánh sạch (bộ cấp phát glibc); NMS trong pipeline = NMS vi mô | Hiệu ứng tấn công 8–11,6 ms mới từ phiên thăm dò 10 ảnh → **T4–T6** |
+| 2 | Gontara 2026, survey 09/2026 | Chưa; đã bỏ câu "chưa ai làm" | **T3** (cần nguồn, laptop có mạng) |
+| 3 | Bỏ đóng góp (i), đưa hình học/số lớp lên | Xong | — |
+| 4 | Lưới N* 10/30/50 | Đã đo (E9-R); N* so với N=0 vẫn ở 10 (bước gọi NMS khác rỗng); N* so với N=10 (post hoc) 30 / 100–1000 | Ghi rõ post hoc; có thể đăng ký trước N*₁₀ ở lần đo sau |
+| 5 | Ngưỡng gây hại | Xong (1,667 ms, đăng ký trước) | — |
+| 6 | Một lõi; Pi ngược chiều; đa luồng + GPU | Chưa | **T7–T9** |
+Việc cũ còn lại: Bảng 1/4/5/6 đã sửa nguồn nhưng chưa kiểm trong PDF (**T2**); tài liệu Daedalus, Beyond PhantomSponges, Chen ACCV 2024, TrackFlood, YOLO26 (**T3**).
+
+## 6. T2: biên dịch trên laptop Ubuntu (người dùng tự cài gói)
+```bash
+sudo apt install -y texlive-xetex texlive-latex-extra texlive-science texlive-fonts-extra texlive-bibtex-extra latexmk poppler-utils fonts-stix
+python3 -X utf8 paper_en/make_bundle.py            # tạo paper_en/sponge_paper/ (bộ file Overleaf)
+cd paper_en/sponge_paper
+xelatex -interaction=nonstopmode main && bibtex main && xelatex -interaction=nonstopmode main && xelatex -interaction=nonstopmode main
+grep -n "undefined\|Overfull \\\\hbox" main.log | head -40
+pdftotext -layout main.pdf - | less                 # tìm "Table 1", "Table 4", "Table 5", "Table 6": mỗi dòng đủ cột, nhãn lặp ở từng dòng
+```
+Mở `main.pdf`, xem trang có Hình 1 (pipeline), Hình 4 (ngưỡng), Hình 9 (tấn công toàn ảnh): chữ trong hình đọc được, hình rộng đúng khổ chữ.
+Hình được vẽ bằng `sponge-sim/studies/figures/make_figs_revision.py` (SVG → PDF qua Microsoft Edge trên Windows). Trên Ubuntu muốn vẽ lại:
+thay hàm `export` bằng in qua Chromium (`chromium --headless --print-to-pdf=...`) hoặc chạy trên máy Windows; số đã vẽ nằm trong `figures/*_data.json`.
+
+## 7. T3: tài liệu tham khảo
+Laptop có mạng: người dùng cho phép tìm web hoặc gửi PDF/BibTeX. Với mỗi bài: đọc bản gốc, ghi BibTeX đầy đủ (DOI/trang hội nghị) vào
+`paper_en/references.bib`, KHÔNG viết từ trí nhớ. Chỗ cần thêm đã đánh dấu `% TODO(review 27/11)` ở Bảng 1 trong `main.tex`.
+Viết đoạn "khác gì" theo từng trục: nếu Gontara 2026 đã làm replay ứng viên, quét top-K, đo theo công đoạn thì ghi thẳng là đã có; điểm của bài này:
+sàn nhiễu A/A trên lõi khóa xung, ngưỡng gây hại, phân bố lớp với `batched_nms`, phát hiện sai lệch do bộ cấp phát, patch thật đo end-to-end + TOST.
+Survey 09/2026 có công thức trễ hạn kiểu Amdahl: trích nó tại mục 3.4 (mô hình ngân sách), giữ câu "không phải đóng góp lý thuyết".
+
+## 8. T5: phiên xác nhận trên máy đo AMD (Xubuntu live; như sổ tay 28/11, kèm bài học)
+Người dùng tự làm trên máy đo: tắt Windows bằng Shift + Shut down, khởi động USB live, mạng, `sudo apt install -y openssh-server`, `passwd`,
+rồi TRƯỚC khi đo: `sudo systemctl stop apt-daily.timer apt-daily-upgrade.timer motd-news.timer man-db.timer fstrim.timer`
+(28/11 timer apt làm đầy lớp ghi USB, hỏng một phiên). Không có tmux: chạy bằng `setsid nohup ... &`.
+```bash
+mkdir -p ~/ws && cd ~/ws
+git clone --depth 1 --branch prereg-amd-confirm-<ngày> https://github.com/reikageisme/Sponge-patch-nms.git repo && cd repo
+python3 -m venv .venv && .venv/bin/pip install --extra-index-url https://download.pytorch.org/whl/cpu -r sponge-sim/results/amd_20261124/full-01/e10/environment.txt
+sudo mkdir -p /mnt/d && sudo mount -o ro /dev/<phân-vùng-Data> /mnt/d
+mkdir -p /dev/shm/in && tar -xf /mnt/d/Sponge-patch-study/transfer/inputs_confirm_20261201.tar -C /dev/shm/in   # đầu vào trong RAM như 28/11
+(cd /dev/shm/in && sha256sum -c --quiet INPUTS_SHA256.txt && echo INPUTS_OK)
+ln -s /dev/shm/in/outputs outputs && ln -s /dev/shm/in/yolov8n.pt yolov8n.pt
+mkdir -p sponge-sim/results/e7_gpu/final/runs && ln -s /dev/shm/in/sponge-sim/results/e7_gpu/final/runs/e7 sponge-sim/results/e7_gpu/final/runs/e7
+sudo umount /mnt/d
+sudo bash sponge-sim/studies/linux_profile/lock_env.sh lock 2 3600000 --global-boost --seconds 35
+PREREG_TAG=prereg-amd-confirm-<ngày> RUN_ID=smoke setsid nohup bash sponge-sim/studies/linux_profile/run_confirm.sh smoke > runs_smoke.out 2>&1 &
+```
+Sau khoảng 30 phút, MỘT lệnh: `ls runs/amd-confirm/smoke/ALL_DONE; tail -3 runs_smoke.out`. Người dùng duyệt rồi chạy phiên chính
+(`RUN_ID=full-01 ... run_confirm.sh full`, ước lượng 3,5–4 h + 1,2 h). Ghi mọi khác biệt so với PREREG vào `DEVIATIONS_AMD_CONFIRM_<ngày>.md` trước khi chạy tiếp.
+Mang về: `find full-01 smoke -type f -print0 | sort -z | xargs -0 sha256sum > results.sha256`, `scp -r`, `sha256sum -c` ở laptop, rồi mới
+`lock_env.sh unlock 2` và tắt máy. Lưu vào `sponge-sim/results/amd_confirm_<ngày>/` (thư mục mới).
+
+## 9. T6: phân tích và cập nhật bài
+```bash
+R=sponge-sim/results/amd_confirm_<ngày>; E1=sponge-sim/results/amd_20261124/full-01/e1/run
+python3 -X utf8 sponge-sim/studies/e10_reference/analyze.py $R/full-01/e10c/run $E1/summary.json $E1/raw_P1_cpu2.jsonl $R/analysis/e10c_summary.json
+python3 -X utf8 sponge-sim/results/amd_revision_20261128/analysis/analyze_new_safe_spearman.py sponge-sim/studies/e10r_reference_rerun/analyze_new.py $R/full-01/e10c/run
+python3 -X utf8 sponge-sim/studies/e12_patch_remeasure_gated/analyze.py $R/full-01/e12m/run $R/analysis/e12m
+```
+Rồi trong `paper_en/tables_q3/make_tables_en.py`: thêm nguồn E10-C vào `RUNS10` (đặt E10-C là phiên chính, E10-RM thành thăm dò), chạy lại
+`make_tables_en.py` và `check_numbers_en.py`; sửa chữ ở tóm tắt, RQ3, thảo luận 5.3, hạn chế, kết luận (các chỗ có chữ "exploratory");
+trỏ `fig_e10` trong `make_figs_revision.py` sang E10-C rồi vẽ lại Hình 9.
+
+## 10. T8, T9: thiết kế đề xuất (chưa đăng ký)
+- **CPU đa luồng:** 1, 2, 4, 6 luồng, mỗi luồng một lõi vật lý, mọi SMT anh em offline, cùng 3,6 GHz. `lock_env.sh` hiện chỉ khóa MỘT CPU:
+  cần bản sao mới khóa danh sách CPU (không sửa bản cũ). Runner dùng `torch.set_num_threads(len(cpus))` theo `SPONGE_PROFILES`
+  (ví dụ `{"P4":[2,3,4,5]}`). Đo A/A từng mức luồng + E9-R (rời nhau/trộn) + E10-C rút gọn. Dự đoán theo H4: forward nhanh lên, NMS
+  chạy tuần tự, tỷ phần NMS và tỷ số toàn trình tăng theo số luồng.
+- **GPU:** `timing.timed(..., sync=torch.cuda.synchronize)` đã hỗ trợ; khóa xung GPU do người dùng tự đặt; đo NMS trên GPU và NMS trên CPU sau
+  forward GPU. Cần biết máy nào.
+- **Pi:** đề xuất giữ rút gọn, đổi tên mục thành "chế độ hậu xử lý chiếm ưu thế (YOLOv8n-seg)", nói rõ chiều kết quả khớp H4, không quy cơ chế cho NMS.
+
+## 11. Lưu ý kỹ thuật
+- Trên Windows (autocrlf), file trong `sponge-sim/results/amd_revision_20261128/` được checkout với CRLF nên `sha256sum -c` báo sai;
+  bản trong git là LF và khớp (đã kiểm 73/73 trên blob). Trên Ubuntu không gặp vấn đề này.
+- Bản tiếng Việt `paper_en/mainvi.tex` không đồng bộ với bản tiếng Anh (chỉ tham khảo).
