@@ -184,7 +184,7 @@ def fig_e9r(out):
                 cell.setdefault((r['canvas'], r['backend'], r['image_id']), []).append(r['total_ns'] / 1e6)
     t0 = {cv: st.mean(st.median(st.median(v) for k, v in cell.items() if k[0] == cv and k[1] == be) for be in COL) for cv in (320, 640)}
     det = {cv: mde[cv] / 100 * t0[cv] for cv in (320, 640)}
-    s = Svg(174, 70)
+    s = Svg(174, 76)
     ylo, yhi = 0.01, 1000
     panels = [(320, 2100, 14, 84), (640, 8400, 100, 170)]
     top, bot = 4, 58
@@ -233,12 +233,12 @@ def fig_e9r(out):
         s.line(16, y - 1, 21, y - 1, stroke=c, sw=.6)
         s.circle(18.5, y - 1, .75, fill=c)
         s.text(22.5, y, NAME[be], size=2.7)
-    for i, (dash, colr, lab) in enumerate((('0.6,0.6', '#333', 'harmful: 10% of a 33.3 ms frame (3.33 ms)'),
-                                           (None, '#333', 'harmful: 5% of a 33.3 ms frame (1.67 ms)'),
-                                           ('1.6,0.9', '#888', 'detectable: A/A MDE × ' + tsub('t', 'total', 2.7) + f' ({det[320]:.3f} / {det[640]:.3f} ms)'))):
-        y = ly + i * 3.6
-        s.line(102, y - 1, 108, y - 1, stroke=colr, sw=.4, dash=dash)
-        s.text(109.5, y, lab, size=2.7, raw=True)
+    for xl, dash, colr, lab in ((14, None, '#333', 'harmful: 5% of a 33.3 ms frame (1.67 ms)'),
+                                (72, '0.6,0.6', '#333', 'harmful: 10% (3.33 ms)'),
+                                (111, '1.6,0.9', '#888', 'detectable: A/A MDE × ' + tsub('t', 'total', 2.7) + f' ({det[320]:.3f} / {det[640]:.3f} ms)')):
+        y = 74
+        s.line(xl, y - 1, xl + 6, y - 1, stroke=colr, sw=.4, dash=dash)
+        s.text(xl + 7.5, y, lab, size=2.7, raw=True)
     export(s, out / 'fig4_pipeline_nstar.pdf', data)
 
 
@@ -254,7 +254,7 @@ def fig_e10(out):
                     fwd[k].append(r['fwd_ns'] / 1e6)
     ends = {k: json.loads((RES / rel / 'e10r_new_endpoints.json').read_text(encoding='utf-8'))['cells'] for k, rel in runs.items()}
     post = json.loads((RES / 'review_20261127/revision_posthoc.json').read_text(encoding='utf-8'))['e10_allocator']
-    s = Svg(174, 70)
+    s = Svg(174, 74)
     top, bot = 6, 52
     # (a) histogram of clean forward times
     x0, x1, lo, hi = 11, 53, 255, 325
@@ -269,7 +269,7 @@ def fig_e10(out):
             if 0 <= i < len(cnt):
                 cnt[i] += 1
         dens[k] = [c / len(v) for c in cnt]
-    ymax = max(max(d) for d in dens.values()) * 1.1
+    ymax = max(max(d) for d in dens.values()) * 1.9  # headroom: legend sits above the peaks
     for k, d in dens.items():
         c = style[k][0]
         p = f'M{x0},{bot}'
@@ -290,11 +290,10 @@ def fig_e10(out):
     s.text(x0 + 1.2, top + 3.6, '(a)', size=3.2, weight='bold')
     for i, k in enumerate(('E10R', 'E10RM')):
         c, lab = style[k]
-        y = top + 8 + i * 8
-        s.rect(x0 + 13, y - 2.2, 3.2, 2.2, fill=c, op=.3 if k == 'E10RM' else 0, stroke=c, sw=.4)
-        s.text(x0 + 17, y - .4, lab, size=2.6)
         a = post[k]
-        s.text(x0 + 17, y + 2.5, f'faults/call: clean {a["clean"]["minflt_median"]:.0f}, attack {a["attack"]["minflt_median"]:.0f}', size=2.45, fill='#555')
+        y = bot + 14.5 + i * 4.2
+        s.rect(2, y - 2.2, 3.2, 2.2, fill=c, op=.3 if k == 'E10RM' else 0, stroke=c, sw=.4)
+        s.text(6.2, y - .3, f'{lab}; page faults per call, clean {a["clean"]["minflt_median"]:.0f} / attack {a["attack"]["minflt_median"]:.0f}', size=2.5)
     # (b), (c): Δt per cell
     cells = [('overload', 'tv_nms'), ('overload', 'tv_batched'), ('overload', 'ultra_native'),
              ('phantom_sponges', 'tv_nms'), ('phantom_sponges', 'tv_batched'), ('phantom_sponges', 'ultra_native')]
@@ -330,9 +329,9 @@ def fig_e10(out):
             data['cells'][f'{k}|{m}|{be}'] = dict(d_total_ms=v['d_total_ms'], d_nms_in_ms=v['d_nms_in_ms'])
     # legend for (b)/(c)
     ly = bot + 14.5
-    s.circle(66, ly - 1, .85, fill='#000'); s.text(67.6, ly, 'end-to-end ' + tsub('Δt', 'total', 2.6) + ' (95% CI)', size=2.6, raw=True)
-    s.circle(102, ly - 1, .7, fill='#fff', stroke=ORANGE, sw=.35); s.text(103.6, ly, tsub('Δt', 'NMS', 2.6) + ' timed inside the same call', size=2.6, raw=True)
-    s.line(143, ly - 1, 147, ly - 1, stroke='#333', sw=.3, dash='1.4,0.8'); s.text(148, ly, '5% and 10% of 33.3 ms', size=2.6)
+    s.circle(92, ly - 1, .85, fill='#000'); s.text(93.6, ly, 'end-to-end ' + tsub('Δt', 'total', 2.6) + ' (95% CI)', size=2.6, raw=True)
+    s.circle(92, ly + 3.2, .7, fill='#fff', stroke=ORANGE, sw=.35); s.text(93.6, ly + 4.2, tsub('Δt', 'NMS', 2.6) + ' timed inside the same call', size=2.6, raw=True)
+    s.line(140, ly - 1, 144, ly - 1, stroke='#333', sw=.3, dash='1.4,0.8'); s.text(145, ly, '5% and 10% of 33.3 ms', size=2.6)
     export(s, out / 'fig9_attacks.pdf', data)
 
 
