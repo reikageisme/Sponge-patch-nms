@@ -33,8 +33,10 @@
 - [ ] **T1. Đưa bản mới nhất sang laptop** (mục 4).
 - [ ] **T2. Biên dịch bài trên laptop và kiểm bằng mắt** (mục 6): Hình 1, 4, 9 nằm đúng chỗ, Bảng 1/4/5/6 không lệch cột trong bản trích văn bản,
       không còn tham chiếu `??`, caption không quá 60 từ.
-- [ ] **T3. Tài liệu tham khảo còn thiếu** (mục 7): Gontara 2026, survey 09/2026, Daedalus, Beyond PhantomSponges, Chen ACCV 2024, TrackFlood, YOLO26;
-      viết đoạn tách điểm mới và thêm hàng vào Bảng 1.
+- [x] **T3. Tài liệu tham khảo còn thiếu** (mục 7): Gontara 2026, survey 09/2026, Daedalus, Beyond PhantomSponges, Chen ACCV 2024, TrackFlood, YOLO26;
+      viết đoạn tách điểm mới và thêm hàng vào Bảng 1. Xong 03-04/12 (84aa4fb; Chen ACCV 2024 và YOLO26 ngày 04/12). Chen ACCV 2024 lấy từ trang
+      tóm tắt và BibTeX của CVF (PDF không đọc được trong phiên này); bài đó đã chỉ ra page fault là nguyên nhân gốc của lỗ hổng trễ, nên đóng góp
+      (d) được viết lại: điểm mới chỉ là vai trò của page fault như sai lệch giữa nhánh sạch và nhánh tấn công. Nên đọc PDF để kiểm lại câu này.
 - [x] **T4. Chốt PREREG phiên xác nhận** `sponge-sim/prereg/DRAFT_PREREG_AMD_CONFIRM_20261201.md` (mục "CHỜ CHỐT"), đổi tên, commit, tag (người dùng duyệt).
       Xong 03/12: tag `prereg-amd-confirm-20261203` (c488ece).
 - [x] **T4b. Sửa ổ live 128 GB và SSH** (mục 7b) — trước T5. Xong 03/12 (DEVIATIONS_AMD_CONFIRM_20261203 mục 1).
