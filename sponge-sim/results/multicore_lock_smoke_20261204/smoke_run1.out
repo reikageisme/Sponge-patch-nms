@@ -1,0 +1,42 @@
+sha 9eff38deca5173d83e833a09cf6017a9327debd6b7395b3a5d3c8a78903af3ba
+Thu Dec  3 23:10:27 UTC 2026
+7.0.0-31-generic
+=== 2,3 lock
+CPU lock: turbostat failed: turbostat: Insanely slow TSC rate, TSC stops in idle?
+You can disable all c-states by booting with "idle=poll"
+or just the deep ones with "processor.max_cstate=1"
+rc 1
+online now: 0-11
+=== 2,3 verify
+CPU lock: [Errno 2] No such file or directory: '/run/sponge-cpu-lock-multi/original.json'
+rc 1
+=== 2,3 unlock
+CPU lock: [Errno 2] No such file or directory: '/run/sponge-cpu-lock-multi/original.json'
+rc 1
+RESTORED_IDENTICAL 2,3
+=== 2,3,4,5 lock
+{"cpus": [2, 3, 4, 5], "target_khz": 3600000, "samples_per_cpu": 20, "min_busy_pct": 100.0, "min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0, "tolerance_pct": 1, "per_cpu": {"2": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "3": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "4": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "5": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}}}
+CPUs [2, 3, 4, 5]: effective frequency verified at 3600000 kHz (±1%)
+Original settings saved in /run/sponge-cpu-lock-multi/original.json
+rc 0
+online now: 0-7
+=== 2,3,4,5 verify
+{"cpus": [2, 3, 4, 5], "target_khz": 3600000, "samples_per_cpu": 10, "min_busy_pct": 100.0, "min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0, "tolerance_pct": 1, "per_cpu": {"2": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "3": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "4": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "5": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}}}
+rc 0
+=== 2,3,4,5 unlock
+CPUs [2, 3, 4, 5]: original settings restored
+rc 0
+RESTORED_IDENTICAL 2,3,4,5
+=== 1,2,3,4,5 lock
+{"cpus": [1, 2, 3, 4, 5], "target_khz": 3600000, "samples_per_cpu": 20, "min_busy_pct": 100.0, "min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0, "tolerance_pct": 1, "per_cpu": {"1": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "2": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "3": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "4": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "5": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}}}
+CPUs [1, 2, 3, 4, 5]: effective frequency verified at 3600000 kHz (±1%)
+Original settings saved in /run/sponge-cpu-lock-multi/original.json
+rc 0
+online now: 0-6
+=== 1,2,3,4,5 verify
+{"cpus": [1, 2, 3, 4, 5], "target_khz": 3600000, "samples_per_cpu": 10, "min_busy_pct": 100.0, "min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0, "tolerance_pct": 1, "per_cpu": {"1": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "2": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "3": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "4": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "5": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}}}
+rc 0
+=== 1,2,3,4,5 unlock
+CPUs [1, 2, 3, 4, 5]: original settings restored
+rc 0
+RESTORED_IDENTICAL 1,2,3,4,5

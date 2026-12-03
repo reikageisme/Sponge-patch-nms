@@ -47,6 +47,10 @@ Tùy chọn thêm mức 5 = CPU {1,…,5}. Mức 6 luồng của sổ tay 01/12 
 - ĐÃ VIẾT: E9 rút gọn `studies/multicore/e9_reduced.py` (nạp worker của `e9_pipeline/run.py`, như E9-R; 320 px, N ∈ {0, 10, 100, 1000, 2100},
   rời nhau + trộn, 4 backend, 20 ảnh, cap 300 như E9). E10-C rút gọn = `e10r_reference_rerun/run.py --malloc-fixed --n-images 20`.
 - Còn lại trước tag: smoke đầu tiên của `lock_env_multi.py` (lock → verify → unlock, so policy) và smoke của runner ở mức 2.
+- ĐÃ SMOKE `lock_env_multi.py` (04/12, `results/multicore_lock_smoke_20261204/`): các mức {2,3}, {2,3,4,5}, {1,…,5} khóa và kiểm được ở
+  3 575 MHz, 100% bận trên mọi lõi; sau mỗi lần mở khóa, mọi policy/online/boost trùng hệt trước khi khóa. Nhưng lần gọi turbostat đầu
+  tiên của mỗi phiên (2/2) lỗi "Insanely slow TSC rate" và công cụ tự khôi phục; các lần sau đều qua. Trước tag cần thêm bước khởi động
+  (một lần turbostat bỏ đi hoặc tải ngắn trước `lock`) vào một bản sao mới của runner. Còn: smoke runner ở mức 2, chốt các mục CHỜ CHỐT.
 - Ước lượng thời gian sau smoke (mỗi mức khoảng 2-3 giờ, ba mức khoảng 7-9 giờ: có thể tách làm hai buổi, mỗi buổi một PREREG run ID).
 
 ## Phân tích (commit trước tag)
