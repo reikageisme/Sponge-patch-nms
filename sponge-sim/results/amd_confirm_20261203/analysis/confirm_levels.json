@@ -1,0 +1,59 @@
+{
+ "source_method": "studies/review_20261127/revision_posthoc.py:levels",
+ "source_sha256": {
+  "revision_posthoc.py": "9e850a5ede4801ed54cb973c0acaa247603ae7ee4f6a50f69418c0961bf2e148",
+  "diag_posthoc.py": "9f79e2740937d3207442c2e584b2905fc50ee337e02f8ce2d078e39c2dbde077"
+ },
+ "e12m_640_pipeline_calls": 12000,
+ "e12m_640_clean": {
+  "split": {
+   "n": 2000,
+   "median_ms": 140.992746,
+   "low_mean_ms": 141.07292967769476,
+   "high_mean_ms": 150.5235011111111,
+   "gap_pct": 6.699067960811322,
+   "share_high": 0.063,
+   "separation_sd": 5.701936287021697,
+   "cut_ms": 145.7679085
+  },
+  "bimodal_flag": true
+ },
+ "e12m_640_share_slow|torch_pure": {
+  "C2": 0.0864,
+  "C4": 0.0928,
+  "clean640_a": 0.104,
+  "clean640_b": 0.088
+ },
+ "e12m_640_gap_pp|torch_pure": {
+  "clean_range": [
+   0.088,
+   0.104
+  ],
+  "patch_range": [
+   0.0864,
+   0.0928
+  ],
+  "max_abs_gap_pp": 1.7599999999999991
+ },
+ "e12m_640_share_slow|tv_nms": {
+  "C2": 0.3956,
+  "C4": 0.3376,
+  "clean640_a": 0.43,
+  "clean640_b": 0.454
+ },
+ "e12m_640_gap_pp|tv_nms": {
+  "clean_range": [
+   0.43,
+   0.454
+  ],
+  "patch_range": [
+   0.3376,
+   0.3956
+  ],
+  "max_abs_gap_pp": 11.64
+ },
+ "e10c_pipeline_calls": 36000,
+ "e10c_calls_with_faults": 0,
+ "e10c_share_calls_with_faults": 0.0,
+ "e10c_max_faults": 0
+}

@@ -35,14 +35,22 @@
       không còn tham chiếu `??`, caption không quá 60 từ.
 - [ ] **T3. Tài liệu tham khảo còn thiếu** (mục 7): Gontara 2026, survey 09/2026, Daedalus, Beyond PhantomSponges, Chen ACCV 2024, TrackFlood, YOLO26;
       viết đoạn tách điểm mới và thêm hàng vào Bảng 1.
-- [ ] **T4. Chốt PREREG phiên xác nhận** `sponge-sim/prereg/DRAFT_PREREG_AMD_CONFIRM_20261201.md` (mục "CHỜ CHỐT"), đổi tên, commit, tag (người dùng duyệt).
-- [ ] **T4b. Sửa ổ live 128 GB và SSH** (mục 7b) — trước T5.
-- [ ] **T5. Chạy phiên xác nhận E10-C + E12-M trên máy đo** (mục 8), mang kết quả về, kiểm SHA hai phía.
-- [ ] **T6. Phân tích phiên xác nhận và cập nhật bài** (mục 9): thay E10-RM bằng E10-C nếu xác nhận; nếu không, bỏ con số 8–11,6 ms khỏi tóm tắt/kết luận.
+- [x] **T4. Chốt PREREG phiên xác nhận** `sponge-sim/prereg/DRAFT_PREREG_AMD_CONFIRM_20261201.md` (mục "CHỜ CHỐT"), đổi tên, commit, tag (người dùng duyệt).
+      Xong 03/12: tag `prereg-amd-confirm-20261203` (c488ece).
+- [x] **T4b. Sửa ổ live 128 GB và SSH** (mục 7b) — trước T5. Xong 03/12 (DEVIATIONS_AMD_CONFIRM_20261203 mục 1).
+- [x] **T5. Chạy phiên xác nhận E10-C + E12-M trên máy đo** (mục 8), mang kết quả về, kiểm SHA hai phía.
+      Xong 03-04/12: `sponge-sim/results/amd_confirm_20261203/` (41/41 file khớp SHA hai phía; CPU 2 đã mở khóa sau khi kiểm).
+- [x] **T6. Phân tích phiên xác nhận và cập nhật bài** (mục 9): thay E10-RM bằng E10-C nếu xác nhận; nếu không, bỏ con số 8–11,6 ms khỏi tóm tắt/kết luận.
+      Xong 04/12: E10-C xác nhận (5/5 dự đoán đạt; 7,06–10,0 ms, cận dưới ≥ 4,54 ms ở 6/6 ô); bài, Bảng 9/10/12, Hình 9 đã đổi sang E10-C.
+      E12-M: kết luận E12 giữ nguyên; dự đoán mức chậm 640 px trượt với tv_nms theo cách tính đã đăng ký (giải thích post hoc trong bài).
 - [ ] **T7. Quyết định phụ lục Raspberry Pi** (giữ rút gọn hay bỏ) và sửa theo quyết định.
 - [ ] **T8. CPU đa luồng** (mục 10): viết PREREG riêng, sửa công cụ khóa nhiều lõi, đo trên máy AMD.
-- [ ] **T9. GPU** (mục 10): chọn máy, PREREG riêng.
+- [ ] **T8 (tiến độ 03/12):** runner `studies/linux_profile/run_multicore.sh` và `studies/multicore/e9_reduced.py` đã viết (ad8779c), PREREG còn nháp, chưa smoke `lock_env_multi.py`.
+- [ ] **T9. GPU** (mục 10): chọn máy, PREREG riêng. Ghi chú 04/12: GPU của máy AMD là GeForce GTX 560 Ti (GF114, Fermi, `lspci`), CUDA/PyTorch hiện hành không hỗ trợ, nên cần máy khác.
 - [ ] **T10. Hoàn thiện**: chạy `make_tables_en.py`, `check_numbers_en.py`, `check_manuscript.py`, `make_bundle.py`, biên dịch, gửi thầy kèm danh sách "đã sửa theo từng góp ý".
+      Tiến độ 04/12: bảng dựng lại và `check_numbers_en.py` khớp (qua lớp bọc vì `t_spec` cần checkpoint E7 không có ở máy này, xem
+      DEVIATIONS_AMD_CONFIRM mục 13); `check_manuscript.py` sạch; pdflatex trong WSL ra 22 trang, không lỗi, không tham chiếu thiếu.
+      Còn: `make_bundle.py`, gửi thầy.
 
 ## 4. T1: đưa bản mới nhất sang laptop
 Cách A (khi người dùng đã đồng ý push từ máy Windows): trên laptop

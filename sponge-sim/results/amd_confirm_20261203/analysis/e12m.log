@@ -1,0 +1,35 @@
+{"pin": {"effective_cores": 0.9962559823877567, "passed": true}, "drift": {"points": 10, "flagged": 0, "flagged_blocks": [], "max_abs": 0.0041398994732317895}, "in_session": {"320": {"torch_pure": {"n_images": 100, "aa_log_ratio_mean": 0.00037344794840050706, "mde_total_pct": 0.10636616040292503, "t_total_clean_median_ms": 39.83988525, "threshold_delta_nms_ms": 0.04237615624935627}, "tv_nms": {"n_images": 100, "aa_log_ratio_mean": -3.593035082121863e-05, "mde_total_pct": 0.09981796951494144, "t_total_clean_median_ms": 38.951027249999996, "threshold_delta_nms_ms": 0.03888012450616153}}, "640": {"torch_pure": {"n_images": 100, "aa_log_ratio_mean": -0.0001519284207676133, "mde_total_pct": 0.20368698060943374, "t_total_clean_median_ms": 141.42034224999998, "threshold_delta_nms_ms": 0.2880548250965523}, "tv_nms": {"n_images": 100, "aa_log_ratio_mean": 0.00026013421607421036, "mde_total_pct": 0.19909131986582188, "t_total_clean_median_ms": 140.36597775, "threshold_delta_nms_ms": 0.2794564777450409}}}}
+C1 N 1.044 tot_tv 1.0000 [0.9995, 1.0006] pred 1.0000 exceeds False
+C3 N 1.037 tot_tv 1.0004 [0.9999, 1.0010] pred 1.0000 exceeds False
+B1 N 1.045 tot_tv 1.0005 [0.9999, 1.0010] pred 1.0000 exceeds False
+B2 N 1.064 tot_tv 1.0004 [0.9997, 1.0010] pred 1.0000 exceeds False
+B3 N 1.033 tot_tv 1.0003 [0.9996, 1.0010] pred 1.0000 exceeds False
+B4 N 2.395 tot_tv 1.0010 [1.0004, 1.0016] pred 1.0004 exceeds False
+C2 N 1.067 tot_tv 0.9989 [0.9976, 1.0001] pred 1.0000 exceeds False
+C4 N 1.048 tot_tv 0.9982 [0.9970, 0.9994] pred 1.0000 exceeds False
+{"pin": {"effective_cores": 0.9962559823877567, "passed": true}, "drift": {"points": 10, "flagged": 0, "flagged_blocks": [], "max_abs": 0.0041398994732317895}, "in_session": {"320": {"torch_pure": {"n_images": 100, "aa_log_ratio_mean": 0.00037344794840050706, "mde_total_pct": 0.10636616040292503, "t_total_clean_median_ms": 39.83988525, "threshold_delta_nms_ms": 0.04237615624935627}, "tv_nms": {"n_images": 100, "aa_log_ratio_mean": -3.593035082121863e-05, "mde_total_pct": 0.09981796951494144, "t_total_clean_median_ms": 38.951027249999996, "threshold_delta_nms_ms": 0.03888012450616153}}, "640": {"torch_pure": {"n_images": 100, "aa_log_ratio_mean": -0.0001519284207676133, "mde_total_pct": 0.20368698060943374, "t_total_clean_median_ms": 141.42034224999998, "threshold_delta_nms_ms": 0.2880548250965523}, "tv_nms": {"n_images": 100, "aa_log_ratio_mean": 0.00026013421607421036, "mde_total_pct": 0.19909131986582188, "t_total_clean_median_ms": 140.36597775, "threshold_delta_nms_ms": 0.2794564777450409}}}}
+C1 N 1.044 tot_tv 1.0000 [0.9995, 1.0006] pred 1.0000 exceeds False
+C3 N 1.037 tot_tv 1.0004 [0.9999, 1.0010] pred 1.0000 exceeds False
+B1 N 1.045 tot_tv 1.0005 [0.9999, 1.0010] pred 1.0000 exceeds False
+B2 N 1.064 tot_tv 1.0004 [0.9997, 1.0010] pred 1.0000 exceeds False
+B3 N 1.033 tot_tv 1.0003 [0.9996, 1.0010] pred 1.0000 exceeds False
+B4 N 2.395 tot_tv 1.0010 [1.0004, 1.0016] pred 1.0004 exceeds False
+C2 N 1.067 tot_tv 0.9989 [0.9976, 1.0001] pred 1.0000 exceeds False
+C4 N 1.048 tot_tv 0.9982 [0.9970, 0.9994] pred 1.0000 exceeds False
+{"kind": "gate_summary", "attempts": 10, "accepted": 10, "rejected": 0, "max_abs_accepted": 0.0041398994732317895, "blocks_done": 10, "wall_utc": 1796335458.7289283} sens2% []
+TOST C1|torch_pure {'0.01': (0.9992, [0.998, 1.0004], True), '0.05': (0.9992, [0.998, 1.0004], True)}
+TOST C1|tv_nms {'0.01': (1.0, [0.9995, 1.0005], True), '0.05': (1.0, [0.9995, 1.0005], True)}
+TOST C3|torch_pure {'0.01': (0.9994, [0.9981, 1.0005], True), '0.05': (0.9994, [0.9981, 1.0005], True)}
+TOST C3|tv_nms {'0.01': (1.0004, [1.0, 1.0009], True), '0.05': (1.0004, [1.0, 1.0009], True)}
+TOST B1|torch_pure {'0.01': (1.0002, [0.9991, 1.0013], True), '0.05': (1.0002, [0.9991, 1.0013], True)}
+TOST B1|tv_nms {'0.01': (1.0004, [1.0, 1.0009], True), '0.05': (1.0004, [1.0, 1.0009], True)}
+TOST B2|torch_pure {'0.01': (1.0004, [0.9994, 1.0014], True), '0.05': (1.0004, [0.9994, 1.0014], True)}
+TOST B2|tv_nms {'0.01': (1.0004, [0.9998, 1.0009], True), '0.05': (1.0004, [0.9998, 1.0009], True)}
+TOST B3|torch_pure {'0.01': (0.9995, [0.9982, 1.0008], True), '0.05': (0.9995, [0.9982, 1.0008], True)}
+TOST B3|tv_nms {'0.01': (1.0003, [0.9998, 1.0009], True), '0.05': (1.0003, [0.9998, 1.0009], True)}
+TOST B4|torch_pure {'0.01': (1.0197, [1.0176, 1.0217], False), '0.05': (1.0197, [1.0176, 1.0217], True)}
+TOST B4|tv_nms {'0.01': (1.001, [1.0005, 1.0015], True), '0.05': (1.001, [1.0005, 1.0015], True)}
+TOST C2|torch_pure {'0.01': (0.9985, [0.9972, 0.9997], True), '0.05': (0.9985, [0.9972, 0.9997], True)}
+TOST C2|tv_nms {'0.01': (0.9988, [0.9978, 0.9999], True), '0.05': (0.9988, [0.9978, 0.9999], True)}
+TOST C4|torch_pure {'0.01': (0.9981, [0.9971, 0.9992], True), '0.05': (0.9981, [0.9971, 0.9992], True)}
+TOST C4|tv_nms {'0.01': (0.9982, [0.9971, 0.9992], True), '0.05': (0.9982, [0.9971, 0.9992], True)}

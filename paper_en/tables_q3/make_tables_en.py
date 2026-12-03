@@ -54,7 +54,17 @@ E10RN = REV + 'full-01/e10r/run/e10r_new_endpoints.json'
 E10RMN = REV + 'full-02/e10rm/run/e10r_new_endpoints.json'
 RP = 'review_20261127/revision_posthoc.json'
 HARM = (0.05 * 1000 / 30, 0.10 * 1000 / 30)
-RUNS10 = (('E10R', 'E10-R, default allocator', E10R, E10RN), ('E10RM', 'E10-RM, fixed glibc thresholds$^{\\ddagger}$', E10RM, E10RMN))
+# ---- confirmation session of 03/12 (PREREG_AMD_CONFIRM_20261203, tag prereg-amd-confirm-20261203): E10-C replaces E10-RM as the main
+#      whole-image result (decision rule of that PREREG); E12-M is its secondary endpoint
+CONF = 'amd_confirm_20261203/'
+E10C = CONF + 'analysis/e10c_summary.json'
+E10CN = CONF + 'full-01/e10c/run/e10r_new_endpoints.json'
+CLV = CONF + 'analysis/confirm_levels.json'
+PHL = CONF + 'analysis/posthoc_levels_detail.json'
+E12M = CONF + 'full-01/e12m/run/summary.json'
+X12M = CONF + 'analysis/e12m/e12_extra.json'
+RUNS10 = (('E10R', 'E10-R, default allocator', E10R, E10RN), ('E10RM', 'E10-RM, fixed glibc thresholds$^{\\ddagger}$', E10RM, E10RMN),
+          ('E10C', 'E10-C, fixed glibc thresholds, preregistered confirmation', E10C, E10CN))
 
 
 class Tab(mt.Tab):
@@ -281,10 +291,10 @@ def t_amdahl():
     e9 = t.n(sm['p90_abs_log_err'], f'{AMD}:summary.p90_abs_log_err', d=3)
     nc = t.n(sm['n_cells'], f'{AMD}:summary.n_cells')
     ag = t.n(sm['n_star_exact_agreement'], f'{AMD}:summary.n_star_exact_agreement')
-    np_ = npass['E10R'] + ' (E10-R) and ' + npass['E10RM'] + ' (E10-RM)'
+    np_ = npass['E10R'] + ' (E10-R), ' + npass['E10RM'] + ' (E10-RM) and ' + npass['E10C'] + ' (E10-C)'
     body = rf"""\begin{{table*}}[t]
 \centering\small
-\caption{{Budget estimate $R_{{\mathrm{{pred}}}} = 1+\Delta t_{{\mathrm{{NMS}}}}/t_{{\mathrm{{total}}}}$ against the measured ratio $R_{{\mathrm{{meas}}}}$; error is $|\ln(R_{{\mathrm{{meas}}}}/R_{{\mathrm{{pred}}}})|$. Part A (post hoc): full-pipeline injection, {nc} cells, median error {e1}, 90th percentile {e9}; predicted and measured $N^{{*}}$ agree in {ag} cells. Part B: whole-image attack variants on YOLOv5s re-measured on 28/11, preregistered rule (upper 95\% bound of the median error $<0.05$); {np_} cells pass. $^{{\ddagger}}$Exploratory session, 10 images.}}
+\caption{{Budget estimate $R_{{\mathrm{{pred}}}} = 1+\Delta t_{{\mathrm{{NMS}}}}/t_{{\mathrm{{total}}}}$ against the measured ratio $R_{{\mathrm{{meas}}}}$; error is $|\ln(R_{{\mathrm{{meas}}}}/R_{{\mathrm{{pred}}}})|$. Part A (post hoc): full-pipeline injection, {nc} cells, median error {e1}, 90th percentile {e9}; predicted and measured $N^{{*}}$ agree in {ag} cells. Part B: whole-image attack variants on YOLOv5s re-measured on 28/11 and 03/12, preregistered rule (upper 95\% bound of the median error $<0.05$); {np_} cells pass. $^{{\ddagger}}$Exploratory session, 10 images.}}
 \label{{tab:amdahl}}
 \begin{{tabular}}{{@{{}}lccccc@{{}}}}
 \toprule
@@ -295,7 +305,8 @@ def t_amdahl():
 
 
 def t_attacks():
-    """E10-R (preregistered re-measurement, default allocator) and E10-RM (exploratory, fixed glibc thresholds)."""
+    """E10-R (preregistered re-measurement, default allocator), E10-RM (exploratory, fixed glibc thresholds) and E10-C
+    (preregistered confirmation with fixed glibc thresholds, 03/12)."""
     t = Tab('tab_attacks')
     lines = []
     for ri, (tag, lab, src, new) in enumerate(RUNS10):
@@ -728,7 +739,7 @@ def t_text_rev():
     fd = json.loads((ROOT / fig).read_text(encoding='utf-8'))
     for cv in ('320', '640'):
         x(f'e9r_detect_ms_{cv}', fd['detect_threshold_ms'][cv], f'{fig}:detect_threshold_ms.{cv} (A/A MDE x clean t_total of E9-R)', d=3)
-    for tag, src, new in (('e10r', E10R, E10RN), ('e10rm', E10RM, E10RMN)):
+    for tag, src, new in (('e10r', E10R, E10RN), ('e10rm', E10RM, E10RMN), ('e10c', E10C, E10CN)):
         e, n = j(src), j(new)
         x(f'{tag}_eff0', e['pin']['effective_cores'], f'{src}:pin.effective_cores', d=2)
         x(f'{tag}_eff1', e['pin_end']['effective_cores'], f'{src}:pin_end.effective_cores', d=2)
@@ -778,7 +789,80 @@ def t_text_rev():
     return write(t, None)
 
 
-BUILDERS = [t_aa, t_dose, t_nc1, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_nk, t_patches, t_threshold, t_x2, t_decomp, t_text, t_text_rev]
+def t_text_conf():
+    """Numbers of the running text from the confirmation session of 03/12 (E10-C main, E12-M secondary; registry only)."""
+    t = Tab('text_conf')
+
+    def x(label, v, src, **k):
+        TXT[label] = t.n(v, src, **k)
+
+    def xr(label, vals, src, **k):
+        x(label + '_min', min(vals), f'min({src})', **k)
+        x(label + '_max', max(vals), f'max({src})', **k)
+
+    e, n = j(E10C), j(E10CN)
+    c = n['cells']
+    xr('e10c_clean_total', [v['split']['median_ms'] for v in n['clean'].values()], f'{E10CN}:clean[*].split.median_ms', d=1)
+    x('e10c_rest_ci_above0', sum(v['rest_in_ms']['ci95'][0] > 0 for v in c.values()), f'{E10CN}:count(cells[*].rest_in_ms.ci95[0] > 0)')
+    x('e10c_fwd_ci_has0', sum(v['d_fwd_ms']['ci95'][0] <= 0 <= v['d_fwd_ms']['ci95'][1] for v in c.values()), f'{E10CN}:count(cells[*].d_fwd_ms.ci95 contains 0)')
+    xr('e10c_d_total_lo', [v['d_total_ms']['ci95'][0] for v in c.values()], f'{E10CN}:cells[*].d_total_ms.ci95[0]', d=2)
+    x('e10c_bimodal', sum(v['bimodal_flag'] for v in n['clean'].values()), f'{E10CN}:count(clean[*].bimodal_flag)')
+    xr('e10c_clean_gap', [v['split']['gap_pct'] for v in n['clean'].values()], f'{E10CN}:clean[*].split.gap_pct', d=1)
+    am = e['amdahl']
+    xr('e10c_amdahl_err_pass', [v['median_abs_log_err'] for v in am.values() if v['passes_prereg_rule']], f'{E10C}:amdahl[passing].median_abs_log_err', d=3)
+    for k, v in am.items():
+        if not v['passes_prereg_rule']:
+            x(f'e10c_amdahl_fail_pred|{k}', v['r_pred_mean'], f'{E10C}:amdahl.{k}.r_pred_mean', d=3)
+            x(f'e10c_amdahl_fail_meas|{k}', v['r_meas_mean'], f'{E10C}:amdahl.{k}.r_meas_mean', d=3)
+    lv = j(CLV)
+    x('e10c_calls_faults', lv['e10c_calls_with_faults'], f'{CLV}:e10c_calls_with_faults')
+    x('e10c_calls', lv['e10c_pipeline_calls'], f'{CLV}:e10c_pipeline_calls')
+    x('e10c_max_faults', lv['e10c_max_faults'], f'{CLV}:e10c_max_faults')
+    # E12-M (secondary endpoint)
+    s12, x12 = j(E12M), j(X12M)
+    g = x12['gate']['summary']
+    x('e12m_acc', g['accepted'], f'{X12M}:gate.summary.accepted'); x('e12m_att', g['attempts'], f'{X12M}:gate.summary.attempts')
+    x('e12m_drift_pct', g['max_abs_accepted'] * 100, f'{X12M}:gate.summary.max_abs_accepted*100', d=2)
+    x('e12m_eff', s12['pin']['effective_cores'], f'{E12M}:pin.effective_cores', d=2)
+    tost = x12['P4_tost']
+    x('e12m_tost1_n', sum(v['0.01']['equivalent'] for v in tost.values()), f'{X12M}:count(P4_tost[*].0.01.equivalent)')
+    x('e12m_tost_cells', len(tost), f'{X12M}:P4_tost(len)')
+    v = tost['B4|torch_pure']['0.01']
+    x('e12m_tost_B4_torch_pure_mean', v['mean_ratio'], f'{X12M}:P4_tost.B4|torch_pure.0.01.mean_ratio', d=4)
+    x('e12m_tost_B4_torch_pure_lo', v['ci90_ratio'][0], f'{X12M}:P4_tost.B4|torch_pure.0.01.ci90_ratio[0]', d=4)
+    x('e12m_tost_B4_torch_pure_hi', v['ci90_ratio'][1], f'{X12M}:P4_tost.B4|torch_pure.0.01.ci90_ratio[1]', d=4)
+    cells = [(a, b) for a in s12['arms'] for b in ('torch_pure', 'tv_nms')]
+    x('e12m_exceed_n', sum(s12['arms'][a][f'total_{b}']['exceeds_in_session_mde'] for a, b in cells), f'{E12M}:count(arms[*].total_*.exceeds_in_session_mde)')
+    x('e12m_h3_in', sum(s12['arms'][a][f'total_{b}']['amdahl_pred_inside_ci'] for a, b in cells), f'{E12M}:count(arms[*].total_*.amdahl_pred_inside_ci)')
+    x('e12m_h3_n', len(cells), f'{E12M}:arms[*].total_[torch_pure,tv_nms](count)')
+    ga = [s12['arms'][a]['total_tv_nms']['ratio_mean'] for a in ('C1', 'C3', 'B1', 'B2', 'B3', 'C2', 'C4')]
+    xr('e12m_ga_tv', ga, f'{E12M}:arms[C1,C3,B1,B2,B3,C2,C4].total_tv_nms.ratio_mean', d=4)
+    for cv in ('320', '640'):
+        xr(f'e12m_mde_{cv}', [s12['in_session'][cv][b]['mde_total_pct'] for b in ('torch_pure', 'tv_nms')], f'{E12M}:in_session.{cv}.*.mde_total_pct', d=2)
+    for a in ('C2', 'C4'):
+        for b in ('tv_nms', 'torch_pure'):
+            w = s12['arms'][a][f'total_{b}']
+            x(f'e12m_{a}_{b}', w['ratio_mean'], f'{E12M}:arms.{a}.total_{b}.ratio_mean', d=4)
+            x(f'e12m_{a}_{b}_lo', w['ratio_ci95'][0], f'{E12M}:arms.{a}.total_{b}.ratio_ci95[0]', d=4)
+            x(f'e12m_{a}_{b}_hi', w['ratio_ci95'][1], f'{E12M}:arms.{a}.total_{b}.ratio_ci95[1]', d=4)
+    x('e12m_640_gap', lv['e12m_640_clean']['split']['gap_pct'], f'{CLV}:e12m_640_clean.split.gap_pct', d=1)
+    x('e12m_640_share_hi', 100 * lv['e12m_640_clean']['split']['share_high'], f'{CLV}:100*e12m_640_clean.split.share_high', d=1)
+    for be in ('torch_pure', 'tv_nms'):
+        sh = lv[f'e12m_640_share_slow|{be}']
+        xr(f'e12m_640_slow_clean_{be}', [100 * w for a, w in sh.items() if a.startswith('clean')], f'{CLV}:100*e12m_640_share_slow|{be}.clean640_*', d=0)
+        xr(f'e12m_640_slow_patch_{be}', [100 * w for a, w in sh.items() if not a.startswith('clean')], f'{CLV}:100*e12m_640_share_slow|{be}.C*', d=0)
+        x(f'e12m_640_gap_pp_{be}', lv[f'e12m_640_gap_pp|{be}']['max_abs_gap_pp'], f'{CLV}:e12m_640_gap_pp|{be}.max_abs_gap_pp', d=1)
+    ph = j(PHL)['e12m_20261203']
+    x('e12m_640_tv_split_gap', ph['tv_nms']['split']['gap_pct'], f'{PHL}:e12m_20261203.tv_nms.split.gap_pct', d=1)
+    x('e12m_640_tv_bimodal', int(ph['tv_nms']['bimodal']), f'{PHL}:e12m_20261203.tv_nms.bimodal (0/1)')
+    x('e12m_640_tv_slow_pooled', 100 * max(ph['tv_nms']['share_slow_pooled_cut'].values()), f'{PHL}:100*max(e12m_20261203.tv_nms.share_slow_pooled_cut[*])', d=0)
+    tpp = ph['torch_pure']['share_slow_pooled_cut']
+    x('e12m_640_tp_pooled_gap_pp', 100 * max(abs(tpp[cc] - tpp[pp]) for cc in tpp if cc.startswith('clean') for pp in tpp if not pp.startswith('clean')),
+      f'{PHL}:100*max|e12m_20261203.torch_pure.share_slow_pooled_cut[clean*]-[C*]|', d=1)
+    return write(t, None)
+
+
+BUILDERS = [t_aa, t_dose, t_nc1, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_nk, t_patches, t_threshold, t_x2, t_decomp, t_text, t_text_rev, t_text_conf]
 
 
 def main():
