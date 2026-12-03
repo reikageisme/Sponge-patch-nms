@@ -36,6 +36,7 @@
 - [ ] **T3. Tài liệu tham khảo còn thiếu** (mục 7): Gontara 2026, survey 09/2026, Daedalus, Beyond PhantomSponges, Chen ACCV 2024, TrackFlood, YOLO26;
       viết đoạn tách điểm mới và thêm hàng vào Bảng 1.
 - [ ] **T4. Chốt PREREG phiên xác nhận** `sponge-sim/prereg/DRAFT_PREREG_AMD_CONFIRM_20261201.md` (mục "CHỜ CHỐT"), đổi tên, commit, tag (người dùng duyệt).
+- [ ] **T4b. Sửa ổ live 128 GB và SSH** (mục 7b) — trước T5.
 - [ ] **T5. Chạy phiên xác nhận E10-C + E12-M trên máy đo** (mục 8), mang kết quả về, kiểm SHA hai phía.
 - [ ] **T6. Phân tích phiên xác nhận và cập nhật bài** (mục 9): thay E10-RM bằng E10-C nếu xác nhận; nếu không, bỏ con số 8–11,6 ms khỏi tóm tắt/kết luận.
 - [ ] **T7. Quyết định phụ lục Raspberry Pi** (giữ rút gọn hay bỏ) và sửa theo quyết định.
@@ -88,6 +89,17 @@ Laptop có mạng: người dùng cho phép tìm web hoặc gửi PDF/BibTeX. V�
 Viết đoạn "khác gì" theo từng trục: nếu Gontara 2026 đã làm replay ứng viên, quét top-K, đo theo công đoạn thì ghi thẳng là đã có; điểm của bài này:
 sàn nhiễu A/A trên lõi khóa xung, ngưỡng gây hại, phân bố lớp với `batched_nms`, phát hiện sai lệch do bộ cấp phát, patch thật đo end-to-end + TOST.
 Survey 09/2026 có công thức trễ hạn kiểu Amdahl: trích nó tại mục 3.4 (mô hình ngân sách), giữ câu "không phải đóng góp lý thuyết".
+
+## 7b. Ổ live mới 128 GB (ADATA SP900, 03/12/2026): làm TRƯỚC T5
+Đọc ổ từ Windows (chỉ đọc) ngày 03/12: FAT32 30 GB (Rufus, Xubuntu 24.04.5) + khoảng 89 GB chưa phân vùng; chế độ "lưu thay đổi" là file
+`/sponge-live/writable` 4 GB (giới hạn FAT32, đã dùng 3,09 GB, còn khoảng 1,2 GB). SSH trong lớp ghi đã chạy được tới 28/11, nhưng
+`/etc/ssh/sshd_config` chỉ còn 1 dòng từ 24/11 (thiếu `Include` và `Subsystem sftp`, nên `scp` dễ hỏng). Nhật ký không có lần khởi động
+nào sau 28/11, nên lỗi SSH ngày 03/12 chưa rõ: cần nguyên văn thông báo lỗi.
+Cách sửa: script `sponge-sim/studies/linux_profile/fix_live_usb_128gb.sh` (bản sao trên USB: `/cdrom/sponge-fix/`). Khởi động mục
+"Try or Install Xubuntu" (không lưu thay đổi), chạy `sudo bash /cdrom/sponge-fix/fix_live_usb_128gb.sh`: tạo phân vùng ext4 nhãn
+`writable` trên phần trống, chép nguyên lớp ghi cũ sang và nới ra hết, khôi phục `sshd_config` mặc định của Ubuntu, đổi tên file 4 GB cũ
+thành `writable.old-4gb` (không xóa). Sau đó khởi động mục mặc định và kiểm theo phần cuối script (df khoảng 85-89 GB, `sshd -t`, `scp`).
+Khi đã có phân vùng lớn: ở mục 8 có thể giải nén đầu vào vào ổ thay vì `/dev/shm`; ghi lựa chọn vào DEVIATIONS của phiên đó.
 
 ## 8. T5: phiên xác nhận trên máy đo AMD (Xubuntu live; như sổ tay 28/11, kèm bài học)
 Người dùng tự làm trên máy đo: tắt Windows bằng Shift + Shut down, khởi động USB live, mạng, `sudo apt install -y openssh-server`, `passwd`,
