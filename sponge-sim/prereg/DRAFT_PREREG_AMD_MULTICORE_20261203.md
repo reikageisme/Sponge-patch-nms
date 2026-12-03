@@ -39,9 +39,14 @@ Tùy chọn thêm mức 5 = CPU {1,…,5}. Mức 6 luồng của sổ tay 01/12 
 - Δt_total của E10-C rút gọn giữ cùng bậc với đơn lõi (vài ms đến khoảng 11 ms), vượt 1,667 ms ở mọi mức nếu E10-C đơn lõi xác nhận.
 
 ## Việc phải xong TRƯỚC tag (CHỜ CHỐT)
-- Runner mới `studies/linux_profile/run_multicore.sh` và lớp bọc chọn profile: runner E9-R/E10-R/A/A hiện ghi cứng `profile='P1_cpu2'` trong
-  CONFIG và E10-R tạo tiến trình worker bằng `__file__`, nên lớp bọc phải truyền profile cho cả worker (không sửa runner cũ).
-- Cổng kiểm tra của runner dùng `lock_env_multi.py verify <danh sách>` thay cho `lock_env.sh verify 2`.
+- ĐÃ VIẾT (03/12, chưa chạy trên máy đo): `studies/linux_profile/run_multicore.sh smoke|full <1|2|4|5>`. Không cần lớp bọc profile:
+  mọi runner đọc danh sách CPU của tên `P1_cpu2` từ biến `SPONGE_PROFILES` (`hw_linux.profiles`) rồi gọi `torch.set_num_threads(len(cpus))`,
+  và worker con thừa hưởng biến môi trường; runner đặt `SPONGE_PROFILES={"P1_cpu2":[<danh sách>]}` và ghi nó vào `profiles.json`.
+  A/A chạy KHÔNG có `--require-lock` (cờ này chỉ nhận một CPU logic); khóa được kiểm bằng `lock_env_multi.py verify <danh sách>` trước và
+  sau mỗi thí nghiệm, kèm kiểm luồng SMT anh em (CPU n+6) đã tắt.
+- ĐÃ VIẾT: E9 rút gọn `studies/multicore/e9_reduced.py` (nạp worker của `e9_pipeline/run.py`, như E9-R; 320 px, N ∈ {0, 10, 100, 1000, 2100},
+  rời nhau + trộn, 4 backend, 20 ảnh, cap 300 như E9). E10-C rút gọn = `e10r_reference_rerun/run.py --malloc-fixed --n-images 20`.
+- Còn lại trước tag: smoke đầu tiên của `lock_env_multi.py` (lock → verify → unlock, so policy) và smoke của runner ở mức 2.
 - Ước lượng thời gian sau smoke (mỗi mức khoảng 2-3 giờ, ba mức khoảng 7-9 giờ: có thể tách làm hai buổi, mỗi buổi một PREREG run ID).
 
 ## Phân tích (commit trước tag)
