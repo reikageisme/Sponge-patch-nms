@@ -1,7 +1,8 @@
-# BẢN NHÁP đăng ký trước: phiên xác nhận với bộ cấp phát glibc cố định (soạn 01/12/2026)
+# Đăng ký trước: phiên xác nhận với bộ cấp phát glibc cố định (soạn 01/12/2026, chốt 03/12/2026)
 
-**Trạng thái: NHÁP, CHƯA có hiệu lực.** Có hiệu lực khi tác giả đọc, chốt các mục "CHỜ CHỐT", đổi tên thành
-`PREREG_AMD_CONFIRM_<ngày>.md`, commit và tạo tag `prereg-amd-confirm-<ngày>` TRƯỚC smoke (CLAUDE.md: dừng hỏi trước mọi tag PREREG).
+**Trạng thái: CÓ HIỆU LỰC từ tag `prereg-amd-confirm-20261203`.** Tác giả duyệt ngày 03/12/2026 với hai lựa chọn đề xuất ở mục Endpoint
+(giữ ngưỡng 1,667/3,333 ms; không đo thêm E9-R 640 px). Bản nháp là `DRAFT_PREREG_AMD_CONFIRM_20261201.md` (commit 103fec8);
+ngoài tiêu đề, dòng trạng thái, mục "Đã chốt" và tên thư mục đầu ra, nội dung giữ nguyên.
 
 ## Lý do
 Đợt 28/11 (`PREREG_AMD_REVISION_20261128.md`) cho thấy: với bộ cấp phát mặc định, nhánh sạch của E10 bị page fault (trung vị 12 736 lần/lần gọi,
@@ -37,8 +38,8 @@ Biến môi trường glibc: `MALLOC_MMAP_THRESHOLD_=33554432`, `MALLOC_TRIM_THR
   ngày 24/11, không đổi; (e) số lần gọi có page fault khác 0 (mô tả).
 - **E12-M, phụ:** các endpoint E12 (H1–H3, TOST ±1%) như `DRAFT_PREREG_E12_patch_remeasure_gated.md`, và tỷ lệ lần gọi ở mức chậm theo nhánh
   ở 640 px (mô tả, cùng cách tính với `revision_posthoc.py:levels`).
-- **CHỜ CHỐT:** giữ hay đổi ngưỡng 1,667/3,333 ms (đề xuất: giữ, đã đăng ký 28/11); có đo thêm 640 px của E9-R với glibc cố định không
-  (đề xuất: không, vì mức cố định theo ảnh và không có hai mức ở 640 px).
+- **Đã chốt (03/12/2026):** giữ ngưỡng 1,667 ms (chính) / 3,333 ms (độ nhạy) như đã đăng ký 28/11; KHÔNG đo thêm 640 px của E9-R với
+  glibc cố định (mức cố định theo ảnh và không có hai mức ở 640 px).
 
 ## Dự đoán (theo E10-RM, không mù)
 - E10-C: page fault khác 0 ở dưới 1% lần gọi; MDE trong phiên < 1%; tỷ số toàn trình vượt 1 + MDE ở ≥ 5/6 ô; Δt_total vượt 1,667 ms ở ≥ 5/6 ô;
@@ -59,4 +60,4 @@ Nếu không xác nhận: báo nguyên trạng, bỏ con số 8–11,6 ms khỏi
 CPU đa luồng, GPU (PREREG riêng), Pi 3B, E1, E9-R.
 
 ## Đầu ra
-`runs/amd-confirm/<smoke|full>/<thí nghiệm>/` trên máy live; sao về `sponge-sim/results/amd_confirm_<ngày>/` kèm SHA-256 hai phía trước khi tắt máy.
+`runs/amd-confirm/<smoke|full>/<thí nghiệm>/` trên máy live; sao về `sponge-sim/results/amd_confirm_20261203/` kèm SHA-256 hai phía trước khi tắt máy.
