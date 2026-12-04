@@ -1,0 +1,9 @@
+overload|tv_batched {'d_total_ms': 7.243, 'd_nms_in_ms': 7.373, 'd_nms_micro_ms': 7.332, 'd_fwd_ms': -0.233, 'rest_in_ms': -0.13, 'micro_minus_in_ms': -0.041} harm {'1.6666666666666667': True, '3.3333333333333335': True}
+overload|tv_nms {'d_total_ms': 9.576, 'd_nms_in_ms': 9.293, 'd_nms_micro_ms': 9.288, 'd_fwd_ms': 0.175, 'rest_in_ms': 0.283, 'micro_minus_in_ms': -0.004} harm {'1.6666666666666667': True, '3.3333333333333335': True}
+overload|ultra_native {'d_total_ms': 9.002, 'd_nms_in_ms': 9.153, 'd_nms_micro_ms': 8.709, 'd_fwd_ms': -0.248, 'rest_in_ms': -0.151, 'micro_minus_in_ms': -0.444} harm {'1.6666666666666667': True, '3.3333333333333335': True}
+phantom_sponges|tv_batched {'d_total_ms': 9.915, 'd_nms_in_ms': 9.86, 'd_nms_micro_ms': 9.828, 'd_fwd_ms': -0.046, 'rest_in_ms': 0.054, 'micro_minus_in_ms': -0.032} harm {'1.6666666666666667': True, '3.3333333333333335': True}
+phantom_sponges|tv_nms {'d_total_ms': 10.258, 'd_nms_in_ms': 9.757, 'd_nms_micro_ms': 9.745, 'd_fwd_ms': 0.405, 'rest_in_ms': 0.501, 'micro_minus_in_ms': -0.013} harm {'1.6666666666666667': True, '3.3333333333333335': True}
+phantom_sponges|ultra_native {'d_total_ms': 10.446, 'd_nms_in_ms': 10.373, 'd_nms_micro_ms': 10.029, 'd_fwd_ms': -0.021, 'rest_in_ms': 0.073, 'micro_minus_in_ms': -0.344} harm {'1.6666666666666667': True, '3.3333333333333335': True}
+clean tv_batched MDE 2.319% bimodal False rho(minflt,total) None
+clean tv_nms MDE 2.337% bimodal False rho(minflt,total) None
+clean ultra_native MDE 2.311% bimodal False rho(minflt,total) None

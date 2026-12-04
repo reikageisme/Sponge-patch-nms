@@ -1,0 +1,57 @@
+{"cpus": [2], "target_khz": 3600000, "samples_per_cpu": 35, "min_busy_pct": 100.0, "min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0, "tolerance_pct": 1, "per_cpu": {"2": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}}}
+CPUs [2]: effective frequency verified at 3600000 kHz (±1%)
+Original settings saved in /run/sponge-cpu-lock-multi/original.json
+[2026-12-03T23:27:00Z] locked cores1 (2)
+[2026-12-03T23:27:12Z] start aa320 cores1 smoke
+[2026-12-03T23:27:34Z] done aa320 cores1 smoke
+[2026-12-03T23:27:46Z] start aa640 cores1 smoke
+[2026-12-03T23:28:13Z] done aa640 cores1 smoke
+[2026-12-03T23:28:24Z] start e9mc cores1 smoke
+[2026-12-03T23:29:30Z] done e9mc cores1 smoke
+[2026-12-03T23:29:42Z] start e10cmc cores1 smoke
+[2026-12-03T23:32:08Z] done e10cmc cores1 smoke
+CPUs [2]: original settings restored
+[2026-12-03T23:32:08Z] cores1 smoke rc=0
+{"cpus": [2, 3], "target_khz": 3600000, "samples_per_cpu": 35, "min_busy_pct": 100.0, "min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0, "tolerance_pct": 1, "per_cpu": {"2": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "3": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}}}
+CPUs [2, 3]: effective frequency verified at 3600000 kHz (±1%)
+Original settings saved in /run/sponge-cpu-lock-multi/original.json
+[2026-12-03T23:32:44Z] locked cores2 (2,3)
+[2026-12-03T23:32:56Z] start aa320 cores2 smoke
+[2026-12-03T23:33:17Z] done aa320 cores2 smoke
+[2026-12-03T23:33:29Z] start aa640 cores2 smoke
+[2026-12-03T23:33:53Z] done aa640 cores2 smoke
+[2026-12-03T23:34:04Z] start e9mc cores2 smoke
+[2026-12-03T23:35:00Z] done e9mc cores2 smoke
+[2026-12-03T23:35:12Z] start e10cmc cores2 smoke
+[2026-12-03T23:36:53Z] done e10cmc cores2 smoke
+CPUs [2, 3]: original settings restored
+[2026-12-03T23:36:53Z] cores2 smoke rc=0
+{"cpus": [2, 3, 4, 5], "target_khz": 3600000, "samples_per_cpu": 35, "min_busy_pct": 100.0, "min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0, "tolerance_pct": 1, "per_cpu": {"2": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "3": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "4": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "5": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}}}
+CPUs [2, 3, 4, 5]: effective frequency verified at 3600000 kHz (±1%)
+Original settings saved in /run/sponge-cpu-lock-multi/original.json
+[2026-12-03T23:37:30Z] locked cores4 (2,3,4,5)
+[2026-12-03T23:37:41Z] start aa320 cores4 smoke
+[2026-12-03T23:38:02Z] done aa320 cores4 smoke
+[2026-12-03T23:38:14Z] start aa640 cores4 smoke
+[2026-12-03T23:38:37Z] done aa640 cores4 smoke
+[2026-12-03T23:38:48Z] start e9mc cores4 smoke
+[2026-12-03T23:39:39Z] done e9mc cores4 smoke
+[2026-12-03T23:39:50Z] start e10cmc cores4 smoke
+[2026-12-03T23:41:13Z] done e10cmc cores4 smoke
+CPUs [2, 3, 4, 5]: original settings restored
+[2026-12-03T23:41:13Z] cores4 smoke rc=0
+{"cpus": [1, 2, 3, 4, 5], "target_khz": 3600000, "samples_per_cpu": 35, "min_busy_pct": 100.0, "min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0, "tolerance_pct": 1, "per_cpu": {"1": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "2": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "3": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "4": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}, "5": {"min_bzy_mhz": 3575.0, "max_bzy_mhz": 3575.0}}}
+CPUs [1, 2, 3, 4, 5]: effective frequency verified at 3600000 kHz (±1%)
+Original settings saved in /run/sponge-cpu-lock-multi/original.json
+[2026-12-03T23:41:49Z] locked cores5 (1,2,3,4,5)
+[2026-12-03T23:42:01Z] start aa320 cores5 smoke
+[2026-12-03T23:42:22Z] done aa320 cores5 smoke
+[2026-12-03T23:42:33Z] start aa640 cores5 smoke
+[2026-12-03T23:42:56Z] done aa640 cores5 smoke
+[2026-12-03T23:43:07Z] start e9mc cores5 smoke
+[2026-12-03T23:43:57Z] done e9mc cores5 smoke
+[2026-12-03T23:44:09Z] start e10cmc cores5 smoke
+[2026-12-03T23:45:26Z] done e10cmc cores5 smoke
+CPUs [1, 2, 3, 4, 5]: original settings restored
+[2026-12-03T23:45:26Z] cores5 smoke rc=0
+[2026-12-03T23:45:26Z] SESSION_DONE

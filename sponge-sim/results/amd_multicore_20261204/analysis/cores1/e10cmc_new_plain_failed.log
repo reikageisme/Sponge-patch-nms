@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/c/Data/Sponge-patch-nms-main/sponge-sim/studies/e10r_reference_rerun/analyze_new.py", line 114, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/c/Data/Sponge-patch-nms-main/sponge-sim/studies/e10r_reference_rerun/analyze_new.py", line 104, in main
+    split=split, bimodal_flag=diag.bimodal(split), spearman_minflt_total=diag.spearman(flt, tot),
+                                                                         ~~~~~~~~~~~~~^^^^^^^^^^
+  File "/mnt/c/Data/Sponge-patch-nms-main/sponge-sim/studies/review_20261127/diag_posthoc.py", line 199, in spearman
+    return num / math.sqrt(sum((x - ma) ** 2 for x in ra) * sum((y - mb) ** 2 for y in rb))
+           ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero

@@ -6042,5 +6042,649 @@
    "text": "2.8",
    "source": "amd_confirm_20261203/analysis/posthoc_levels_detail.json:100*max|e12m_20261203.torch_pure.share_slow_pooled_cut[clean*]-[C*]|"
   }
+ ],
+ "tab_threads": [
+  {
+   "text": "1",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1 (level name)"
+  },
+  {
+   "text": "264.8",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_clean.ultra_native.fwd_median_ms"
+  },
+  {
+   "text": "269.7",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_clean.ultra_native.total_median_ms"
+  },
+  {
+   "text": "0.05",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_clean[*].nms_share_pct)"
+  },
+  {
+   "text": "0.20",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_clean[*].nms_share_pct)"
+  },
+  {
+   "text": "8.1",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "11.2",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "6",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1:count(e10cmc_cells[*].above_harm.1.667)"
+  },
+  {
+   "text": "6",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_cells(len)"
+  },
+  {
+   "text": "3.0",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.100*(e10cmc_total_ratio[*].mean-1))"
+  },
+  {
+   "text": "4.1",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.100*(e10cmc_total_ratio[*].mean-1))"
+  },
+  {
+   "text": "0.35",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_in_session_mde_pct[*])"
+  },
+  {
+   "text": "1.168",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_ratio_vs_n0.320|ultra_native|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "6.50",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_ratio_vs_n0.320|torch_pure|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "2",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2 (level name)"
+  },
+  {
+   "text": "152.0",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_clean.ultra_native.fwd_median_ms"
+  },
+  {
+   "text": "155.4",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_clean.ultra_native.total_median_ms"
+  },
+  {
+   "text": "0.08",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_clean[*].nms_share_pct)"
+  },
+  {
+   "text": "0.35",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_clean[*].nms_share_pct)"
+  },
+  {
+   "text": "8.7",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "11.9",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "6",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2:count(e10cmc_cells[*].above_harm.1.667)"
+  },
+  {
+   "text": "6",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_cells(len)"
+  },
+  {
+   "text": "5.6",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.100*(e10cmc_total_ratio[*].mean-1))"
+  },
+  {
+   "text": "7.7",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.100*(e10cmc_total_ratio[*].mean-1))"
+  },
+  {
+   "text": "1.53",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_in_session_mde_pct[*])"
+  },
+  {
+   "text": "1.251",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_ratio_vs_n0.320|ultra_native|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "9.68",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_ratio_vs_n0.320|torch_pure|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "4",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4 (level name)"
+  },
+  {
+   "text": "102.3",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_clean.ultra_native.fwd_median_ms"
+  },
+  {
+   "text": "105.4",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_clean.ultra_native.total_median_ms"
+  },
+  {
+   "text": "0.12",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_clean[*].nms_share_pct)"
+  },
+  {
+   "text": "0.52",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_clean[*].nms_share_pct)"
+  },
+  {
+   "text": "8.1",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "11.4",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "6",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4:count(e10cmc_cells[*].above_harm.1.667)"
+  },
+  {
+   "text": "6",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_cells(len)"
+  },
+  {
+   "text": "7.7",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.100*(e10cmc_total_ratio[*].mean-1))"
+  },
+  {
+   "text": "10.8",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.100*(e10cmc_total_ratio[*].mean-1))"
+  },
+  {
+   "text": "1.24",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_in_session_mde_pct[*])"
+  },
+  {
+   "text": "1.343",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_ratio_vs_n0.320|ultra_native|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "12.76",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_ratio_vs_n0.320|torch_pure|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "5",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5 (level name)"
+  },
+  {
+   "text": "94.4",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_clean.ultra_native.fwd_median_ms"
+  },
+  {
+   "text": "97.3",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_clean.ultra_native.total_median_ms"
+  },
+  {
+   "text": "0.13",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_clean[*].nms_share_pct)"
+  },
+  {
+   "text": "0.56",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_clean[*].nms_share_pct)"
+  },
+  {
+   "text": "7.2",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "10.4",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "6",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5:count(e10cmc_cells[*].above_harm.1.667)"
+  },
+  {
+   "text": "6",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_cells(len)"
+  },
+  {
+   "text": "7.5",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.100*(e10cmc_total_ratio[*].mean-1))"
+  },
+  {
+   "text": "10.8",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.100*(e10cmc_total_ratio[*].mean-1))"
+  },
+  {
+   "text": "2.34",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_in_session_mde_pct[*])"
+  },
+  {
+   "text": "1.376",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_ratio_vs_n0.320|ultra_native|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "13.79",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_ratio_vs_n0.320|torch_pure|disjoint|capNone.2100.ratio"
+  }
+ ],
+ "text_mc": [
+  {
+   "text": "7.4",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels[*].e10cmc_cells[*].d_nms_in_ms.mean)"
+  },
+  {
+   "text": "11.0",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels[*].e10cmc_cells[*].d_nms_in_ms.mean)"
+  },
+  {
+   "text": "7.2",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels[*].e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "11.9",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels[*].e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "$-$0.15",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels[*].e10cmc_cells[*].rest_in_ms.mean)"
+  },
+  {
+   "text": "1.61",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels[*].e10cmc_cells[*].rest_in_ms.mean)"
+  },
+  {
+   "text": "24",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:count(levels[*].e10cmc_cells[*].above_harm all true)"
+  },
+  {
+   "text": "24",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:count(levels[*].e10cmc_total_ratio[*].exceeds)"
+  },
+  {
+   "text": "24",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels[*].e10cmc_cells(count)"
+  },
+  {
+   "text": "0",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels[*].e10cmc_calls_with_faults)"
+  },
+  {
+   "text": "3",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels[*].e10cmc_calls_with_faults)"
+  },
+  {
+   "text": "14400",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels[*].e10cmc_calls)"
+  },
+  {
+   "text": "14400",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels[*].e10cmc_calls)"
+  },
+  {
+   "text": "0.03",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels[*].aa*.total.mde_ratio_pct)"
+  },
+  {
+   "text": "0.08",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels[*].aa*.total.mde_ratio_pct)"
+  },
+  {
+   "text": "1.0",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_pin[*].effective_cores)"
+  },
+  {
+   "text": "1.0",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_pin[*].effective_cores)"
+  },
+  {
+   "text": "1.182",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_ratio_vs_n0.320|tv_nms|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "1.171",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_ratio_vs_n0.320|tv_batched|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|torch_pure|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|torch_pure|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|torch_pure|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|torch_pure|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|tv_batched|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|tv_batched|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|tv_batched|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|tv_batched|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|tv_nms|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|tv_nms|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|tv_nms|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|tv_nms|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|ultra_native|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|ultra_native|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|ultra_native|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e9mc_n_harm.320|ultra_native|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "8.1",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "11.2",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores1.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "1.5",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_pin[*].effective_cores)"
+  },
+  {
+   "text": "1.6",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_pin[*].effective_cores)"
+  },
+  {
+   "text": "1.280",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_ratio_vs_n0.320|tv_nms|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "1.272",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_ratio_vs_n0.320|tv_batched|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|torch_pure|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|torch_pure|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|torch_pure|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|torch_pure|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|tv_batched|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|tv_batched|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|tv_batched|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|tv_batched|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|tv_nms|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|tv_nms|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|tv_nms|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|tv_nms|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|ultra_native|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|ultra_native|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|ultra_native|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e9mc_n_harm.320|ultra_native|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "8.7",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "11.9",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores2.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "2.8",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_pin[*].effective_cores)"
+  },
+  {
+   "text": "2.9",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_pin[*].effective_cores)"
+  },
+  {
+   "text": "1.383",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_ratio_vs_n0.320|tv_nms|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "1.370",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_ratio_vs_n0.320|tv_batched|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|torch_pure|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|torch_pure|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|torch_pure|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|torch_pure|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|tv_batched|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|tv_batched|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|tv_batched|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|tv_batched|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|tv_nms|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|tv_nms|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|tv_nms|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|tv_nms|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|ultra_native|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|ultra_native|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|ultra_native|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e9mc_n_harm.320|ultra_native|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "8.1",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "11.4",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores4.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "3.5",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_pin[*].effective_cores)"
+  },
+  {
+   "text": "3.6",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_pin[*].effective_cores)"
+  },
+  {
+   "text": "1.423",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_ratio_vs_n0.320|tv_nms|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "1.405",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_ratio_vs_n0.320|tv_batched|disjoint|capNone.2100.ratio"
+  },
+  {
+   "text": "100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|torch_pure|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|torch_pure|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|torch_pure|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|torch_pure|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|tv_batched|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|tv_batched|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|tv_batched|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|tv_batched|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|tv_nms|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|tv_nms|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|tv_nms|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|tv_nms|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|ultra_native|disjoint|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|ultra_native|disjoint|cap300.5pct_frame30"
+  },
+  {
+   "text": "1000",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|ultra_native|mixed|capNone.5pct_frame30"
+  },
+  {
+   "text": "$>$2100",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e9mc_n_harm.320|ultra_native|mixed|cap300.5pct_frame30"
+  },
+  {
+   "text": "7.2",
+   "source": "min(amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "10.4",
+   "source": "max(amd_multicore_20261204/analysis/levels_summary.json:levels.cores5.e10cmc_cells[*].d_total_ms.mean)"
+  },
+  {
+   "text": "2.8",
+   "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1/cores5 e10cmc_clean.ultra_native.fwd_median_ms"
+  }
  ]
 }

@@ -46,8 +46,9 @@
       Xong 04/12: E10-C xác nhận (5/5 dự đoán đạt; 7,06–10,0 ms, cận dưới ≥ 4,54 ms ở 6/6 ô); bài, Bảng 9/10/12, Hình 9 đã đổi sang E10-C.
       E12-M: kết luận E12 giữ nguyên; dự đoán mức chậm 640 px trượt với tv_nms theo cách tính đã đăng ký (giải thích post hoc trong bài).
 - [ ] **T7. Quyết định phụ lục Raspberry Pi** (giữ rút gọn hay bỏ) và sửa theo quyết định.
-- [ ] **T8. CPU đa luồng** (mục 10): viết PREREG riêng, sửa công cụ khóa nhiều lõi, đo trên máy AMD.
-- [ ] **T8 (tiến độ 03/12):** runner `studies/linux_profile/run_multicore.sh` và `studies/multicore/e9_reduced.py` đã viết (ad8779c), PREREG còn nháp, chưa smoke `lock_env_multi.py`.
+- [x] **T8. CPU đa luồng** (mục 10): viết PREREG riêng, sửa công cụ khóa nhiều lõi, đo trên máy AMD.
+- [x] **T8 (tiến độ 03/12):** runner `studies/linux_profile/run_multicore.sh` và `studies/multicore/e9_reduced.py` đã viết (ad8779c), PREREG còn nháp, chưa smoke `lock_env_multi.py`.
+- [x] **T8 (xong 04/12):** PREREG `PREREG_AMD_MULTICORE_20261204.md`, tag `prereg-amd-multicore-20261204` (d383a6a); smoke 4 mức qua; phiên chính `full-01` 1/2/4/5 lõi 23:57-04:36 UTC, rc=0 mọi mức; sao về `sponge-sim/results/amd_multicore_20261204/` (309 file, SHA hai phía khớp); phân tích `analyze_levels.sh`; bài: mục Thread scaling + Bảng `tab:threads`, tóm tắt, đóng góp (v), thảo luận, giới hạn, kết luận, dòng `tab:dev`. Cả ba dự đoán đúng (forward 265 → 94 ms, Δt_NMS 7,4-11,0 ms không đổi, tăng tương đối 3,0-4,1% → 7,5-10,8%). Bản chốt PREREG do Claude chốt theo chỉ thị, CHỜ tác giả duyệt.
 - [ ] **T9. GPU** (mục 10): chọn máy, PREREG riêng. Ghi chú 04/12: GPU của máy AMD là GeForce GTX 560 Ti (GF114, Fermi, `lspci`), CUDA/PyTorch hiện hành không hỗ trợ, nên cần máy khác.
 - [ ] **T10. Hoàn thiện**: chạy `make_tables_en.py`, `check_numbers_en.py`, `check_manuscript.py`, `make_bundle.py`, biên dịch, gửi thầy kèm danh sách "đã sửa theo từng góp ý".
       Tiến độ 04/12: bảng dựng lại và `check_numbers_en.py` khớp (qua lớp bọc vì `t_spec` cần checkpoint E7 không có ở máy này, xem
@@ -77,7 +78,7 @@ và kiểm có `paper/vi/tables/make_tables.py` (đã commit vào nhánh từ 01
 | 3 | Bỏ đóng góp (i), đưa hình học/số lớp lên | Xong | — |
 | 4 | Lưới N* 10/30/50 | Đã đo (E9-R); N* so với N=0 vẫn ở 10 (bước gọi NMS khác rỗng); N* so với N=10 (post hoc) 30 / 100–1000 | Ghi rõ post hoc; có thể đăng ký trước N*₁₀ ở lần đo sau |
 | 5 | Ngưỡng gây hại | Xong (1,667 ms, đăng ký trước) | — |
-| 6 | Một lõi; Pi ngược chiều; đa luồng + GPU | Chưa | **T7–T9** |
+| 6 | Một lõi; Pi ngược chiều; đa luồng + GPU | Đa luồng xong 04/12 (T8); GPU không đo được trên máy AMD (Fermi), ghi giới hạn | **T7–T9** |
 Việc cũ còn lại: Bảng 1/4/5/6 đã sửa nguồn nhưng chưa kiểm trong PDF (**T2**); tài liệu Daedalus, Beyond PhantomSponges, Chen ACCV 2024, TrackFlood, YOLO26 (**T3**).
 
 ## 6. T2: biên dịch trên laptop Ubuntu (người dùng tự cài gói)

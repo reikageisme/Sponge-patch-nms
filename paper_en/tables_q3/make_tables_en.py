@@ -862,7 +862,89 @@ def t_text_conf():
     return write(t, None)
 
 
-BUILDERS = [t_aa, t_dose, t_nc1, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_nk, t_patches, t_threshold, t_x2, t_decomp, t_text, t_text_rev, t_text_conf]
+# ---- multi-core session of 04/12 (PREREG_AMD_MULTICORE_20261204, tag prereg-amd-multicore-20261204): thread scaling, descriptive across levels
+MC = 'amd_multicore_20261204/analysis/levels_summary.json'
+MCH = '1.6666666666666667'
+
+
+def mc_levels():
+    lv = j(MC)['levels']
+    return [(name, lv[name]) for name in sorted(lv, key=lambda s: int(s[5:]))]
+
+
+def t_threads():
+    """Multi-core session: one row per thread level (reduced E10-C and reduced E9 injection)."""
+    t = Tab('tab_threads')
+
+    def rng(vals, src, d):
+        lo, hi = t.n(min(vals), f'min({src})', d=d), t.n(max(vals), f'max({src})', d=d)
+        return lo if lo == hi else f'{lo}--{hi}'
+    lines = []
+    for name, v in mc_levels():
+        s = f'{MC}:levels.{name}'
+        cl, cells = v['e10cmc_clean'], v['e10cmc_cells']
+        e9 = v['e9mc_ratio_vs_n0']
+        lines.append(' & '.join([
+            t.n(int(name[5:]), f'{s} (level name)'),
+            t.n(cl['ultra_native']['fwd_median_ms'], f'{s}.e10cmc_clean.ultra_native.fwd_median_ms', d=1),
+            t.n(cl['ultra_native']['total_median_ms'], f'{s}.e10cmc_clean.ultra_native.total_median_ms', d=1),
+            rng([b['nms_share_pct'] for b in cl.values()], f'{s}.e10cmc_clean[*].nms_share_pct', 2),
+            rng([c['d_total_ms']['mean'] for c in cells.values()], f'{s}.e10cmc_cells[*].d_total_ms.mean', 1),
+            t.n(sum(c['above_harm'][MCH] for c in cells.values()), f'{s}:count(e10cmc_cells[*].above_harm.1.667)') + '/'
+            + t.n(len(cells), f'{s}.e10cmc_cells(len)'),
+            rng([100 * (r['mean'] - 1) for r in v['e10cmc_total_ratio'].values()], f'{s}.100*(e10cmc_total_ratio[*].mean-1)', 1),
+            t.n(max(v['e10cmc_in_session_mde_pct'].values()), f'max({s}.e10cmc_in_session_mde_pct[*])', d=2),
+            t.n(e9['320|ultra_native|disjoint|capNone']['2100']['ratio'], f'{s}.e9mc_ratio_vs_n0.320|ultra_native|disjoint|capNone.2100.ratio', d=3),
+            t.n(e9['320|torch_pure|disjoint|capNone']['2100']['ratio'], f'{s}.e9mc_ratio_vs_n0.320|torch_pure|disjoint|capNone.2100.ratio', d=2),
+        ]) + ' \\\\')
+    body = r"""\begin{table*}[t]
+\centering\small
+\caption{Thread scaling on the frequency-locked Ryzen~5~5500 (preregistered multi-core session, one lock session per level: CPUs 2, 2--3, 2--5 and 1--5 at 3.6~GHz with the SMT siblings offline, as many PyTorch threads as cores). Forward, total, NMS share, $\Delta t_{\mathrm{total}}$, harm count, relative increase and MDE come from the reduced E10-C (YOLOv5s, 640 px, first 20 images, allocator thresholds fixed): forward and total are clean medians of the Ultralytics arm, ranges are over the three NMS implementations or the six attack cells, ``Harm'' counts cells whose 95\% CI lower bound of $\Delta t_{\mathrm{total}}$ exceeds 1.67~ms, and the MDE is the largest in-session MDE. The last two columns are end-to-end ratios of YOLOv8n at 320 px with $N=2100$ disjoint candidates and no cap against $N=0$, for the Ultralytics and the pure-PyTorch NMS.}
+\label{tab:threads}
+\begin{tabular}{@{}rrrcccrcrr@{}}
+\toprule
+Cores & Forward (ms) & Total (ms) & NMS share (\%) & $\Delta t_{\mathrm{total}}$ (ms) & Harm & Increase (\%) & MDE (\%) & Injection, Ultralytics & Injection, PyTorch \\
+\midrule
+""" + '\n'.join(lines) + END + '\\end{table*}\n'
+    return write(t, body)
+
+
+def t_text_mc():
+    """Numbers of the running text from the multi-core session (registry only)."""
+    t = Tab('text_mc')
+
+    def x(label, v, src, **k):
+        TXT[label] = t.n(v, src, **k)
+
+    def xr(label, vals, src, **k):
+        x(label + '_min', min(vals), f'min({src})', **k)
+        x(label + '_max', max(vals), f'max({src})', **k)
+    lvs = mc_levels()
+    allc = [(name, c) for name, v in lvs for c in v['e10cmc_cells'].values()]
+    xr('mc_d_nms_all', [c['d_nms_in_ms']['mean'] for _, c in allc], f'{MC}:levels[*].e10cmc_cells[*].d_nms_in_ms.mean', d=1)
+    xr('mc_d_total_all', [c['d_total_ms']['mean'] for _, c in allc], f'{MC}:levels[*].e10cmc_cells[*].d_total_ms.mean', d=1)
+    xr('mc_rest_all', [c['rest_in_ms']['mean'] for _, c in allc], f'{MC}:levels[*].e10cmc_cells[*].rest_in_ms.mean', d=2)
+    x('mc_harm_both_all', sum(all(c['above_harm'].values()) for _, c in allc), f'{MC}:count(levels[*].e10cmc_cells[*].above_harm all true)')
+    x('mc_exceeds_mde_all', sum(r['exceeds'] for _, v in lvs for r in v['e10cmc_total_ratio'].values()), f'{MC}:count(levels[*].e10cmc_total_ratio[*].exceeds)')
+    x('mc_cells_all', len(allc), f'{MC}:levels[*].e10cmc_cells(count)')
+    xr('mc_faults', [v['e10cmc_calls_with_faults'] for _, v in lvs], f'{MC}:levels[*].e10cmc_calls_with_faults')
+    xr('mc_calls', [v['e10cmc_calls'] for _, v in lvs], f'{MC}:levels[*].e10cmc_calls')
+    xr('mc_aa_mde', [v[f'aa{cv}']['total']['mde_ratio_pct'] for _, v in lvs for cv in ('320', '640')], f'{MC}:levels[*].aa*.total.mde_ratio_pct', d=2)
+    for name, v in lvs:
+        s = f'{MC}:levels.{name}'
+        xr(f'mc_pin_{name}', [p['effective_cores'] for p in v['e10cmc_pin']], f'{s}.e10cmc_pin[*].effective_cores', d=1)
+        for be in ('tv_nms', 'tv_batched'):
+            x(f'mc_e9_{be}_{name}', v['e9mc_ratio_vs_n0'][f'320|{be}|disjoint|capNone']['2100']['ratio'], f'{s}.e9mc_ratio_vs_n0.320|{be}|disjoint|capNone.2100.ratio', d=3)
+        for k, h in v['e9mc_n_harm'].items():
+            x(f'mc_nharm_{name}|{k}', h['5pct_frame30'], f'{s}.e9mc_n_harm.{k}.5pct_frame30')
+        xr(f'mc_d_total_{name}', [c['d_total_ms']['mean'] for c in v['e10cmc_cells'].values()], f'{s}.e10cmc_cells[*].d_total_ms.mean', d=1)
+    one = lvs[0][1]['e10cmc_clean']['ultra_native']['fwd_median_ms']
+    x('mc_fwd_speedup_5', one / lvs[-1][1]['e10cmc_clean']['ultra_native']['fwd_median_ms'], f'{MC}:levels.cores1/cores5 e10cmc_clean.ultra_native.fwd_median_ms', d=1)
+    return write(t, None)
+
+
+BUILDERS = [t_aa, t_dose, t_nc1, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_nk, t_patches, t_threshold, t_x2, t_decomp, t_text, t_text_rev, t_text_conf,
+            t_threads, t_text_mc]
 
 
 def main():

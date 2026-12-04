@@ -1,0 +1,1 @@
+{"pin": {"effective_cores": 1.5721994567962918, "passed": true}, "drift": {"points": 5, "flagged": 0, "max_abs": 0.006904728802920923}, "in_session_mde_pct": {"tv_batched": 1.528037540028924, "tv_nms": 1.497301945420338, "ultra_native": 1.457080302856586}}
