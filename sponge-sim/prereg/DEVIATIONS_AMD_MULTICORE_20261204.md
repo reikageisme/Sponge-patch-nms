@@ -30,3 +30,6 @@
    mọi mức; tỷ phần NMS sạch 0,05-0,20% → 0,13-0,56%; Δt_total 7,2-11,9 ms, 6/6 ô vượt cả hai ngưỡng gây hại ở mọi mức; tỷ số E9MC ở
    N = 2100 (rời nhau, không cap) ở 4 lõi lớn hơn ở 1 lõi với cả bốn backend. Ngoài dự đoán: MDE trong phiên của E10-C rút gọn tăng từ
    0,35% (1 lõi) lên 1,2-2,3% (2-5 lõi), trong khi MDE A/A giữ 0,03-0,08%; mọi ô vẫn vượt MDE trong phiên của mức đó.
+7. (04/12/2026, sau khi có kết quả) Tác giả duyệt trong phiên chat: "duyệt cứ làm hết thực nghiệm là được". Ghi nhận: đây là duyệt SAU khi đã
+   thấy kết quả, không thay cho việc chốt trước đo; các mức và thiết lập vẫn là bản Claude chốt trước tag (mục "Ai chốt" của PREREG).
+   Thí nghiệm còn lại theo góp ý số 6 là GPU: không làm được trên máy AMD (GTX 560 Ti, Fermi), cần máy khác và PREREG riêng.
