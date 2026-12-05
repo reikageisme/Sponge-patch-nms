@@ -2,7 +2,7 @@
 
 | Thư mục | Là gì | Dùng khi nào |
 |---|---|---|
-| `EN_2026-12-05_ban-day-du-thieu-GPU/` | **Bản mới nhất.** Bài tiếng Anh đầy đủ (đo lại 28/11, phiên xác nhận 03/12, phiên đa lõi 04/12, trả lời 6 góp ý của thầy); chỉ thiếu phần GPU. Tóm tắt 250 từ; 14 bảng / 1663 số đã kiểm khớp nguồn. | Gửi thầy, biên dịch PDF. |
+| `EN_2026-12-05_ban-day-du-thieu-GPU/` | **Bản mới nhất.** Bài tiếng Anh đầy đủ (đo lại 28/11, phiên xác nhận 03/12, phiên đa lõi 04/12, trả lời 6 góp ý của thầy); chỉ thiếu phần GPU. Tóm tắt 250 từ; 14 bảng / 1663 số đã kiểm khớp nguồn; không còn mã thí nghiệm nội bộ (E9-R, E10-C, …) trong bài, bảng và hình. | Gửi thầy, biên dịch PDF. |
 | `VI_2026-11-24_ban-tieng-viet-cu/` | Bản tiếng Việt đóng băng ở lần cập nhật cuối (commit c7ca8e3, 24/11). Chưa có các phiên đo sau 24/11. | Chỉ tham khảo. |
 
 Biên dịch: mở thư mục trên Overleaf (New Project > Upload Project, chọn toàn bộ file, giữ `figures/` và `tables_q3/`), trình biên dịch

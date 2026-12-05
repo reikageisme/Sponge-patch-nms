@@ -63,8 +63,8 @@ CLV = CONF + 'analysis/confirm_levels.json'
 PHL = CONF + 'analysis/posthoc_levels_detail.json'
 E12M = CONF + 'full-01/e12m/run/summary.json'
 X12M = CONF + 'analysis/e12m/e12_extra.json'
-RUNS10 = (('E10R', 'E10-R, default allocator', E10R, E10RN), ('E10RM', 'E10-RM, fixed glibc thresholds$^{\\ddagger}$', E10RM, E10RMN),
-          ('E10C', 'E10-C, fixed glibc thresholds, preregistered confirmation', E10C, E10CN))
+RUNS10 = (('E10R', 'Default allocator (re-measurement)', E10R, E10RN), ('E10RM', 'Fixed glibc thresholds, exploratory session$^{\\ddagger}$', E10RM, E10RMN),
+          ('E10C', 'Fixed glibc thresholds, preregistered confirmation', E10C, E10CN))
 
 
 class Tab(mt.Tab):
@@ -246,7 +246,7 @@ def t_nstar():
     fb = t.n(a['drift']['flagged'], f'{E9R}:drift.flagged') + '/' + t.n(a['drift']['points'], f'{E9R}:drift.points')
     body = rf"""\begin{{table*}}[t]
 \centering\small
-\caption{{Thresholds of the re-measured full-pipeline injection (E9-R; 20 images, no cap; grid 0, 10, 30, 50, 100, 300, 1000 and 2100 at 320 px, up to 8400 at 640 px). $N^{{*}}_{{0}}$: smallest level whose end-to-end ratio to $\Ntau=0$ has a lower 95\% bound above $1+\mathrm{{MDE}}$ (A/A MDE {m3}\% and {m6}\%; {fb} reference points flagged). $N^{{*}}_{{10}}$: the same rule against $\Ntau=10$ (\textbf{{post hoc}}). $N_{{\mathrm{{harm}}}}$: smallest level whose lower 95\% bound of the added time exceeds 1.67~ms, 5\% of a 33.3~ms frame. ``$>$'': not reached.}}
+\caption{{Thresholds of the re-measured full-pipeline injection (20 images, no cap; grid 0, 10, 30, 50, 100, 300, 1000 and 2100 at 320 px, up to 8400 at 640 px). $N^{{*}}_{{0}}$: smallest level whose end-to-end ratio to $\Ntau=0$ has a lower 95\% bound above $1+\mathrm{{MDE}}$ (A/A MDE {m3}\% and {m6}\%; {fb} reference points flagged). $N^{{*}}_{{10}}$: the same rule against $\Ntau=10$ (\textbf{{post hoc}}). $N_{{\mathrm{{harm}}}}$: smallest level whose lower 95\% bound of the added time exceeds 1.67~ms, 5\% of a 33.3~ms frame. ``$>$'': not reached.}}
 \label{{tab:nstar}}
 \begin{{tabular}}{{@{{}}llcccccc@{{}}}}
 \toprule
@@ -291,7 +291,7 @@ def t_amdahl():
     e9 = t.n(sm['p90_abs_log_err'], f'{AMD}:summary.p90_abs_log_err', d=3)
     nc = t.n(sm['n_cells'], f'{AMD}:summary.n_cells')
     ag = t.n(sm['n_star_exact_agreement'], f'{AMD}:summary.n_star_exact_agreement')
-    np_ = npass['E10R'] + ' (E10-R), ' + npass['E10RM'] + ' (E10-RM) and ' + npass['E10C'] + ' (E10-C)'
+    np_ = npass['E10R'] + ' (default allocator), ' + npass['E10RM'] + ' (exploratory) and ' + npass['E10C'] + ' (confirmation)'
     body = rf"""\begin{{table*}}[t]
 \centering\small
 \caption{{Budget estimate $R_{{\mathrm{{pred}}}} = 1+\Delta t_{{\mathrm{{NMS}}}}/t_{{\mathrm{{total}}}}$ against the measured ratio $R_{{\mathrm{{meas}}}}$; error is $|\ln(R_{{\mathrm{{meas}}}}/R_{{\mathrm{{pred}}}})|$. Part A (post hoc): full-pipeline injection, {nc} cells, median error {e1}, 90th percentile {e9}; predicted and measured $N^{{*}}$ agree in {ag} cells. Part B: whole-image attack variants on YOLOv5s re-measured on 28/11 and 03/12, preregistered rule (upper 95\% bound of the median error $<0.05$); {np_} cells pass. $^{{\ddagger}}$Exploratory session, 10 images.}}
@@ -899,7 +899,7 @@ def t_threads():
         ]) + ' \\\\')
     body = r"""\begin{table*}[t]
 \centering\small
-\caption{Thread scaling on the frequency-locked Ryzen~5~5500 (preregistered multi-core session, one lock session per level: CPUs 2, 2--3, 2--5 and 1--5 at 3.6~GHz with the SMT siblings offline, as many PyTorch threads as cores). Forward, total, NMS share, $\Delta t_{\mathrm{total}}$, harm count, relative increase and MDE come from the reduced E10-C (YOLOv5s, 640 px, first 20 images, allocator thresholds fixed): forward and total are clean medians of the Ultralytics arm, ranges are over the three NMS implementations or the six attack cells, ``Harm'' counts cells whose 95\% CI lower bound of $\Delta t_{\mathrm{total}}$ exceeds 1.67~ms, and the MDE is the largest in-session MDE. The last two columns are end-to-end ratios of YOLOv8n at 320 px with $N=2100$ disjoint candidates and no cap against $N=0$, for the Ultralytics and the pure-PyTorch NMS.}
+\caption{Thread scaling on the frequency-locked Ryzen~5~5500 (preregistered multi-core session, one lock session per level: CPUs 2, 2--3, 2--5 and 1--5 at 3.6~GHz with the SMT siblings offline, as many PyTorch threads as cores). Forward, total, NMS share, $\Delta t_{\mathrm{total}}$, harm count, relative increase and MDE come from the reduced confirmation session (YOLOv5s, 640 px, first 20 images, allocator thresholds fixed): forward and total are clean medians of the Ultralytics arm, ranges are over the three NMS implementations or the six attack cells, ``Harm'' counts cells whose 95\% CI lower bound of $\Delta t_{\mathrm{total}}$ exceeds 1.67~ms, and the MDE is the largest in-session MDE. The last two columns are end-to-end ratios of YOLOv8n at 320 px with $N=2100$ disjoint candidates and no cap against $N=0$, for the Ultralytics and the pure-PyTorch NMS.}
 \label{tab:threads}
 \begin{tabular}{@{}rrrcccrcrr@{}}
 \toprule

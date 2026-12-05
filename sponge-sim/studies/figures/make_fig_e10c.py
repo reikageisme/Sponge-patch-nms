@@ -66,7 +66,7 @@ def fig_e10c(out):
     x0, x1, lo, hi = 11, 53, 255, 325
     s.rect(x0, top, x1 - x0, bot - top, sw=.3)
     bins = list(range(lo, hi + 1))
-    style = {'E10R': (ORANGE, 'E10-R, default allocator'), 'E10C': (BLUE, 'E10-C, fixed thresholds')}
+    style = {'E10R': (ORANGE, 'default allocator'), 'E10C': (BLUE, 'fixed glibc thresholds')}
     dens = {}
     for k, v in fwd.items():
         cnt = [0] * (len(bins) - 1)
@@ -109,8 +109,8 @@ def fig_e10c(out):
                                  sha256=hashlib.sha256((HERE / 'make_figs_revision.py').read_bytes()).hexdigest()),
                 sources={k: f'{v}/e10r_new_endpoints.json:cells' for k, v in RUNS.items()},
                 minflt_median={k: med[k] for k in RUNS}, harm_ms=[HARM, 2 * HARM], cells={})
-    for pi, (k, x0, x1, tag, title) in enumerate((('E10R', 86, 126, '(b)', 'E10-R: default allocator, 50 images'),
-                                                  ('E10C', 130, 170, '(c)', 'E10-C: fixed thresholds, 50 images'))):
+    for pi, (k, x0, x1, tag, title) in enumerate((('E10R', 86, 126, '(b)', 'default allocator, 50 images'),
+                                                  ('E10C', 130, 170, '(c)', 'fixed glibc thresholds, 50 images'))):
         s.rect(x0, top, x1 - x0, bot - top, sw=.3)
         for v, dash in ((0, None), (HARM, '1.4,0.8'), (2 * HARM, '0.6,0.6')):
             x = lin(v, xlo, xhi, x0, x1)
