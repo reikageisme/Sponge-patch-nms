@@ -1,40 +1,34 @@
-"""Build the Overleaf bundle: one folder, only the files the two manuscripts actually use.
+"""Xuất một BẢN của bài tiếng Anh thành một thư mục tự đủ (không zip), đặt trong paper_en/cac_ban/<TEN_BAN>/.
 
-    python -X utf8 paper_en/make_bundle.py
+    python -X utf8 paper_en/make_bundle.py EN_<yyyy-mm-dd>_<mo-ta-ngan>
 
-Writes paper_en/sponge_paper/ and paper_en/sponge_paper.zip (upload the zip to Overleaf, compiler XeLaTeX,
-recompile twice). Source: the session script used on 16-17/11/2026, with repository-relative paths.
+Thư mục chỉ chứa main.tex và đúng các file nó dùng (bảng, hình, lớp cas-dc, bib, bst). Mở trên Overleaf: New Project > Upload Project,
+chọn các file trong thư mục (hoặc nén thư mục này lúc cần upload); trình biên dịch XeLaTeX, biên dịch hai lần. Không ghi đè một bản đã có.
+Bản cũ (16-17/11/2026) dựng một gói chung cho main.tex + mainvi.tex và nén zip; từ 05/12/2026 mỗi bản là một thư mục riêng.
 """
-import os
 import re
 import shutil
-import zipfile
+import sys
+from datetime import date
 from pathlib import Path
 
 R = Path(__file__).resolve().parent
-root = R / 'sponge_paper'
-(root / 'figures').mkdir(parents=True, exist_ok=True)
-(root / 'tables_q3').mkdir(parents=True, exist_ok=True)
-files = ['main.tex', 'mainvi.tex', 'references.bib', 'apa7num.bst', 'cas-dc.cls',
-         'cas-common.sty', 'thumbnails/cas-email.jpeg']
-used = set()
-for doc in ('main.tex', 'mainvi.tex'):
-    body = (R / doc).read_text(encoding='utf-8').split(chr(92) + 'begin{document}')[1]
-    used |= {m + '.tex' for m in re.findall(r'\\input\{([^}]+)\}', body)}
-    used |= {'figures/' + m for m in re.findall(r'\\includegraphics\[[^\]]*\]\{([^}]+)\}', body)}
+if len(sys.argv) != 2 or not re.fullmatch(r'[A-Z]{2}_\d{4}-\d{2}-\d{2}_[A-Za-z0-9-]+', sys.argv[1]):
+    raise SystemExit('dùng: make_bundle.py EN_<yyyy-mm-dd>_<mo-ta-ngan>   (ví dụ EN_2026-12-05_ban-day-du-thieu-GPU)')
+dest = R / 'cac_ban' / sys.argv[1]
+if dest.exists():
+    raise SystemExit(f'{dest} đã có: không ghi đè một bản đã xuất')
+files = ['main.tex', 'references.bib', 'apa7num.bst', 'cas-dc.cls', 'cas-common.sty', 'thumbnails/cas-email.jpeg']
+body = (R / 'main.tex').read_text(encoding='utf-8').split(chr(92) + 'begin{document}')[1]
+used = {m + '.tex' for m in re.findall(r'\\input\{([^}]+)\}', body)}
+used |= {'figures/' + m for m in re.findall(r'\\includegraphics\[[^\]]*\]\{([^}]+)\}', body)}
 for f in files + sorted(used):
     assert (R / f).exists(), f
-    (root / f).parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(R / f, root / f)
-(root / 'COMPILE.txt').write_text(
-    'Overleaf: upload this folder as-is (New Project > Upload Project, choose sponge_paper.zip).\n'
-    'Compiler: XeLaTeX (Menu > Compiler). Recompile twice.\n'
-    '  main.tex   = English manuscript (official)\n'
-    '  mainvi.tex = Vietnamese reading copy (set it as main document to build it)\n'
-    'figures/ and tables_q3/ hold only the files the manuscripts use.\n', encoding='utf-8', newline='\n')
-keep = {f.replace('/', os.sep) for f in files + sorted(used)} | {'COMPILE.txt'}
-z = R / 'sponge_paper.zip'
-with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
-    for rel in sorted(keep):
-        zf.write(root / rel, ('sponge_paper/' + rel).replace(os.sep, '/'))
-print('files:', len(keep), '| zip bytes:', z.stat().st_size)
+    (dest / f).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(R / f, dest / f)
+(dest / 'BIEN_DICH.txt').write_text(
+    f'Bản: {sys.argv[1]} (xuất {date.today().isoformat()} từ paper_en/main.tex)\n'
+    'Overleaf: New Project > Upload Project, chọn toàn bộ file của thư mục này (giữ thư mục figures/ và tables_q3/).\n'
+    'Trình biên dịch: XeLaTeX (Menu > Compiler). Biên dịch hai lần.\n'
+    'Máy có TeX: xelatex main && bibtex main && xelatex main && xelatex main\n', encoding='utf-8', newline='\n')
+print('bản:', dest.relative_to(R.parent), '| số file:', len(files) + len(used) + 1)

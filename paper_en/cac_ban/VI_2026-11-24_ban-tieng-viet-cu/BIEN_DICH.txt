@@ -1,0 +1,3 @@
+Bản: VI_2026-11-24_ban-tieng-viet-cu. Bản tiếng Việt đóng băng đúng như lần cập nhật cuối (commit c7ca8e3, 24/11/2026), lấy nguyên file từ git.
+KHÔNG đồng bộ với bản tiếng Anh sau ngày đó (chưa có đo lại 28/11, phiên xác nhận, phiên đa lõi). Chỉ để tham khảo.
+Overleaf: upload toàn bộ thư mục, đặt mainvi.tex làm file chính, trình biên dịch XeLaTeX, biên dịch hai lần.

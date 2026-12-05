@@ -1,6 +1,6 @@
 # Trả lời góp ý của thầy (bản 05/12/2026)
 
-Bản thảo: `paper_en/main.tex` (nhánh `amd-replication-20261124`), gói Overleaf `paper_en/sponge_paper.zip` (XeLaTeX, biên dịch hai lần).
+Bản thảo: `paper_en/main.tex` (nhánh `amd-replication-20261124`), thư mục bản nộp `paper_en/cac_ban/EN_2026-12-05_ban-day-du-thieu-GPU/` (XeLaTeX, biên dịch hai lần).
 Mọi con số dưới đây lấy từ bài; bảng và số trong bài sinh tự động từ dữ liệu đo và đã kiểm khớp nguồn (`check_numbers_en.py`).
 Các phép đo mới đều đăng ký trước (PREREG + git tag trước khi đo), trên cùng máy Ryzen 5 5500 khóa xung 3,6 GHz.
 

@@ -1,0 +1,14 @@
+# Các bản của bài (mỗi bản một thư mục, không zip)
+
+| Thư mục | Là gì | Dùng khi nào |
+|---|---|---|
+| `EN_2026-12-05_ban-day-du-thieu-GPU/` | **Bản mới nhất.** Bài tiếng Anh đầy đủ (đo lại 28/11, phiên xác nhận 03/12, phiên đa lõi 04/12, trả lời 6 góp ý của thầy); chỉ thiếu phần GPU. Tóm tắt 250 từ; 14 bảng / 1663 số đã kiểm khớp nguồn. | Gửi thầy, biên dịch PDF. |
+| `VI_2026-11-24_ban-tieng-viet-cu/` | Bản tiếng Việt đóng băng ở lần cập nhật cuối (commit c7ca8e3, 24/11). Chưa có các phiên đo sau 24/11. | Chỉ tham khảo. |
+
+Biên dịch: mở thư mục trên Overleaf (New Project > Upload Project, chọn toàn bộ file, giữ `figures/` và `tables_q3/`), trình biên dịch
+XeLaTeX, biên dịch hai lần. Máy có TeX: `xelatex main && bibtex main && xelatex main && xelatex main` (bản VI: `mainvi`).
+
+Nguồn đang làm việc vẫn nằm ở `paper_en/` (`main.tex`, `figures/`, `tables_q3/`, …) vì các script sinh bảng và vẽ hình ghi vào đó.
+Xuất một bản mới: `python -X utf8 paper_en/make_bundle.py EN_<yyyy-mm-dd>_<mo-ta-ngan>` (không ghi đè bản đã có).
+File cũ không còn dùng (bản nháp TODO, nguồn `mainvi.tex`, 3 hình không bài nào dùng) ở `paper_en/_luu_tru/`.
+Gói `sponge_paper.zip` cũ đã bỏ (vẫn còn trong lịch sử git).

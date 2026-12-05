@@ -85,8 +85,8 @@ Việc cũ còn lại: Bảng 1/4/5/6 đã sửa nguồn nhưng chưa kiểm tro
 ## 6. T2: biên dịch trên laptop Ubuntu (người dùng tự cài gói)
 ```bash
 sudo apt install -y texlive-xetex texlive-latex-extra texlive-science texlive-fonts-extra texlive-bibtex-extra latexmk poppler-utils fonts-stix
-python3 -X utf8 paper_en/make_bundle.py            # tạo paper_en/sponge_paper/ (bộ file Overleaf)
-cd paper_en/sponge_paper
+python3 -X utf8 paper_en/make_bundle.py EN_<yyyy-mm-dd>_<mo-ta>   # tạo paper_en/cac_ban/EN_.../ (thư mục tự đủ, không zip)
+cd paper_en/cac_ban/EN_<yyyy-mm-dd>_<mo-ta>
 xelatex -interaction=nonstopmode main && bibtex main && xelatex -interaction=nonstopmode main && xelatex -interaction=nonstopmode main
 grep -n "undefined\|Overfull \\\\hbox" main.log | head -40
 pdftotext -layout main.pdf - | less                 # tìm "Table 1", "Table 4", "Table 5", "Table 6": mỗi dòng đủ cột, nhãn lặp ở từng dòng
@@ -158,4 +158,5 @@ trỏ `fig_e10` trong `make_figs_revision.py` sang E10-C rồi vẽ lại Hình 
 ## 11. Lưu ý kỹ thuật
 - Trên Windows (autocrlf), file trong `sponge-sim/results/amd_revision_20261128/` được checkout với CRLF nên `sha256sum -c` báo sai;
   bản trong git là LF và khớp (đã kiểm 73/73 trên blob). Trên Ubuntu không gặp vấn đề này.
-- Bản tiếng Việt `paper_en/mainvi.tex` không đồng bộ với bản tiếng Anh (chỉ tham khảo).
+- Từ 05/12: mỗi bản bài là một thư mục trong `paper_en/cac_ban/` (xem `paper_en/cac_ban/README.md`); bản tiếng Việt đóng băng ở
+  `paper_en/cac_ban/VI_2026-11-24_ban-tieng-viet-cu/` (không đồng bộ với bản tiếng Anh); file nguồn cũ `mainvi.tex`, `TODO.md` nằm trong `paper_en/_luu_tru/`.

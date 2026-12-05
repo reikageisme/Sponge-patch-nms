@@ -1,0 +1,4 @@
+Bản: EN_2026-12-05_ban-day-du-thieu-GPU (xuất 2026-12-05 từ paper_en/main.tex)
+Overleaf: New Project > Upload Project, chọn toàn bộ file của thư mục này (giữ thư mục figures/ và tables_q3/).
+Trình biên dịch: XeLaTeX (Menu > Compiler). Biên dịch hai lần.
+Máy có TeX: xelatex main && bibtex main && xelatex main && xelatex main
