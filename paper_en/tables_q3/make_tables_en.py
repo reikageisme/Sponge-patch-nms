@@ -294,7 +294,7 @@ def t_amdahl():
     np_ = npass['E10R'] + ' (default allocator), ' + npass['E10RM'] + ' (exploratory) and ' + npass['E10C'] + ' (confirmation)'
     body = rf"""\begin{{table*}}[t]
 \centering\small
-\caption{{Budget estimate $R_{{\mathrm{{pred}}}} = 1+\Delta t_{{\mathrm{{NMS}}}}/t_{{\mathrm{{total}}}}$ against the measured ratio $R_{{\mathrm{{meas}}}}$; error is $|\ln(R_{{\mathrm{{meas}}}}/R_{{\mathrm{{pred}}}})|$. Part A (post hoc): full-pipeline injection, {nc} cells, median error {e1}, 90th percentile {e9}; predicted and measured $N^{{*}}$ agree in {ag} cells. Part B: whole-image attack variants on YOLOv5s re-measured on 28/11 and 03/12, preregistered rule (upper 95\% bound of the median error $<0.05$); {np_} cells pass. $^{{\ddagger}}$Exploratory session, 10 images.}}
+\caption{{Budget estimate $R_{{\mathrm{{pred}}}} = 1+\Delta t_{{\mathrm{{NMS}}}}/t_{{\mathrm{{total}}}}$ against the measured ratio $R_{{\mathrm{{meas}}}}$; error is $|\ln(R_{{\mathrm{{meas}}}}/R_{{\mathrm{{pred}}}})|$. Part A (post hoc): full-pipeline injection, {nc} cells, median error {e1}, 90th percentile {e9}; predicted and measured $N^{{*}}$ agree in {ag} cells. Part B: re-measured whole-image attack variants on YOLOv5s, preregistered rule (upper 95\% bound of the median error $<0.05$); {np_} cells pass. $^{{\ddagger}}$Exploratory session, 10 images.}}
 \label{{tab:amdahl}}
 \begin{{tabular}}{{@{{}}lccccc@{{}}}}
 \toprule
@@ -444,7 +444,7 @@ def t_threshold():
     lines.append('$R_{\\mathrm{meas}}$, measured (95\\% CI) & ' + ' & '.join(t.n(b[be]['ratio_mean'], sb(be, 'ratio_mean'), d=4) + ' (' + ci(t, b[be]['ratio_ci95'], sb(be, 'ratio_ci95'), d=4) + ')' for be in b) + ' \\\\')
     body = r"""\begin{table*}[t]
 \centering\small
-\caption{Threshold $\Delta t^{*}$ for the end-to-end ratio to exceed the MDE in the patch session, and the gradient baseline (B4, 320 px, 100 images $\times$ 5 seeds). $t_{\mathrm{total}}$ and the MDE come from the two clean arms of the same session (prepared tensors). $\Delta t_{\mathrm{NMS}}$ is a micro-benchmark measurement; $R_{\mathrm{pred}}$ is the budget estimate and $R_{\mathrm{meas}}$ the end-to-end measurement.}
+\caption{Threshold $\Delta t^{*}$ for the end-to-end ratio to exceed the MDE in the patch session, and the gradient baseline (320 px, 100 images $\times$ 5 seeds). $t_{\mathrm{total}}$ and the MDE come from the two clean arms of the same session (prepared tensors). $\Delta t_{\mathrm{NMS}}$ is a micro-benchmark measurement; $R_{\mathrm{pred}}$ is the budget estimate and $R_{\mathrm{meas}}$ the end-to-end measurement.}
 \label{tab:threshold}
 \begin{tabular}{@{}lcc@{}}
 \toprule
