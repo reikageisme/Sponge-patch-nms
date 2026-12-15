@@ -1007,8 +1007,59 @@ def t_text_review():
     return write(t, None)
 
 
+REC = 'review_20261215/published_reconcile.json'
+PUB_ROWS = (('ps_cfg1', 'Phantom Sponges, Table 1 ($\\epsilon=30$)'), ('ps_cfg2', 'Phantom Sponges, Table 1 ($\\epsilon=70$)'),
+            ('ps_video', 'Phantom Sponges, video stream'), ('ol_jetson', 'Overload, Table 1 (median)'),
+            ('ol_a100', 'Overload, Table 3'), ('ol_a10', 'Overload, Table 3'), ('ol_1080ti', 'Overload, Table 3'))
+
+
+def t_published():
+    """Published slowdowns read through the additive Amdahl relation (post hoc)."""
+    t = Tab('tab_published')
+    rec = j(REC)
+    pub = {r['key']: r for r in rec['published']}
+    cite = {'phantom2023': '\\cite{phantom2023}', 'overload2024': '\\cite{overload2024}'}
+
+    def opt(r, k, src, **kw):
+        return t.n(r[k], src, **kw) if r.get(k) is not None else 'n.r.'
+    lines = []
+    for key, lab in PUB_ROWS:
+        r = pub[key]
+        i = [x['key'] for x in rec['published']].index(key)
+        s = f'{REC}:published[{i}]'
+        lines.append(f"{lab} {cite[r['source']]} & {r['platform']} & " + ' & '.join([
+            opt(r, 'n_nms', s + '.n_nms'), t.n(r['t_clean'], s + '.t_clean', d=1), t.n(r['t_attack'], s + '.t_attack', d=1),
+            t.n(r['d_total'], s + '.d_total', d=1), opt(r, 'd_nms', s + '.d_nms', d=1), t.n(r['ratio'], s + '.ratio', d=2),
+            opt(r, 'r_amdahl', s + '.r_amdahl', d=2),
+            t.n(r['r_ours_min'], s + '.r_ours_min', d=2) + '--' + t.n(r['r_ours_max'], s + '.r_ours_max', d=2)]) + ' \\\\')
+    lines.append('\\midrule')
+    for key, lab, plat in (('confirm_1core', 'This study, confirmation', 'Ryzen~5 5500, 1 core'), ('multicore_5cores', 'This study, 5 cores', 'Ryzen~5 5500, 5 cores')):
+        o = rec['ours'][key]
+        s = f'{REC}:ours.{key}'
+        c = o['cells'].values()
+
+        def rg(vals, src, d):
+            lo, hi = t.n(min(vals), f'min({src})', d=d), t.n(max(vals), f'max({src})', d=d)
+            return lo if lo == hi else f'{lo}--{hi}'
+        lines.append(f'{lab} & {plat} & ' + ' & '.join([
+            rg(list(o['n_tau025_median'].values()), s + '.n_tau025_median[*]', 1),
+            rg(list(o['t_clean_median'].values()), s + '.t_clean_median[*]', 1), '--',
+            rg([x['d_total'] for x in c], s + '.cells[*].d_total', 1), rg([x['d_nms'] for x in c], s + '.cells[*].d_nms', 1),
+            rg([x['ratio'] for x in c], s + '.cells[*].ratio', 3), rg([x['r_amdahl'] for x in c], s + '.cells[*].r_amdahl', 3), '--']) + ' \\\\')
+    body = r"""\begin{table*}[t]
+\centering\small
+\caption{Published slowdowns of the two attacks read through $R=1+\Delta t_{\mathrm{NMS}}/t_{\mathrm{total}}$ (post hoc; numbers copied from the cited tables, YOLOv5s). Times in ms; n.r.: not reported. Last column: the added time measured here (confirmation, 7.1 to 10.0~ms) placed on the clean frame of the cited setting, an order-of-magnitude comparison only.}
+\label{tab:published}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Source & Platform & $\Ntau$ & Clean & Attacked & $\Delta t_{\mathrm{total}}$ & $\Delta t_{\mathrm{NMS}}$ & Ratio & $1+\Delta t_{\mathrm{NMS}}/t_{\mathrm{total}}$ & With our $\Delta t$ \\
+\midrule
+""" + '\n'.join(lines) + END + '\\end{table*}\n'
+    return write(t, body)
+
+
 BUILDERS = [t_aa, t_dose, t_nc1, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_nk, t_patches, t_threshold, t_x2, t_decomp, t_text, t_text_rev, t_text_conf,
-            t_threads, t_text_mc, t_tail, t_text_review]
+            t_threads, t_text_mc, t_tail, t_text_review, t_published]
 
 
 def main():

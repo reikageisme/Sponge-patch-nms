@@ -7002,5 +7002,307 @@
    "text": "19.3",
    "source": "max(review_20261215/tail_latency.json:sessions.confirm50[*].d_p99.point)"
   }
+ ],
+ "tab_published": [
+  {
+   "text": "9000",
+   "source": "review_20261215/published_reconcile.json:published[0].n_nms"
+  },
+  {
+   "text": "24.0",
+   "source": "review_20261215/published_reconcile.json:published[0].t_clean"
+  },
+  {
+   "text": "34.8",
+   "source": "review_20261215/published_reconcile.json:published[0].t_attack"
+  },
+  {
+   "text": "10.8",
+   "source": "review_20261215/published_reconcile.json:published[0].d_total"
+  },
+  {
+   "text": "10.8",
+   "source": "review_20261215/published_reconcile.json:published[0].d_nms"
+  },
+  {
+   "text": "1.45",
+   "source": "review_20261215/published_reconcile.json:published[0].ratio"
+  },
+  {
+   "text": "1.45",
+   "source": "review_20261215/published_reconcile.json:published[0].r_amdahl"
+  },
+  {
+   "text": "1.29",
+   "source": "review_20261215/published_reconcile.json:published[0].r_ours_min"
+  },
+  {
+   "text": "1.42",
+   "source": "review_20261215/published_reconcile.json:published[0].r_ours_max"
+  },
+  {
+   "text": "19200",
+   "source": "review_20261215/published_reconcile.json:published[1].n_nms"
+  },
+  {
+   "text": "24.0",
+   "source": "review_20261215/published_reconcile.json:published[1].t_clean"
+  },
+  {
+   "text": "58.9",
+   "source": "review_20261215/published_reconcile.json:published[1].t_attack"
+  },
+  {
+   "text": "34.9",
+   "source": "review_20261215/published_reconcile.json:published[1].d_total"
+  },
+  {
+   "text": "34.9",
+   "source": "review_20261215/published_reconcile.json:published[1].d_nms"
+  },
+  {
+   "text": "2.45",
+   "source": "review_20261215/published_reconcile.json:published[1].ratio"
+  },
+  {
+   "text": "2.45",
+   "source": "review_20261215/published_reconcile.json:published[1].r_amdahl"
+  },
+  {
+   "text": "1.29",
+   "source": "review_20261215/published_reconcile.json:published[1].r_ours_min"
+  },
+  {
+   "text": "1.42",
+   "source": "review_20261215/published_reconcile.json:published[1].r_ours_max"
+  },
+  {
+   "text": "24.7",
+   "source": "review_20261215/published_reconcile.json:published[2].t_clean"
+  },
+  {
+   "text": "62.2",
+   "source": "review_20261215/published_reconcile.json:published[2].t_attack"
+  },
+  {
+   "text": "37.5",
+   "source": "review_20261215/published_reconcile.json:published[2].d_total"
+  },
+  {
+   "text": "37.5",
+   "source": "review_20261215/published_reconcile.json:published[2].d_nms"
+  },
+  {
+   "text": "2.52",
+   "source": "review_20261215/published_reconcile.json:published[2].ratio"
+  },
+  {
+   "text": "2.52",
+   "source": "review_20261215/published_reconcile.json:published[2].r_amdahl"
+  },
+  {
+   "text": "1.29",
+   "source": "review_20261215/published_reconcile.json:published[2].r_ours_min"
+  },
+  {
+   "text": "1.41",
+   "source": "review_20261215/published_reconcile.json:published[2].r_ours_max"
+  },
+  {
+   "text": "24000",
+   "source": "review_20261215/published_reconcile.json:published[3].n_nms"
+  },
+  {
+   "text": "16.4",
+   "source": "review_20261215/published_reconcile.json:published[3].t_clean"
+  },
+  {
+   "text": "217.8",
+   "source": "review_20261215/published_reconcile.json:published[3].t_attack"
+  },
+  {
+   "text": "201.4",
+   "source": "review_20261215/published_reconcile.json:published[3].d_total"
+  },
+  {
+   "text": "13.28",
+   "source": "review_20261215/published_reconcile.json:published[3].ratio"
+  },
+  {
+   "text": "1.43",
+   "source": "review_20261215/published_reconcile.json:published[3].r_ours_min"
+  },
+  {
+   "text": "1.61",
+   "source": "review_20261215/published_reconcile.json:published[3].r_ours_max"
+  },
+  {
+   "text": "16.0",
+   "source": "review_20261215/published_reconcile.json:published[4].t_clean"
+  },
+  {
+   "text": "54.0",
+   "source": "review_20261215/published_reconcile.json:published[4].t_attack"
+  },
+  {
+   "text": "38.0",
+   "source": "review_20261215/published_reconcile.json:published[4].d_total"
+  },
+  {
+   "text": "3.38",
+   "source": "review_20261215/published_reconcile.json:published[4].ratio"
+  },
+  {
+   "text": "1.44",
+   "source": "review_20261215/published_reconcile.json:published[4].r_ours_min"
+  },
+  {
+   "text": "1.63",
+   "source": "review_20261215/published_reconcile.json:published[4].r_ours_max"
+  },
+  {
+   "text": "14.0",
+   "source": "review_20261215/published_reconcile.json:published[5].t_clean"
+  },
+  {
+   "text": "52.0",
+   "source": "review_20261215/published_reconcile.json:published[5].t_attack"
+  },
+  {
+   "text": "38.0",
+   "source": "review_20261215/published_reconcile.json:published[5].d_total"
+  },
+  {
+   "text": "3.71",
+   "source": "review_20261215/published_reconcile.json:published[5].ratio"
+  },
+  {
+   "text": "1.50",
+   "source": "review_20261215/published_reconcile.json:published[5].r_ours_min"
+  },
+  {
+   "text": "1.72",
+   "source": "review_20261215/published_reconcile.json:published[5].r_ours_max"
+  },
+  {
+   "text": "11.0",
+   "source": "review_20261215/published_reconcile.json:published[6].t_clean"
+  },
+  {
+   "text": "62.0",
+   "source": "review_20261215/published_reconcile.json:published[6].t_attack"
+  },
+  {
+   "text": "51.0",
+   "source": "review_20261215/published_reconcile.json:published[6].d_total"
+  },
+  {
+   "text": "5.64",
+   "source": "review_20261215/published_reconcile.json:published[6].ratio"
+  },
+  {
+   "text": "1.64",
+   "source": "review_20261215/published_reconcile.json:published[6].r_ours_min"
+  },
+  {
+   "text": "1.91",
+   "source": "review_20261215/published_reconcile.json:published[6].r_ours_max"
+  },
+  {
+   "text": "4811.5",
+   "source": "min(review_20261215/published_reconcile.json:ours.confirm_1core.n_tau025_median[*])"
+  },
+  {
+   "text": "5578.5",
+   "source": "max(review_20261215/published_reconcile.json:ours.confirm_1core.n_tau025_median[*])"
+  },
+  {
+   "text": "271.7",
+   "source": "min(review_20261215/published_reconcile.json:ours.confirm_1core.t_clean_median[*])"
+  },
+  {
+   "text": "272.1",
+   "source": "max(review_20261215/published_reconcile.json:ours.confirm_1core.t_clean_median[*])"
+  },
+  {
+   "text": "7.1",
+   "source": "min(review_20261215/published_reconcile.json:ours.confirm_1core.cells[*].d_total)"
+  },
+  {
+   "text": "10.0",
+   "source": "max(review_20261215/published_reconcile.json:ours.confirm_1core.cells[*].d_total)"
+  },
+  {
+   "text": "6.7",
+   "source": "min(review_20261215/published_reconcile.json:ours.confirm_1core.cells[*].d_nms)"
+  },
+  {
+   "text": "9.9",
+   "source": "max(review_20261215/published_reconcile.json:ours.confirm_1core.cells[*].d_nms)"
+  },
+  {
+   "text": "1.026",
+   "source": "min(review_20261215/published_reconcile.json:ours.confirm_1core.cells[*].ratio)"
+  },
+  {
+   "text": "1.037",
+   "source": "max(review_20261215/published_reconcile.json:ours.confirm_1core.cells[*].ratio)"
+  },
+  {
+   "text": "1.025",
+   "source": "min(review_20261215/published_reconcile.json:ours.confirm_1core.cells[*].r_amdahl)"
+  },
+  {
+   "text": "1.036",
+   "source": "max(review_20261215/published_reconcile.json:ours.confirm_1core.cells[*].r_amdahl)"
+  },
+  {
+   "text": "5069.5",
+   "source": "min(review_20261215/published_reconcile.json:ours.multicore_5cores.n_tau025_median[*])"
+  },
+  {
+   "text": "5975.0",
+   "source": "max(review_20261215/published_reconcile.json:ours.multicore_5cores.n_tau025_median[*])"
+  },
+  {
+   "text": "96.9",
+   "source": "min(review_20261215/published_reconcile.json:ours.multicore_5cores.t_clean_median[*])"
+  },
+  {
+   "text": "97.3",
+   "source": "max(review_20261215/published_reconcile.json:ours.multicore_5cores.t_clean_median[*])"
+  },
+  {
+   "text": "7.2",
+   "source": "min(review_20261215/published_reconcile.json:ours.multicore_5cores.cells[*].d_total)"
+  },
+  {
+   "text": "10.4",
+   "source": "max(review_20261215/published_reconcile.json:ours.multicore_5cores.cells[*].d_total)"
+  },
+  {
+   "text": "7.4",
+   "source": "min(review_20261215/published_reconcile.json:ours.multicore_5cores.cells[*].d_nms)"
+  },
+  {
+   "text": "10.4",
+   "source": "max(review_20261215/published_reconcile.json:ours.multicore_5cores.cells[*].d_nms)"
+  },
+  {
+   "text": "1.075",
+   "source": "min(review_20261215/published_reconcile.json:ours.multicore_5cores.cells[*].ratio)"
+  },
+  {
+   "text": "1.107",
+   "source": "max(review_20261215/published_reconcile.json:ours.multicore_5cores.cells[*].ratio)"
+  },
+  {
+   "text": "1.076",
+   "source": "min(review_20261215/published_reconcile.json:ours.multicore_5cores.cells[*].r_amdahl)"
+  },
+  {
+   "text": "1.107",
+   "source": "max(review_20261215/published_reconcile.json:ours.multicore_5cores.cells[*].r_amdahl)"
+  }
  ]
 }
