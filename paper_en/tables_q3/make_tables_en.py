@@ -151,9 +151,14 @@ def t_dose():
             v = s['dose_1e2_to_1e4'][k]
             sel = f'{E1}:dose_1e2_to_1e4.{k}'
             ok = v['ci95'][0] > 1 + mde / 100
+            # review 15/12: "256-256" is unreadable; add significant digits only until the two bounds differ
+            sig = 3
+            while sig < 6 and f"{v['ci95'][0]:.{max(sig - 1 - int(math.floor(math.log10(abs(v['ci95'][0])))), 0)}f}" == \
+                    f"{v['ci95'][1]:.{max(sig - 1 - int(math.floor(math.log10(abs(v['ci95'][1])))), 0)}f}":
+                sig += 1
             lines.append(f'{BE_EN[be]} & {GEOM_EN[g]} & ' + t.n(v['median_ms_N1e2'], sel + '.median_ms_N1e2', sig=3) + ' & '
                          + t.n(v['median_ms_N1e4'], sel + '.median_ms_N1e4', sig=3) + ' & ' + t.n(v['ratio'], sel + '.ratio', sig=3)
-                         + ' & ' + ci(t, v['ci95'], sel + '.ci95', sig=3) + ' & ' + ('yes' if ok else 'no') + ' \\\\')
+                         + ' & ' + ci(t, v['ci95'], sel + '.ci95', sig=sig) + ' & ' + ('yes' if ok else 'no') + ' \\\\')
     m = t.n(mde, f'{AA[320]}:max(stages.nms_torch_pure.mde_ratio_pct,stages.nms_tv_nms.mde_ratio_pct)', d=3)
     body = rf"""\begin{{table*}}[t]
 \centering\small
@@ -943,8 +948,67 @@ def t_text_mc():
     return write(t, None)
 
 
+# ---- post hoc analyses after the external-style review of 15/12/2026 (no new measurement)
+TAIL = 'review_20261215/tail_latency.json'
+GIX = 'review_20261215/geometry_index.json'
+TAIL_ROWS = (('default50', 'Default allocator, 50 images'), ('confirm50', 'Confirmation, 50 images'),
+             ('cores1', 'Multi-core session, 1 core, 20 images'), ('cores2', '2 cores'), ('cores4', '4 cores'), ('cores5', '5 cores'))
+
+
+def t_tail():
+    """Tail latency and deadline-relative misses of the whole-image attacks (post hoc)."""
+    t = Tab('tab_tail')
+    ss = j(TAIL)['sessions']
+
+    def rng(vals, src, d):
+        lo, hi = t.n(min(vals), f'min({src})', d=d), t.n(max(vals), f'max({src})', d=d)
+        return lo if lo == hi else (f'{lo} to {hi}' if lo.startswith('$-$') else f'{lo}--{hi}')
+    lines = []
+    for key, lab in TAIL_ROWS:
+        cs = ss[key]
+        s = f'{TAIL}:sessions.{key}'
+        lines.append(lab + ' & ' + ' & '.join([
+            rng([c['d_p50']['point'] for c in cs.values()], f'{s}[*].d_p50.point', 1),
+            rng([c['d_p99']['point'] for c in cs.values()], f'{s}[*].d_p99.point', 1),
+            rng([c['d_p99']['ci95'][0] for c in cs.values()], f'{s}[*].d_p99.ci95[0]', 1),
+            rng([100 * c['miss_D99']['point'] for c in cs.values()], f'{s}[*].100*miss_D99.point', 0),
+            rng([100 * c['miss_D99_harm']['point'] for c in cs.values()], f'{s}[*].100*miss_D99_harm.point', 0)]) + ' \\\\')
+    body = r"""\begin{table*}[t]
+\centering\small
+\caption{Tail latency of the whole-image attacks (post hoc). Ranges over six attack cells: change of median and 99th-percentile end-to-end time (attacked minus clean, calls pooled), lower 95\% bound of the latter (bootstrap over images), share of attacked frames above the clean 99th percentile, without and with a 1.67~ms margin (1\% of clean frames by construction).}
+\label{tab:tail}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Session & $\Delta p_{50}$ (ms) & $\Delta p_{99}$ (ms) & Lower bound of $\Delta p_{99}$ & Above clean $p_{99}$ (\%) & Above clean $p_{99}+1.67$~ms (\%) \\
+\midrule
+""" + '\n'.join(lines) + END + '\\end{table*}\n'
+    return write(t, body)
+
+
+def t_text_review():
+    """Numbers of the running text from the post hoc analyses of 15/12/2026 (registry only)."""
+    t = Tab('text_review')
+
+    def x(label, v, src, **k):
+        TXT[label] = t.n(v, src, **k)
+
+    def xr(label, vals, src, **k):
+        x(label + '_min', min(vals), f'min({src})', **k)
+        x(label + '_max', max(vals), f'max({src})', **k)
+    g = j(GIX)['backends']
+    for be in ('torch_pure', 'tv_nms', 'tv_batched', 'ultra_native'):
+        s = f'{GIX}:backends.{be}'
+        x(f'gix_{be}_med', g[be]['g_median'], f'{s}.g_median', d=2)
+        x(f'gix_{be}_mixed', g[be]['g_mixed_median'], f'{s}.g_mixed_median', d=2)
+        x(f'gix_{be}_dm_pct', 100 * g[be]['share_dense_to_mixed'], f'{s}.100*share_dense_to_mixed', d=0)
+        x(f'gix_{be}_n', g[be]['n_units'], f'{s}.n_units')
+    cs = j(TAIL)['sessions']['confirm50']
+    xr('tail_confirm_mean_vs_p99', [c['d_p99']['point'] for c in cs.values()], f'{TAIL}:sessions.confirm50[*].d_p99.point', d=1)
+    return write(t, None)
+
+
 BUILDERS = [t_aa, t_dose, t_nc1, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_nk, t_patches, t_threshold, t_x2, t_decomp, t_text, t_text_rev, t_text_conf,
-            t_threads, t_text_mc]
+            t_threads, t_text_mc, t_tail, t_text_review]
 
 
 def main():

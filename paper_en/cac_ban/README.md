@@ -2,7 +2,8 @@
 
 | Thư mục | Là gì | Dùng khi nào |
 |---|---|---|
-| `EN_2026-12-05_ban-day-du-thieu-GPU/` | **Bản mới nhất.** Bài tiếng Anh đầy đủ (đo lại 28/11, phiên xác nhận 03/12, phiên đa lõi 04/12, trả lời 6 góp ý của thầy); chỉ thiếu phần GPU. Tóm tắt 250 từ; 14 bảng / 1663 số đã kiểm khớp nguồn; không còn mã thí nghiệm nội bộ (E9-R, E10-C, …) trong bài, bảng và hình. | Gửi thầy, biên dịch PDF. |
+| `EN_2026-12-15_sua-theo-phan-bien/` | **Bản mới nhất.** Bản 05/12 sửa theo góp ý kiểu phản biện 15/12: thêm độ trễ đuôi (p99, tỷ lệ vượt p99 sạch; Bảng 12), vị trí ứng viên tấn công thật trên bản đồ hình học (Hình 7), hình phiên nhiều lõi (Hình 8), bảng các phiên đo và tag (Bảng 2), phiên bản phần mềm, bốn tài liệu về sai lệch đo hiệu năng; tóm tắt viết lại theo ba thông điệp; khai báo AI và dòng phiên nhiều lõi viết thống nhất. Phân tích mới đều post hoc, không đo mới; vẫn thiếu GPU. | Gửi thầy, biên dịch PDF. |
+| `EN_2026-12-05_ban-day-du-thieu-GPU/` | Bản trước (05/12). Bài tiếng Anh đầy đủ (đo lại 28/11, phiên xác nhận 03/12, phiên đa lõi 04/12, trả lời 6 góp ý của thầy); chỉ thiếu phần GPU. Tóm tắt 250 từ; 14 bảng / 1663 số đã kiểm khớp nguồn; không còn mã thí nghiệm nội bộ (E9-R, E10-C, …) trong bài, bảng và hình. | Gửi thầy, biên dịch PDF. |
 | `VI_2026-11-24_ban-tieng-viet-cu/` | Bản tiếng Việt đóng băng ở lần cập nhật cuối (commit c7ca8e3, 24/11). Chưa có các phiên đo sau 24/11. | Chỉ tham khảo. |
 
 Biên dịch: mở thư mục trên Overleaf (New Project > Upload Project, chọn toàn bộ file, giữ `figures/` và `tables_q3/`), trình biên dịch

@@ -131,11 +131,11 @@
    "source": "amd_20261124/full-01/e1/run/summary.json:dose_1e2_to_1e4.P1_cpu2|torch_pure|disjoint.ratio"
   },
   {
-   "text": "256",
+   "text": "255.7",
    "source": "amd_20261124/full-01/e1/run/summary.json:dose_1e2_to_1e4.P1_cpu2|torch_pure|disjoint.ci95[0]"
   },
   {
-   "text": "256",
+   "text": "256.3",
    "source": "amd_20261124/full-01/e1/run/summary.json:dose_1e2_to_1e4.P1_cpu2|torch_pure|disjoint.ci95[1]"
   },
   {
@@ -6685,6 +6685,322 @@
   {
    "text": "2.8",
    "source": "amd_multicore_20261204/analysis/levels_summary.json:levels.cores1/cores5 e10cmc_clean.ultra_native.fwd_median_ms"
+  }
+ ],
+ "tab_tail": [
+  {
+   "text": "$-$14.7",
+   "source": "min(review_20261215/tail_latency.json:sessions.default50[*].d_p50.point)"
+  },
+  {
+   "text": "$-$10.2",
+   "source": "max(review_20261215/tail_latency.json:sessions.default50[*].d_p50.point)"
+  },
+  {
+   "text": "12.4",
+   "source": "min(review_20261215/tail_latency.json:sessions.default50[*].d_p99.point)"
+  },
+  {
+   "text": "29.0",
+   "source": "max(review_20261215/tail_latency.json:sessions.default50[*].d_p99.point)"
+  },
+  {
+   "text": "$-$9.7",
+   "source": "min(review_20261215/tail_latency.json:sessions.default50[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "5.5",
+   "source": "max(review_20261215/tail_latency.json:sessions.default50[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "16",
+   "source": "min(review_20261215/tail_latency.json:sessions.default50[*].100*miss_D99.point)"
+  },
+  {
+   "text": "19",
+   "source": "max(review_20261215/tail_latency.json:sessions.default50[*].100*miss_D99.point)"
+  },
+  {
+   "text": "12",
+   "source": "min(review_20261215/tail_latency.json:sessions.default50[*].100*miss_D99_harm.point)"
+  },
+  {
+   "text": "17",
+   "source": "max(review_20261215/tail_latency.json:sessions.default50[*].100*miss_D99_harm.point)"
+  },
+  {
+   "text": "6.1",
+   "source": "min(review_20261215/tail_latency.json:sessions.confirm50[*].d_p50.point)"
+  },
+  {
+   "text": "10.7",
+   "source": "max(review_20261215/tail_latency.json:sessions.confirm50[*].d_p50.point)"
+  },
+  {
+   "text": "14.3",
+   "source": "min(review_20261215/tail_latency.json:sessions.confirm50[*].d_p99.point)"
+  },
+  {
+   "text": "19.3",
+   "source": "max(review_20261215/tail_latency.json:sessions.confirm50[*].d_p99.point)"
+  },
+  {
+   "text": "13.1",
+   "source": "min(review_20261215/tail_latency.json:sessions.confirm50[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "17.1",
+   "source": "max(review_20261215/tail_latency.json:sessions.confirm50[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "77",
+   "source": "min(review_20261215/tail_latency.json:sessions.confirm50[*].100*miss_D99.point)"
+  },
+  {
+   "text": "85",
+   "source": "max(review_20261215/tail_latency.json:sessions.confirm50[*].100*miss_D99.point)"
+  },
+  {
+   "text": "60",
+   "source": "min(review_20261215/tail_latency.json:sessions.confirm50[*].100*miss_D99_harm.point)"
+  },
+  {
+   "text": "77",
+   "source": "max(review_20261215/tail_latency.json:sessions.confirm50[*].100*miss_D99_harm.point)"
+  },
+  {
+   "text": "7.2",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores1[*].d_p50.point)"
+  },
+  {
+   "text": "12.1",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores1[*].d_p50.point)"
+  },
+  {
+   "text": "14.5",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores1[*].d_p99.point)"
+  },
+  {
+   "text": "17.7",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores1[*].d_p99.point)"
+  },
+  {
+   "text": "12.4",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores1[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "14.6",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores1[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "78",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores1[*].100*miss_D99.point)"
+  },
+  {
+   "text": "93",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores1[*].100*miss_D99.point)"
+  },
+  {
+   "text": "62",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores1[*].100*miss_D99_harm.point)"
+  },
+  {
+   "text": "85",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores1[*].100*miss_D99_harm.point)"
+  },
+  {
+   "text": "7.9",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores2[*].d_p50.point)"
+  },
+  {
+   "text": "12.7",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores2[*].d_p50.point)"
+  },
+  {
+   "text": "11.3",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores2[*].d_p99.point)"
+  },
+  {
+   "text": "17.4",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores2[*].d_p99.point)"
+  },
+  {
+   "text": "9.3",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores2[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "13.7",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores2[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "56",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores2[*].100*miss_D99.point)"
+  },
+  {
+   "text": "78",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores2[*].100*miss_D99.point)"
+  },
+  {
+   "text": "45",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores2[*].100*miss_D99_harm.point)"
+  },
+  {
+   "text": "69",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores2[*].100*miss_D99_harm.point)"
+  },
+  {
+   "text": "8.0",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores4[*].d_p50.point)"
+  },
+  {
+   "text": "12.4",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores4[*].d_p50.point)"
+  },
+  {
+   "text": "19.4",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores4[*].d_p99.point)"
+  },
+  {
+   "text": "23.0",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores4[*].d_p99.point)"
+  },
+  {
+   "text": "14.7",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores4[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "19.2",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores4[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "73",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores4[*].100*miss_D99.point)"
+  },
+  {
+   "text": "85",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores4[*].100*miss_D99.point)"
+  },
+  {
+   "text": "60",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores4[*].100*miss_D99_harm.point)"
+  },
+  {
+   "text": "76",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores4[*].100*miss_D99_harm.point)"
+  },
+  {
+   "text": "7.1",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores5[*].d_p50.point)"
+  },
+  {
+   "text": "11.5",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores5[*].d_p50.point)"
+  },
+  {
+   "text": "16.6",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores5[*].d_p99.point)"
+  },
+  {
+   "text": "29.6",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores5[*].d_p99.point)"
+  },
+  {
+   "text": "12.3",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores5[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "20.8",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores5[*].d_p99.ci95[0])"
+  },
+  {
+   "text": "60",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores5[*].100*miss_D99.point)"
+  },
+  {
+   "text": "77",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores5[*].100*miss_D99.point)"
+  },
+  {
+   "text": "43",
+   "source": "min(review_20261215/tail_latency.json:sessions.cores5[*].100*miss_D99_harm.point)"
+  },
+  {
+   "text": "69",
+   "source": "max(review_20261215/tail_latency.json:sessions.cores5[*].100*miss_D99_harm.point)"
+  }
+ ],
+ "text_review": [
+  {
+   "text": "0.55",
+   "source": "review_20261215/geometry_index.json:backends.torch_pure.g_median"
+  },
+  {
+   "text": "0.85",
+   "source": "review_20261215/geometry_index.json:backends.torch_pure.g_mixed_median"
+  },
+  {
+   "text": "100",
+   "source": "review_20261215/geometry_index.json:backends.torch_pure.100*share_dense_to_mixed"
+  },
+  {
+   "text": "480",
+   "source": "review_20261215/geometry_index.json:backends.torch_pure.n_units"
+  },
+  {
+   "text": "0.58",
+   "source": "review_20261215/geometry_index.json:backends.tv_nms.g_median"
+  },
+  {
+   "text": "0.82",
+   "source": "review_20261215/geometry_index.json:backends.tv_nms.g_mixed_median"
+  },
+  {
+   "text": "99",
+   "source": "review_20261215/geometry_index.json:backends.tv_nms.100*share_dense_to_mixed"
+  },
+  {
+   "text": "480",
+   "source": "review_20261215/geometry_index.json:backends.tv_nms.n_units"
+  },
+  {
+   "text": "1.10",
+   "source": "review_20261215/geometry_index.json:backends.tv_batched.g_median"
+  },
+  {
+   "text": "1.06",
+   "source": "review_20261215/geometry_index.json:backends.tv_batched.g_mixed_median"
+  },
+  {
+   "text": "4",
+   "source": "review_20261215/geometry_index.json:backends.tv_batched.100*share_dense_to_mixed"
+  },
+  {
+   "text": "480",
+   "source": "review_20261215/geometry_index.json:backends.tv_batched.n_units"
+  },
+  {
+   "text": "0.00",
+   "source": "review_20261215/geometry_index.json:backends.ultra_native.g_median"
+  },
+  {
+   "text": "0.64",
+   "source": "review_20261215/geometry_index.json:backends.ultra_native.g_mixed_median"
+  },
+  {
+   "text": "51",
+   "source": "review_20261215/geometry_index.json:backends.ultra_native.100*share_dense_to_mixed"
+  },
+  {
+   "text": "480",
+   "source": "review_20261215/geometry_index.json:backends.ultra_native.n_units"
+  },
+  {
+   "text": "14.3",
+   "source": "min(review_20261215/tail_latency.json:sessions.confirm50[*].d_p99.point)"
+  },
+  {
+   "text": "19.3",
+   "source": "max(review_20261215/tail_latency.json:sessions.confirm50[*].d_p99.point)"
   }
  ]
 }
