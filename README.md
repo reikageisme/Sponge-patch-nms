@@ -5,8 +5,9 @@ Code, preregistrations, raw timing records and analysis scripts for the paper of
 **Authors:** Pham Tuan Anh, Mai Quoc Bao, Dinh Phuong Nam (corresponding author, dp.nam@hutech.edu.vn)
 Ho Chi Minh City University of Technology (HUTECH), Ho Chi Minh City, Vietnam.
 
-> **Version of record for the submission:** the release tagged `v1.0-submission`. The files cited by the
-> paper are those of that tag; later commits do not change it.
+> **Version of record for the submission:** the release tagged `v1.0-submission`, archived on Zenodo:
+> [doi:10.5281/zenodo.25413590](https://doi.org/10.5281/zenodo.25413590). The files cited by the paper are
+> those of that release; later commits do not change it.
 
 ---
 
@@ -152,4 +153,4 @@ the Arm and Raspberry Pi devices are discussed but are not the primary evidence.
 ## 7. Citation and licence
 
 If you use this code or data, please cite the paper (citation to be added on publication) and the
-archived release `v1.0-submission`. Code is released under the MIT License (`LICENSE`).
+archived release `v1.0-submission` (Zenodo, https://doi.org/10.5281/zenodo.25413590). Code is released under the MIT License (`LICENSE`).
