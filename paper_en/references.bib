@@ -1,5 +1,7 @@
 % Tài liệu tham khảo của bài (31 mục): chỉ tạp chí Q1/Q2 (SJR) và hội nghị CORE A*/A/B.
 % Dạng BibTeX chuẩn (như Google Scholar). Định dạng APA 7 + đánh số [n] do apa7num.bst tạo khi biên dịch.
+% 19/12/2026: đánh số theo thứ tự trích dẫn lần đầu (thầy Nam yêu cầu); chuẩn hóa APA 7 (publisher, editors/series ECCV, mô tả [Preprint]/[Computer software]);
+% Daedalus đổi sang bản tạp chí IEEE TCYB 2022; Gontara (Research Square) và Gu (arXiv) kiểm 19/12/2026: vẫn chỉ là preprint.
 % Tên riêng/viết tắt trong tiêu đề đặt trong {} để giữ chữ hoa khi style đổi tiêu đề sang sentence case.
 
 @inproceedings{shumailov2021sponge,
@@ -17,15 +19,17 @@
   title     = {{NICGSlowDown}: Evaluating the Efficiency Robustness of Neural Image Caption Generation Models},
   booktitle = {Proceedings of the {IEEE/CVF} Conference on Computer Vision and Pattern Recognition ({CVPR})},
   pages     = {15365-15374},
-  year      = {2022}
+  year      = {2022},
+  publisher = {IEEE}
 }
 
 @inproceedings{phantom2023,
   author    = {Shapira, Avishag and Zolfi, Alon and Demetrio, Luca and Biggio, Battista and Shabtai, Asaf},
-  title     = {Phantom Sponges: Exploiting Non-Maximum Suppression to Attack Deep Object Detectors},
+  title     = {{Phantom Sponges}: Exploiting Non-Maximum Suppression to Attack Deep Object Detectors},
   booktitle = {Proceedings of the {IEEE/CVF} Winter Conference on Applications of Computer Vision ({WACV})},
   pages     = {4571-4580},
   year      = {2023},
+  publisher = {IEEE},
   url       = {https://openaccess.thecvf.com/content/WACV2023/html/Shapira_Phantom_Sponges_Exploiting_Non-Maximum_Suppression_To_Attack_Deep_Object_Detectors_WACV_2023_paper.html}
 }
 
@@ -35,6 +39,7 @@
   booktitle = {Proceedings of the {IEEE/CVF} Conference on Computer Vision and Pattern Recognition ({CVPR})},
   pages     = {24716-24725},
   year      = {2024},
+  publisher = {IEEE},
   doi       = {10.1109/CVPR52733.2024.02334},
   url       = {https://openaccess.thecvf.com/content/CVPR2024/html/Chen_Overload_Latency_Attacks_on_Object_Detection_for_Edge_Devices_CVPR_2024_paper.html}
 }
@@ -56,6 +61,7 @@
   booktitle = {Proceedings of the {IEEE/CVF} Conference on Computer Vision and Pattern Recognition ({CVPR})},
   pages     = {19230-19240},
   year      = {2025},
+  publisher = {IEEE},
   doi       = {10.1109/CVPR52734.2025.01791},
   url       = {https://openaccess.thecvf.com/content/CVPR2025/html/Wang_Cant_Slow_Me_Down_Learning_Robust_and_Hardware-Adaptive_Object_Detectors_CVPR_2025_paper.html}
 }
@@ -66,6 +72,7 @@
   booktitle = {Advances in Neural Information Processing Systems},
   volume    = {38},
   year      = {2025},
+  publisher = {Curran Associates},
   doi       = {10.52202/085713-1289},
   url       = {https://proceedings.neurips.cc/paper_files/paper/2025/hash/371713c3e5314dff9483c62c5abb98a8-Abstract-Conference.html}
 }
@@ -75,7 +82,8 @@
   title     = {Bit-Flip Induced Latency Attacks in Object Detection},
   booktitle = {Proceedings of the {IEEE/CVF} Winter Conference on Applications of Computer Vision ({WACV})},
   pages     = {6709-6718},
-  year      = {2025}
+  year      = {2025},
+  publisher = {IEEE}
 }
 
 @inproceedings{athalye2018eot,
@@ -117,6 +125,7 @@
   booktitle = {Proceedings of the {IEEE} Conference on Computer Vision and Pattern Recognition ({CVPR})},
   pages     = {779-788},
   year      = {2016},
+  publisher = {IEEE},
   doi       = {10.1109/CVPR.2016.91}
 }
 
@@ -124,6 +133,9 @@
   author    = {Carion, Nicolas and Massa, Francisco and Synnaeve, Gabriel and Usunier, Nicolas and Kirillov, Alexander and Zagoruyko, Sergey},
   title     = {End-to-End Object Detection with Transformers},
   booktitle = {Computer Vision -- {ECCV} 2020},
+  editor    = {Vedaldi, Andrea and Bischof, Horst and Brox, Thomas and Frahm, Jan-Michael},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {12346},
   pages     = {213-229},
   year      = {2020},
   publisher = {Springer},
@@ -134,6 +146,9 @@
   author    = {Lin, Tsung-Yi and Maire, Michael and Belongie, Serge and Hays, James and Perona, Pietro and Ramanan, Deva and Doll{\'a}r, Piotr and Zitnick, C. Lawrence},
   title     = {{Microsoft COCO}: Common Objects in Context},
   booktitle = {Computer Vision -- {ECCV} 2014},
+  editor    = {Fleet, David and Pajdla, Tomas and Schiele, Bernt and Tuytelaars, Tinne},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {8693},
   pages     = {740-755},
   year      = {2014},
   publisher = {Springer},
@@ -146,7 +161,8 @@
   booktitle = {Advances in Neural Information Processing Systems},
   volume    = {32},
   pages     = {8026-8037},
-  year      = {2019}
+  year      = {2019},
+  publisher = {Curran Associates}
 }
 
 @article{efron1979bootstrap,
@@ -187,7 +203,8 @@
   title     = {Revisiting Adversarial Patch Defenses on Object Detectors: Unified Evaluation, Large-Scale Dataset, and New Insights},
   booktitle = {Proceedings of the {IEEE/CVF} International Conference on Computer Vision ({ICCV})},
   pages     = {23476-23486},
-  year      = {2025}
+  year      = {2025},
+  publisher = {IEEE}
 }
 
 @inproceedings{pbcat2025,
@@ -196,6 +213,7 @@
   booktitle = {Proceedings of the {IEEE/CVF} International Conference on Computer Vision ({ICCV})},
   pages     = {24456-24466},
   year      = {2025},
+  publisher = {IEEE},
   doi       = {10.1109/ICCV51701.2025.02267}
 }
 
@@ -204,7 +222,8 @@
   title     = {{ODDR}: Outlier Detection \& Dimension Reduction Based Defense Against Adversarial Patches},
   booktitle = {Proceedings of the {IEEE/CVF} International Conference on Computer Vision ({ICCV})},
   pages     = {22999-23008},
-  year      = {2025}
+  year      = {2025},
+  publisher = {IEEE}
 }
 
 @inproceedings{diffpad2025,
@@ -212,7 +231,8 @@
   title     = {{DiffPAD}: Denoising Diffusion-Based Adversarial Patch Decontamination},
   booktitle = {Proceedings of the {IEEE/CVF} Winter Conference on Applications of Computer Vision ({WACV})},
   pages     = {6602-6611},
-  year      = {2025}
+  year      = {2025},
+  publisher = {IEEE}
 }
 
 @inproceedings{unifiedpatchdet2025,
@@ -221,6 +241,7 @@
   booktitle = {Proceedings of the {IEEE/CVF} Conference on Computer Vision and Pattern Recognition ({CVPR})},
   pages     = {30387-30397},
   year      = {2025},
+  publisher = {IEEE},
   doi       = {10.1109/CVPR52734.2025.02829}
 }
 
@@ -229,7 +250,8 @@
   title     = {{AntiStyler}: Defending Object Detection Models Against Adversarial Patch Attacks Using Style Removal},
   booktitle = {Proceedings of the {IEEE/CVF} Conference on Computer Vision and Pattern Recognition ({CVPR})},
   pages     = {27936-27945},
-  year      = {2026}
+  year      = {2026},
+  publisher = {IEEE}
 }
 
 @inproceedings{trace2026,
@@ -237,7 +259,8 @@
   title     = {{TRACE}: Confounder-Free Adversarial Fine-Tuning for Robust Object Detection},
   booktitle = {Proceedings of the {IEEE/CVF} Winter Conference on Applications of Computer Vision ({WACV})},
   pages     = {6705-6714},
-  year      = {2026}
+  year      = {2026},
+  publisher = {IEEE}
 }
 
 @inproceedings{iap2025,
@@ -246,6 +269,7 @@
   booktitle = {Proceedings of the {IEEE/CVF} International Conference on Computer Vision ({ICCV})},
   pages     = {14766-14775},
   year      = {2025},
+  publisher = {IEEE},
   doi       = {10.1109/ICCV51701.2025.01370}
 }
 
@@ -254,7 +278,8 @@
   title     = {Gradient-Reweighted Adversarial Camouflage for Physical Object Detection Evasion},
   booktitle = {Proceedings of the {IEEE/CVF} International Conference on Computer Vision ({ICCV})},
   pages     = {13880-13889},
-  year      = {2025}
+  year      = {2025},
+  publisher = {IEEE}
 }
 
 @inproceedings{gs3dcamo2025,
@@ -263,6 +288,7 @@
   booktitle = {Proceedings of the {IEEE/CVF} International Conference on Computer Vision ({ICCV})},
   pages     = {28752-28762},
   year      = {2025},
+  publisher = {IEEE},
   doi       = {10.1109/ICCV51701.2025.02670}
 }
 
@@ -271,7 +297,8 @@
   title     = {Adversarial Attention Perturbations for Large Object Detection Transformers},
   booktitle = {Proceedings of the {IEEE/CVF} International Conference on Computer Vision ({ICCV})},
   pages     = {3184-3193},
-  year      = {2025}
+  year      = {2025},
+  publisher = {IEEE}
 }
 
 @inproceedings{rgbt2026,
@@ -279,7 +306,8 @@
   title     = {Physical Adversarial Clothing Evades Visible-Thermal Detectors via Non-Overlapping {RGB-T} Pattern},
   booktitle = {Proceedings of the {IEEE/CVF} Conference on Computer Vision and Pattern Recognition ({CVPR})},
   pages     = {13356-13365},
-  year      = {2026}
+  year      = {2026},
+  publisher = {IEEE}
 }
 
 @inproceedings{thermal2026,
@@ -287,7 +315,8 @@
   title     = {Thermally Activated Dual-Modal Adversarial Clothing against {AI} Surveillance Systems},
   booktitle = {Proceedings of the {IEEE/CVF} Conference on Computer Vision and Pattern Recognition ({CVPR})},
   pages     = {34929-34939},
-  year      = {2026}
+  year      = {2026},
+  publisher = {IEEE}
 }
 
 @inproceedings{amdahl1967,
@@ -296,6 +325,7 @@
   booktitle = {Proceedings of the {AFIPS} Spring Joint Computer Conference},
   pages     = {483-485},
   year      = {1967},
+  publisher = {ACM},
   doi       = {10.1145/1465482.1465560}
 }
 
@@ -303,7 +333,8 @@
   author       = {Jocher, Glenn and Chaurasia, Ayush and Qiu, Jing},
   title        = {Ultralytics {YOLO}},
   year         = {2023},
-  howpublished = {Software},
+  note         = {Computer software},
+  howpublished = {GitHub},
   url          = {https://github.com/ultralytics/ultralytics}
 }
 
@@ -314,7 +345,8 @@
   author       = {Gontara, Salah and Trabelsi, Selem and Ben Khalifa, Khaled},
   title        = {Deadline-Aware Hardening of Real-Time Object Detection Against Candidate-Inflation Latency Attacks},
   year         = {2026},
-  howpublished = {Research Square preprint rs-10938635/v1, posted 17 September 2026},
+  note         = {Preprint},
+  howpublished = {Research Square},
   doi          = {10.21203/rs.3.rs-10938635/v1}
 }
 
@@ -338,14 +370,15 @@
   doi           = {10.48550/arXiv.2609.33948}
 }
 
-@misc{daedalus2019,
-  author        = {Wang, Derui and Li, Chaoran and Wen, Sheng and Han, Qing-Long and Nepal, Surya and Zhang, Xiangyu and Xiang, Yang},
-  title         = {Daedalus: Breaking Non-Maximum Suppression in Object Detection via Adversarial Examples},
-  year          = {2019},
-  eprint        = {1902.02067},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  doi           = {10.48550/arXiv.1902.02067}
+@article{daedalus2022,
+  author    = {Wang, Derui and Li, Chaoran and Wen, Sheng and Han, Qing-Long and Nepal, Surya and Zhang, Xiangyu and Xiang, Yang},
+  title     = {Daedalus: Breaking Nonmaximum Suppression in Object Detection via Adversarial Examples},
+  journal   = {{IEEE} Transactions on Cybernetics},
+  volume    = {52},
+  number    = {8},
+  pages     = {7427-7440},
+  year      = {2022},
+  doi       = {10.1109/TCYB.2020.3041481}
 }
 
 @inproceedings{schoof2024beyond,
