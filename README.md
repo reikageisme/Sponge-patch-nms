@@ -1,139 +1,155 @@
-# Sponge Patch — tấn công cạn kiệt tài nguyên qua NMS và hậu xử lý mask
+# Do Resource-Exhaustion Attacks Through NMS Really Slow a Detector? A Pinned-Core CPU Measurement Study
 
-> Đề tài NCKH (HUTECH). Một tấn công đối kháng nhắm vào **tính sẵn sàng** của bộ phát hiện /
-> phân đoạn đối tượng: không làm sai nhãn, mà **kéo dài thời gian xử lý mỗi khung hình** cho tới
-> khi hệ thống thời gian thực lỡ hạn.
+Code, preregistrations, raw timing records and analysis scripts for the paper of the same title.
 
-Mọi con số trong README đều truy được tới bản ghi thô (`file:selector`); thí nghiệm được **đăng ký
-trước và gắn `git tag` trước khi đo**; kết quả âm được giữ nguyên, kèm hiệu ứng nhỏ nhất phát hiện
-được (MDE).
+**Authors:** Pham Tuan Anh, Mai Quoc Bao, Dinh Phuong Nam (corresponding author, dp.nam@hutech.edu.vn)
+Ho Chi Minh City University of Technology (HUTECH), Ho Chi Minh City, Vietnam.
 
-> **Bàn giao 17/11/2026:** việc còn lại và cách kiểm tra bài nằm ở [`docs/HANDOFF_20261117.md`](docs/HANDOFF_20261117.md). Nhánh `main` chỉ giữ phần đã tuyển chọn; toàn bộ cây làm việc (nhật ký tiến độ, kết quả thô, báo cáo) ở nhánh `handoff/20261117`.
+> **Version of record for the submission:** the release tagged `v1.0-submission`. The files cited by the
+> paper are those of that tag; later commits do not change it.
 
 ---
 
-## Mục lục
-- [1. Câu hỏi nghiên cứu](#1-câu-hỏi-nghiên-cứu)
-- [2. Cơ chế: tiền xử lý rẻ, dựng mask đắt](#2-cơ-chế-nms-rẻ-dựng-mask-đắt)
-- [3. Tấn công: bơm số đối tượng giữ lại K](#3-tấn-công-bơm-số-đối-tượng-giữ-lại-k)
-- [4. Kết quả đo lường](#4-kết-quả-đo-lường)
-- [5. Phòng thủ](#5-phòng-thủ)
-- [6. Chuyển giao sang model không dùng NMS](#6-chuyển-giao-sang-model-không-dùng-nms-yolo26-seg)
-- [7. Phạm vi và giới hạn](#7-phạm-vi-và-giới-hạn)
-- [8. Cấu trúc kho và tái lập](#8-cấu-trúc-kho-và-tái-lập)
+## 1. Research question
 
----
+Resource-exhaustion (latency, "sponge") attacks on object detectors maximize the number of candidates
+that enter non-maximum suppression (NMS), $N_\tau$, as a proxy for latency. The study asks:
 
-## 1. Câu hỏi nghiên cứu
+> **Does a larger $N_\tau$ actually slow a detector, by how much, and under which conditions?**
 
-Các bộ phát hiện đối tượng dùng bước **loại bỏ không cực đại (NMS)** để bỏ các hộp chồng lấn. Một
-dòng tấn công giả định: cứ tạo thật nhiều ứng viên trước NMS thì mô hình sẽ chậm đi. Đề tài này
-**kiểm trực tiếp** giả định đó, và mở rộng sang model **phân đoạn** — nơi mỗi đối tượng giữ lại còn
-phải được dựng một **mask** riêng.
+It is answered on a frequency-locked desktop CPU (AMD Ryzen 5 5500, 3.6 GHz, FP32, one pinned core
+unless stated; 1, 2, 4 and 5 cores in the multi-core session) with:
 
-> **Số lượng ứng viên trước NMS, hay số đối tượng giữ lại K, có thực sự dự đoán được độ trễ của bộ
-> phát hiện không — và trong điều kiện nào (CPU một lõi, CPU nhiều lõi, GPU)?**
+- a **positive control** that injects exactly $N_\tau$ candidates (dose-response from $10^1$ to $10^4$);
+- an **A/A noise floor** and its minimum detectable effect (MDE);
+- a **harm threshold** of 1.67 ms per frame (5% of a 33 ms frame at 30 FPS; 3.33 ms = 10% as a second level);
+- an **Amdahl budget model** $R = 1 + \Delta t_{\mathrm{NMS}}/t_{\mathrm{total}}$ that predicts the end-to-end ratio.
 
-## 2. Cơ chế: NMS rẻ, dựng mask đắt
+Main findings (numbers as in the paper):
 
-![Sơ đồ pipeline và bề mặt tấn công](figures/diagrams/pipeline.svg)
+1. $N_\tau$ does not fix NMS cost: from $10^2$ to $10^4$ candidates it rises 3.60- to 2136-fold depending on
+   implementation and box geometry; a top-300 cap cuts it 3.41- to 974-fold; putting $10^4$ disjoint
+   candidates in one class slows the class-batched kernel 17-fold.
+2. Detectable is not harmful: on YOLOv8n, relative to 10 candidates, end-to-end time rises detectably from
+   30 candidates (loop-based NMS) or 100 to 1000 (library kernels), and becomes harmful only from 30 to 50
+   or 300 to 3000.
+3. The memory allocator can hide a real effect: page faults on clean inputs masked two adaptive
+   whole-image attacks on YOLOv5s. With fixed glibc allocator thresholds (preregistered, 50 images) the
+   attacks added 7.1 to 10.0 ms per frame (2.6 to 3.7% of a one-core frame), mostly in NMS; with five cores
+   the relative increase reaches 7.5 to 10.8%.
+4. The gray-box genetic Sponge Patch (case study) does not raise $N_\tau$.
 
-- Trên CPU một lõi, **lan truyền thuận chiếm phần lớn thời gian**, nên dù số ứng viên trước NMS tăng
-  mạnh, NMS vẫn chỉ là một phần nhỏ — số ứng viên **không** là chỉ báo tốt cho độ trễ.
-- Ngược lại, công đoạn **dựng mask cho từng đối tượng** tăng theo **K** (số đối tượng giữ lại sau
-  NMS), nặng nhất khi mask ở độ phân giải đầy đủ (`retina_masks`).
+Negative results are kept as measured; every deviation from a preregistration is listed in the paper
+(Appendix B) and in `sponge-sim/prereg/DEVIATIONS_*.md`.
 
-Tỷ số thời gian toàn trình so với lúc K=10 (tiêm mask tổng hợp, đồng bộ CUDA khi đo GPU):
+## 2. Repository layout
 
-| Thiết bị | Mask full-res, K=300 | Mask proto-res, K=300 |
-|---|---:|---:|
-| CPU, 4 luồng | ~3,95× | ~1,09× |
-| RTX 5060 Ti | ~1,93× | ~1,05× |
-
-![Chi phí dựng mask theo K](figures/mask_dose_response.png)
-
-## 3. Tấn công: bơm số đối tượng giữ lại K
-
-![Ý tưởng tấn công](figures/diagrams/attack_concept.svg)
-
-Một nhiễu đối kháng tối ưu bằng **PGD hộp trắng** đẩy số đối tượng giữ lại K từ ~3 lên tới trần
-`max_det=300`. Trên **500 ảnh COCO val**, cả hai model đều đạt K=300 ở **500/500 ảnh**; mở rộng lên
-**1.500 ảnh × 5 khởi tạo** (30.000 trường hợp) cho kết quả nhất quán.
-
-Ví dụ ảnh bị tấn công (nhiễu toàn ảnh, mắt thường khó thấy):
-
-![Ví dụ ảnh bị tấn công](figures/attack_examples.png)
-
-## 4. Kết quả đo lường
-
-Đo toàn trình thật trên CPU laptop một lõi ghim, 20 ảnh, so ảnh bị tấn công với ảnh sạch:
-
-| Phiên | Đạt cổng chất lượng | Chậm hơn ảnh sạch [CI95%] |
-|---|---|---:|
-| 1 (carryover) | **Đạt** | **4,24× [4,03; 4,44]** |
-| 2 (session_confirm) | **Đạt** | **4,22× [4,01; 4,43]** |
-
-Ảnh sạch ~230 ms, ảnh bị tấn công ~750–1.100 ms. Hai phiên trượt cổng (do drift tham chiếu) vẫn cho
-số gần như trùng (4,06–4,11×).
-
-![Toàn trình: sạch vs bị tấn công, hai phiên](figures/laptop_sessions.png)
-
-Số đo GPU riêng (YOLOv8n-seg, sàn nhiễu 0,28%): K=300 cho **2,04× [2,03; 2,04]** — hiệu ứng có trên
-cả GPU, nhỏ hơn CPU vì lan truyền thuận nhanh hơn.
-
-## 5. Phòng thủ
-
-![Phòng thủ chặn trước NMS](figures/diagrams/defense.svg)
-
-Giới hạn số ứng viên vào NMS còn 300 cắt khoảng **47%** thời gian trên ảnh bị tấn công
-(**0,527× [0,507; 0,549]**), với chi phí độ chính xác rất nhỏ trên COCO val đầy đủ (seg mAP50–95 chỉ
-giảm ~0,22 điểm %). Ngược lại, giảm độ phân giải ảnh làm mất ~8–10 điểm % mAP.
-
-![Chi phí thời gian của phòng thủ](figures/laptop_defense.png)
-
-## 6. Chuyển giao sang model không dùng NMS (YOLO26-seg)
-
-Nhiễu tối ưu trên YOLOv8/11-seg **không** chuyển giao sang YOLO26-seg (0/1.500 ảnh đạt K≥50). Nhưng
-tối ưu **trực tiếp** trên YOLO26-seg vẫn đẩy được K (≥1.498/1.500 ảnh). Kết luận: kiến trúc không-NMS
-**không miễn nhiễm** với tấn công tối ưu riêng cho nó — chỉ là nhiễu mang từ model khác sang thì không
-hiệu quả.
-
-![YOLO26 trên 1.500 ảnh](figures/yolo26_nested1500.png)
-
-## 7. Phạm vi và giới hạn
-
-- **Testbed:** CPU laptop ghim lõi, CPU nhiều lõi, và một GPU RTX 5060 Ti. **Chưa** có board nhúng
-  thật (Raspberry Pi) hay print-and-camera.
-- **GPU timing trên môi trường thuê trượt cổng ổn định** (reference bị drift); chỉ mang tính chẩn
-  đoán. Số CPU laptop đạt cổng là số chính.
-- **Chi phí NMS phụ thuộc mạnh cách cài đặt:** cùng số ứng viên, hàm `non_max_suppression` của thư
-  viện có thể chậm hơn nhân `torchvision` tới ~130 lần (cùng kết quả). Vì vậy con số "toàn trình chậm
-  nhiều lần" do NMS được trình bày thận trọng.
-- Đây là nghiên cứu **số đếm và đo thời gian** trong phạm vi đã nêu; **chưa** chứng minh một dịch vụ
-  thật bị lỡ deadline (từ chối dịch vụ). "Không khác biệt" không được đọc là "tương đương".
-
-## 8. Cấu trúc kho và tái lập
-
-| Đường dẫn | Nội dung |
-|---|---|
-| `sponge-sim/src/` | Thư viện đo: ghim lõi, 4 backend NMS, thống kê, tiêm ứng viên |
-| `sponge-sim/studies/` | Mã từng thí nghiệm (M0–M4, laptop_seg, validation_500, …) |
-| `sponge-sim/prereg/` | Các bản đăng ký trước (PREREG) |
-| `sponge-sim/results/` | Tóm tắt và manifest từng lần chạy (bản ghi thô lớn không kèm theo) |
-| `sponge-sim/tests/` | Test hồi quy |
-| `paper_en/` | Bản thảo tiếng Anh và bảng/hình sinh tự động |
-| `core/`, `attack/`, `experiments/` | Mã gốc giai đoạn trước (đóng băng) |
-| `figures/` | Hình kết quả và `figures/diagrams/` là sơ đồ minh hoạ |
-
-```bash
-cd sponge-sim
-python -X utf8 -m pytest tests -q
+```
+paper_en/                  English manuscript (official)
+  main.tex, references.bib   source; apa7num.bst = APA 7 style, numbered by first citation
+  tables_q3/                 generated tables (tab_*.tex), generator and checkers (see Section 3)
+  figures/                   figure PDFs and, for most figures, the plotted numbers (*_data.json)
+  cac_ban/                   frozen, self-contained copies of each manuscript version (Overleaf-ready)
+sponge-sim/
+  prereg/                    preregistrations (PREREG_*.md), deviations (DEVIATIONS_*.md), drafts
+  results/                   raw timing records (JSONL), summaries (summary*.json), clock logs
+                             (xung_truoc.log / xung_sau.log = turbostat checks before/after each run)
+  studies/                   run and analysis scripts, one folder per study
+    linux_profile/             frequency-locked Linux profile (lock_env*.py, run_*.sh)
+    figures/                   figure scripts (make_fig*.py)
+  src/sponge_sim/            measurement harness (timers, NMS back-ends, injection, statistics)
+  tests/                     regression tests of the harness (pytest)
+core/, attack/, experiments/ original attack and evaluation code (kept unchanged; reused code was
+                             copied into sponge-sim/ with a source header and SHA-256)
+docs/                      reports and response to the supervisor's review
 ```
 
-Mọi phép đo thời gian cần máy rảnh, chế độ nguồn cố định, và chạy một mình (không làm việc khác song
-song) để tránh drift tham chiếu.
+Older, exploratory results (laptop sessions of November 2026, Arm phone, Raspberry Pi engineering runs)
+remain in `sponge-sim/results/` for provenance; the paper's primary results are the five AMD folders
+listed in Section 4.
 
-## Nhóm và giấy phép
+## 3. Tables and figures: where each one comes from
 
-Đề tài NCKH tại HUTECH (nhóm: Phạm Tuấn Anh, Mai Quốc Bảo). Mã theo giấy phép [MIT](LICENSE); dữ liệu
-và tài nguyên bên thứ ba giữ điều khoản riêng. Khi trích dẫn, ghi commit hoặc bản phát hành cụ thể.
+All numeric tables are generated; none is typed by hand.
+
+```
+python -X utf8 paper_en/tables_q3/make_tables_en.py            # regenerate tab_*.tex and numbers_en.json
+python -X utf8 paper_en/tables_q3/make_tables_en.py --check    # fail if any table differs from a fresh build
+python -X utf8 paper_en/tables_q3/check_numbers_en.py          # every number in the tables and text vs its source
+python -X utf8 paper_en/check_manuscript.py                    # citations, labels, environments
+```
+
+`paper_en/tables_q3/numbers_en.json` records, for every number, the source file and JSON selector it was
+read from. Paths below are relative to `sponge-sim/results/`.
+
+| Table (LaTeX label) | Content | Source summaries |
+|---|---|---|
+| `tab:aa` | A/A noise floor and MDE, 320 and 640 px | `aa_linux_20261124/.../full-01/aa_{320,640}/summary.json` |
+| `tab:dose` | NMS latency at $N_\tau=10^2$ and $10^4$, by back-end and geometry | `amd_20261124/full-01/e1/run/summary.json` |
+| `tab:cap` | Effect of the top-300 cap at $N_\tau=10^4$ | `amd_20261124/full-01/e1/run/summary.json` |
+| `tab:nc1` | One-class candidate sets (class-batched kernel) | `amd_20261124/full-01/e1nc1l/run/summary.json` |
+| `tab:nstar` | Detection and harm thresholds of the full-pipeline injection | `amd_revision_20261128/analysis/e9r_summary_part_a.json`, `e9r_n_harm.json`; `review_20261127/revision_posthoc.json` |
+| `tab:threshold` | Added time needed to exceed the MDE | `amd_20261124/full-01/e12/run/summary.json` |
+| `tab:patches` | Frozen Sponge Patch effects | `amd_20261124/full-01/e12/run/summary.json`, `analysis/e12_extra.json` |
+| `tab:attacks` | Whole-image attacks: default allocator, exploratory and preregistered fixed-threshold sessions | `amd_revision_20261128/analysis/e10r_summary.json`, `e10rm_summary.json`; `amd_confirm_20261203/analysis/e10c_summary.json` (+ `e10r_new_endpoints.json` of each run) |
+| `tab:decomp` | Stage decomposition of the added time | same as `tab:attacks` |
+| `tab:tail` | Tail latency (p99) of the attacks, post hoc | `review_20261215/tail_latency.json` |
+| `tab:nk` | Error of the $M_N$ and $M_{NK}$ latency models | `amd_20261124/full-01/analysis/e9_part_b_e12.json` |
+| `tab:amdahl` | Amdahl budget estimate vs measurement | `amd_20261124/full-01/analysis/amdahl_vs_e9_posthoc.json`; the three whole-image summaries above |
+| `tab:threads` | Thread scaling, 1/2/4/5 cores | `amd_multicore_20261204/analysis/levels_summary.json` |
+| `tab:published` | Published slowdowns of Phantom Sponges and Overload read through the Amdahl relation (post hoc) | `review_20261215/published_reconcile.json` |
+
+Tables written directly in `main.tex` (sessions and tags, deviations, Raspberry Pi appendix) quote the
+same sources.
+
+| Figure (file in `paper_en/figures/`) | Script (`sponge-sim/studies/figures/`) | Data |
+|---|---|---|
+| `fig1_pipeline.pdf` (`fig:pipeline`) | `make_figs_revision.py` | A/A summary, 320 px |
+| `fig2_dose_response.pdf` (`fig:dose`) | `make_figs_amd.py` | E1 dose-response |
+| `fig3_pred_vs_measured.pdf` (`fig:pred`) | `make_figs_amd.py` | E12 micro records |
+| `fig4_pipeline_nstar.pdf` (`fig:nstar`) | `make_figs_revision.py` | `amd_revision_20261128/analysis/e9r_n_harm.json` |
+| `fig6_patch_effects.pdf` (`fig:patches`) | `make_figs_amd.py` | E12 patch arms |
+| `fig9_attacks.pdf` (`fig:attacks`) | `make_fig_e10c.py` | default-allocator and confirmation sessions |
+| `fig12_geometry_map.pdf` (`fig:geomap`) | `make_figs_review1215.py` | `review_20261215/geometry_index.json` |
+| `fig11_threads.pdf` (`fig:threads`) | `make_figs_review1215.py` | `amd_multicore_20261204/analysis/levels_summary.json` |
+| `fig10_pi3b.pdf` (`fig:pi3b`, Appendix A) | `make_fig_pi3b.py` | Raspberry Pi 3B records (see Appendix A of the paper) |
+
+Where a `*_data.json` file sits next to a figure, it holds the exact numbers that were plotted and their source.
+
+## 4. Preregistrations and tags
+
+Every timed session was preregistered and tagged **before** it was run. A tag points to the commit that
+contains the preregistration, the runner and the analysis script used for that session.
+
+| Tag | Preregistration (`sponge-sim/prereg/`) | Session | Results folder |
+|---|---|---|---|
+| `prereg-aa-linux-20261124` | `PREREG_AA_LINUX_20261124.md` | A/A noise floor on the locked Linux profile | `aa_linux_20261124/` |
+| `prereg-amd-replication-20261124` (`-r1`, `-r2`: smoke-gate fixes, see deviations) | `PREREG_AMD_REPLICATION_20261124.md` | First locked replication: injection, NMS micro-benchmarks, patches | `amd_20261124/` |
+| `prereg-amd-revision-20261128` | `PREREG_AMD_REVISION_20261128.md` | Re-measured grid, default-allocator re-measurement, exploratory session | `amd_revision_20261128/` |
+| `prereg-amd-confirm-20261203` | `PREREG_AMD_CONFIRM_20261203.md` | Preregistered confirmation (fixed glibc thresholds), patch confirmation | `amd_confirm_20261203/` |
+| `prereg-amd-multicore-20261204` | `PREREG_AMD_MULTICORE_20261204.md` | Multi-core session (1/2/4/5 cores) | `amd_multicore_20261204/` |
+
+Deviations: `DEVIATIONS_AMD_20261124.md`, `DEVIATIONS_AMD_REVISION_20261128.md`,
+`DEVIATIONS_AMD_CONFIRM_20261203.md`, `DEVIATIONS_AMD_MULTICORE_20261204.md`.
+Older tags (`prereg-e2a-20261021`, `prereg-e5-20261021`) belong to the exploratory laptop phase.
+
+## 5. Reproducing
+
+- **Analysis only** (no timing): install `requirements-lock.txt` (Python 3.14, `torch==2.13.0+cpu`, see the
+  header of the file for the CPU index), then run the four commands of Section 3. They rebuild every table
+  from the stored summaries and check every number.
+- **Timing sessions:** follow `sponge-sim/studies/linux_profile/README.md` (Xubuntu live system, one core
+  pinned, SMT sibling offline, fixed 3.6 GHz, turbostat checks before and after each run), then the
+  `run_*.sh` script of the session's tag. Timing on another machine will differ; the protocol, not the
+  absolute milliseconds, is what transfers.
+- **Tests:** `cd sponge-sim && python -m pytest`.
+
+## 6. Scope
+
+CPU only. GPU timing was not measured (recorded as a limitation in the paper). The NMS-free YOLO26 and
+the Arm and Raspberry Pi devices are discussed but are not the primary evidence.
+
+## 7. Citation and licence
+
+If you use this code or data, please cite the paper (citation to be added on publication) and the
+archived release `v1.0-submission`. Code is released under the MIT License (`LICENSE`).
