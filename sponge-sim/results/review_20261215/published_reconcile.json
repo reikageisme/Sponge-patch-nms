@@ -1,0 +1,250 @@
+{
+ "analysis": "published slowdowns read through the additive Amdahl relation (post hoc, review 15/12/2026)",
+ "published": [
+  {
+   "key": "ps_cfg1",
+   "source": "phantom2023",
+   "where": "Table 1, BDD, eps=30, lambda1=0.6, lambda3=0.4, lambda2=10 (bold, the paper's balanced UAP; also Table 2 Config 1)",
+   "platform": "Quadro T1000 / Core i7-9750H",
+   "t_clean": 24.0,
+   "nms_clean": 2.2,
+   "t_attack": 34.8,
+   "nms_attack": 13.0,
+   "n_nms": 9000,
+   "d_total": 10.799999999999997,
+   "ratio": 1.45,
+   "r_ours_min": 1.294202737416667,
+   "r_ours_max": 1.417850714125,
+   "d_nms": 10.8,
+   "nms_share_of_delta": 1.0000000000000002,
+   "r_amdahl": 1.45,
+   "clean_nms_share": 0.09166666666666667
+  },
+  {
+   "key": "ps_cfg2",
+   "source": "phantom2023",
+   "where": "Table 1, BDD, eps=70, lambda1=1, lambda3=0, lambda2=10 (Table 2 Config 2)",
+   "platform": "Quadro T1000 / Core i7-9750H",
+   "t_clean": 24.0,
+   "nms_clean": 2.2,
+   "t_attack": 58.9,
+   "nms_attack": 37.1,
+   "n_nms": 19200,
+   "d_total": 34.9,
+   "ratio": 2.4541666666666666,
+   "r_ours_min": 1.294202737416667,
+   "r_ours_max": 1.417850714125,
+   "d_nms": 34.9,
+   "nms_share_of_delta": 1.0,
+   "r_amdahl": 2.4541666666666666,
+   "clean_nms_share": 0.09166666666666667
+  },
+  {
+   "key": "ps_video",
+   "source": "phantom2023",
+   "where": "Section 4.2, real-time video: clean frame 24.7 ms (3 ms NMS), attacked frame 62.2 ms (40.5 ms NMS)",
+   "platform": "Quadro T1000 / Core i7-9750H",
+   "t_clean": 24.7,
+   "nms_clean": 3.0,
+   "t_attack": 62.2,
+   "nms_attack": 40.5,
+   "n_nms": null,
+   "d_total": 37.5,
+   "ratio": 2.5182186234817814,
+   "r_ours_min": 1.2858650080161946,
+   "r_ours_max": 1.4060087910526318,
+   "d_nms": 37.5,
+   "nms_share_of_delta": 1.0,
+   "r_amdahl": 2.5182186234817814,
+   "clean_nms_share": 0.12145748987854252
+  },
+  {
+   "key": "ol_jetson",
+   "source": "overload2024",
+   "where": "Table 1, YOLOv5s, 50th percentile (objects fed into NMS 24000 adversarial, 28 original)",
+   "platform": "Jetson NX, TensorRT",
+   "t_clean": 16.4,
+   "nms_clean": null,
+   "t_attack": 217.8,
+   "nms_attack": null,
+   "n_nms": 24000,
+   "d_total": 201.4,
+   "ratio": 13.280487804878051,
+   "r_ours_min": 1.430540591341464,
+   "r_ours_max": 1.6114888499390245
+  },
+  {
+   "key": "ol_a100",
+   "source": "overload2024",
+   "where": "Table 3, Nvidia A100",
+   "platform": "A100, TensorRT",
+   "t_clean": 16.0,
+   "nms_clean": null,
+   "t_attack": 54.0,
+   "nms_attack": null,
+   "n_nms": null,
+   "d_total": 38.0,
+   "ratio": 3.375,
+   "r_ours_min": 1.4413041061250005,
+   "r_ours_max": 1.6267760711875001
+  },
+  {
+   "key": "ol_a10",
+   "source": "overload2024",
+   "where": "Table 3, Nvidia A10",
+   "platform": "A10, TensorRT",
+   "t_clean": 14.0,
+   "nms_clean": null,
+   "t_attack": 52.0,
+   "nms_attack": null,
+   "n_nms": null,
+   "d_total": 38.0,
+   "ratio": 3.7142857142857144,
+   "r_ours_min": 1.5043475498571435,
+   "r_ours_max": 1.7163155099285716
+  },
+  {
+   "key": "ol_1080ti",
+   "source": "overload2024",
+   "where": "Table 3, Nvidia 1080 Ti",
+   "platform": "1080 Ti, TensorRT",
+   "t_clean": 11.0,
+   "nms_clean": null,
+   "t_attack": 62.0,
+   "nms_attack": null,
+   "n_nms": null,
+   "d_total": 51.0,
+   "ratio": 5.636363636363637,
+   "r_ours_min": 1.6418968816363644,
+   "r_ours_max": 1.9116742853636364
+  }
+ ],
+ "sources": {
+  "phantom2023": {
+   "url": "https://arxiv.org/html/2205.13618v3",
+   "venue": "WACV 2023 (arXiv v3)",
+   "setup": "YOLOv5s; NVIDIA Quadro T1000 GPU and Intel Core i7-9750H CPU (Section 4.1, the table does not say which); torchvision coordinate-trick NMS; Tconf 0.25, TIoU 0.45; 30 iterations per image averaged; BDD, 500 test images; 'Total time (NMS time)' in ms"
+  },
+  "overload2024": {
+   "url": "https://arxiv.org/html/2304.05370v4",
+   "venue": "CVPR 2024 (arXiv v4)",
+   "setup": "YOLOv5s, TensorRT, batch 1, 640x640, 1000 COCO val images; Table 1: NVIDIA Jetson NX, time 'including model inference and NMS', percentiles over images; Table 3: pipeline latency on several GPUs, T_org clean, T_atk all inputs adversarial; NMS time not reported"
+  }
+ },
+ "ours": {
+  "confirm_1core": {
+   "t_clean_median": {
+    "tv_nms": 271.664906,
+    "tv_batched": 271.77960299999995,
+    "ultra_native": 272.0853035
+   },
+   "cells": {
+    "overload|tv_batched": {
+     "d_total": 7.060865698000008,
+     "d_nms": 6.698835661,
+     "ratio": 1.025980116315057,
+     "r_amdahl": 1.0246480441764425,
+     "nms_share_of_delta": 0.9487272450030381
+    },
+    "overload|tv_nms": {
+     "d_total": 8.837431222999998,
+     "d_nms": 8.357575503,
+     "ratio": 1.032530632510185,
+     "r_amdahl": 1.0307642809888737,
+     "nms_share_of_delta": 0.9457019004853875
+    },
+    "overload|ultra_native": {
+     "d_total": 9.284113027000002,
+     "d_nms": 8.973728029,
+     "ratio": 1.0341220672618945,
+     "r_amdahl": 1.032981303707203,
+     "nms_share_of_delta": 0.966568158196982
+    },
+    "phantom_sponges|tv_batched": {
+     "d_total": 9.037987522000009,
+     "d_nms": 8.862051661,
+     "ratio": 1.0332548411368458,
+     "r_amdahl": 1.0326074935836889,
+     "nms_share_of_delta": 0.9805337349081584
+    },
+    "phantom_sponges|tv_nms": {
+     "d_total": 9.020064268999999,
+     "d_nms": 8.757919709,
+     "ratio": 1.0332029057481573,
+     "r_amdahl": 1.0322379501936845,
+     "nms_share_of_delta": 0.9709376172738665
+    },
+    "phantom_sponges|ultra_native": {
+     "d_total": 10.028417139000002,
+     "d_nms": 9.889731257,
+     "ratio": 1.0368576215253023,
+     "r_amdahl": 1.0363479068137174,
+     "nms_share_of_delta": 0.9861707106836771
+    }
+   },
+   "n_tau025_median": {
+    "overload": 5578.5,
+    "phantom_sponges": 4811.5
+   }
+  },
+  "multicore_5cores": {
+   "t_clean_median": {
+    "tv_nms": 96.88033100000001,
+    "tv_batched": 97.0699075,
+    "ultra_native": 97.2562185
+   },
+   "cells": {
+    "overload|tv_batched": {
+     "d_total": 7.242808602499999,
+     "d_nms": 7.372982585,
+     "ratio": 1.0746143556642413,
+     "r_amdahl": 1.0759553890066291,
+     "nms_share_of_delta": 1.0179728596521338
+    },
+    "overload|tv_nms": {
+     "d_total": 9.575700835,
+     "d_nms": 9.2926885525,
+     "ratio": 1.0988405049421228,
+     "r_amdahl": 1.0959192485882403,
+     "nms_share_of_delta": 0.9704447447370572
+    },
+    "overload|ultra_native": {
+     "d_total": 9.002086955000001,
+     "d_nms": 9.1526525975,
+     "ratio": 1.0925605281990272,
+     "r_amdahl": 1.0941086620337803,
+     "nms_share_of_delta": 1.0167256374274822
+    },
+    "phantom_sponges|tv_batched": {
+     "d_total": 9.914505792499998,
+     "d_nms": 9.86046227,
+     "ratio": 1.1021377896388744,
+     "r_amdahl": 1.1015810411687061,
+     "nms_share_of_delta": 0.9945490452443044
+    },
+    "phantom_sponges|tv_nms": {
+     "d_total": 10.257753395000002,
+     "d_nms": 9.7572466575,
+     "ratio": 1.1058806600794955,
+     "r_amdahl": 1.1007144232145532,
+     "nms_share_of_delta": 0.9512069828327159
+    },
+    "phantom_sponges|ultra_native": {
+     "d_total": 10.445972085000001,
+     "d_nms": 10.3734001625,
+     "ratio": 1.1074067267482748,
+     "r_amdahl": 1.106660533614105,
+     "nms_share_of_delta": 0.9930526405862972
+    }
+   },
+   "n_tau025_median": {
+    "overload": 5975.0,
+    "phantom_sponges": 5069.5
+   }
+  }
+ },
+ "ours_sources": {
+  "confirm_1core": "amd_confirm_20261203/full-01/e10c/run",
+  "multicore_5cores": "amd_multicore_20261204/full-01/cores5/e10cmc/run"
+ }
+}

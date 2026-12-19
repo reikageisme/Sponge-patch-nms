@@ -1,0 +1,22 @@
+{
+ "note": "Numbers copied by hand on 15/12/2026 from the arXiv HTML of the original papers (tables checked in a browser against the page text); not measured here. Times in ms. n_nms = candidates entering NMS as the paper defines it; null = not reported.",
+ "sources": {
+  "phantom2023": {"url": "https://arxiv.org/html/2205.13618v3", "venue": "WACV 2023 (arXiv v3)",
+                  "setup": "YOLOv5s; NVIDIA Quadro T1000 GPU and Intel Core i7-9750H CPU (Section 4.1, the table does not say which); torchvision coordinate-trick NMS; Tconf 0.25, TIoU 0.45; 30 iterations per image averaged; BDD, 500 test images; 'Total time (NMS time)' in ms"},
+  "overload2024": {"url": "https://arxiv.org/html/2304.05370v4", "venue": "CVPR 2024 (arXiv v4)",
+                   "setup": "YOLOv5s, TensorRT, batch 1, 640x640, 1000 COCO val images; Table 1: NVIDIA Jetson NX, time 'including model inference and NMS', percentiles over images; Table 3: pipeline latency on several GPUs, T_org clean, T_atk all inputs adversarial; NMS time not reported"}
+ },
+ "rows": [
+  {"key": "ps_cfg1", "source": "phantom2023", "where": "Table 1, BDD, eps=30, lambda1=0.6, lambda3=0.4, lambda2=10 (bold, the paper's balanced UAP; also Table 2 Config 1)",
+   "platform": "Quadro T1000 / Core i7-9750H", "t_clean": 24.0, "nms_clean": 2.2, "t_attack": 34.8, "nms_attack": 13.0, "n_nms": 9000},
+  {"key": "ps_cfg2", "source": "phantom2023", "where": "Table 1, BDD, eps=70, lambda1=1, lambda3=0, lambda2=10 (Table 2 Config 2)",
+   "platform": "Quadro T1000 / Core i7-9750H", "t_clean": 24.0, "nms_clean": 2.2, "t_attack": 58.9, "nms_attack": 37.1, "n_nms": 19200},
+  {"key": "ps_video", "source": "phantom2023", "where": "Section 4.2, real-time video: clean frame 24.7 ms (3 ms NMS), attacked frame 62.2 ms (40.5 ms NMS)",
+   "platform": "Quadro T1000 / Core i7-9750H", "t_clean": 24.7, "nms_clean": 3.0, "t_attack": 62.2, "nms_attack": 40.5, "n_nms": null},
+  {"key": "ol_jetson", "source": "overload2024", "where": "Table 1, YOLOv5s, 50th percentile (objects fed into NMS 24000 adversarial, 28 original)",
+   "platform": "Jetson NX, TensorRT", "t_clean": 16.4, "nms_clean": null, "t_attack": 217.8, "nms_attack": null, "n_nms": 24000},
+  {"key": "ol_a100", "source": "overload2024", "where": "Table 3, Nvidia A100", "platform": "A100, TensorRT", "t_clean": 16.0, "nms_clean": null, "t_attack": 54.0, "nms_attack": null, "n_nms": null},
+  {"key": "ol_a10", "source": "overload2024", "where": "Table 3, Nvidia A10", "platform": "A10, TensorRT", "t_clean": 14.0, "nms_clean": null, "t_attack": 52.0, "nms_attack": null, "n_nms": null},
+  {"key": "ol_1080ti", "source": "overload2024", "where": "Table 3, Nvidia 1080 Ti", "platform": "1080 Ti, TensorRT", "t_clean": 11.0, "nms_clean": null, "t_attack": 62.0, "nms_attack": null, "n_nms": null}
+ ]
+}

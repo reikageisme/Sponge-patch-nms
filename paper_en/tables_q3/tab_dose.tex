@@ -8,7 +8,7 @@
 \toprule
 Implementation & Geometry & $t_{\mathrm{NMS}}(10^2)$ (ms) & $t_{\mathrm{NMS}}(10^4)$ (ms) & Ratio & 95\% CI & Above MDE \\
 \midrule
-pure PyTorch & disjoint & 7.53 & 1929 & 256 & 256-256 & yes \\
+pure PyTorch & disjoint & 7.53 & 1929 & 256 & 255.7-256.3 & yes \\
 pure PyTorch & mixed & 4.34 & 706 & 163 & 162-163 & yes \\
 pure PyTorch & dense cluster & 0.681 & 2.45 & 3.60 & 3.58-3.62 & yes \\
 torchvision \texttt{nms} & disjoint & 0.0775 & 166 & 2136 & 2132-2144 & yes \\
